@@ -144,6 +144,21 @@
     </div>
   </header>
 
+  <!-- Atalho flutuante do carrinho: permanece acessível durante a navegação -->
+  <div id="cesto-flutuante" class="fixed bottom-3 left-3 right-3 sm:left-auto sm:right-5 sm:bottom-5 z-40">
+    <button type="button" onclick="abrirGavetaCesto()" aria-label="Abrir carrinho e finalizar a compra"
+      class="w-full sm:w-auto flex items-center justify-between gap-4 rounded-2xl bg-[#14532d] hover:bg-[#166534] text-white px-4 py-3 shadow-2xl border-2 border-[#d97706] cursor-pointer">
+      <span class="flex items-center gap-2 min-w-0">
+        <span class="text-2xl">🛒</span>
+        <span class="text-left min-w-0">
+          <span class="block text-xs font-black uppercase tracking-wide">O seu carrinho</span>
+          <span class="block text-[11px] text-emerald-100"><span id="cesto-flutuante-qtd">0 kg</span> · <span id="cesto-flutuante-total">0 Kzs</span></span>
+        </span>
+      </span>
+      <span class="shrink-0 rounded-xl bg-[#d97706] px-4 py-2.5 text-xs sm:text-sm font-black uppercase shadow">Ver cesto</span>
+    </button>
+  </div>
+
   <main id="topo" class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-16">
 
     <!-- Secção Hero Principal -->
@@ -763,9 +778,10 @@
 
       <!-- Ações do Cesto -->
       <div class="space-y-2 pt-2 border-t border-amber-100">
-        <button type="button" onclick="finalizarCompraWhatsApp()" class="w-full py-2.5 px-4 rounded-xl bg-[#14532d] hover:bg-[#166534] text-white font-extrabold text-xs sm:text-sm shadow-2xs cursor-pointer">
-          📲 Enviar Pedido para WhatsApp (951 096 474)
+        <button type="button" onclick="finalizarCompraWhatsApp()" class="w-full py-4 px-4 rounded-xl bg-[#d97706] hover:bg-amber-500 text-white font-black text-sm sm:text-base uppercase tracking-wide shadow-lg cursor-pointer border-2 border-amber-300">
+          ✅ FINALIZAR A COMPRA
         </button>
+        <p class="text-center text-[11px] text-slate-500">Ao tocar, os dados da encomenda serão preparados para enviar pelo WhatsApp.</p>
         <div class="flex items-center justify-between gap-2 text-xs">
           <button type="button" onclick="limparCesto()" class="text-red-700 font-bold hover:underline cursor-pointer">
             Limpar Cesto
@@ -1586,6 +1602,10 @@
 
       document.getElementById('badge-cesto-kg').textContent = `${totalKg} kg`;
       document.getElementById('badge-cesto-total').textContent = formatarKzs(subtotal);
+      const flutuanteQtd = document.getElementById('cesto-flutuante-qtd');
+      const flutuanteTotal = document.getElementById('cesto-flutuante-total');
+      if (flutuanteQtd) flutuanteQtd.textContent = totalKg + ' kg';
+      if (flutuanteTotal) flutuanteTotal.textContent = formatarKzs(subtotal);
 
       const listaCesto = document.getElementById('cesto-itens');
       if (listaCesto) {
