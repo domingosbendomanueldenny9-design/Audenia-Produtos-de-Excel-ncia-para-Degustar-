@@ -29,7 +29,7 @@
         <button class="w-full rounded-xl bg-[#14532d] hover:bg-green-800 text-white font-black p-3">Entrar no painel</button>
       </form>
       <p id="login-msg" role="status" class="text-sm mt-3 text-red-700"></p>
-      <button type="button" id="forgot-btn" class="mt-3 text-sm font-bold text-[#14532d] underline">Esqueci-me da palavra-passe</button>
+      <button type="button" id="forgot-btn" onclick="solicitarRecuperacao()" class="mt-3 text-sm font-bold text-[#14532d] underline">Esqueci-me da palavra-passe</button>
       <p class="text-xs text-slate-500 mt-4">Apenas contas registadas como administradoras podem consultar e alterar encomendas.</p>
     </section>
 
@@ -119,15 +119,32 @@ el("login-form").addEventListener("submit",async event=>{
   if(error){el("login-msg").textContent="Não foi possível entrar. Confirme o e-mail e a palavra-passe.";return;}
   await abrirPainel(data.user);
 });
-el("forgot-btn").addEventListener("click",async()=>{
+window.solicitarRecuperacao = async function(){
+  const botao=el("forgot-btn");
   const email=el("email").value.trim();
-  if(!email){el("login-msg").textContent="Confirme o e-mail no campo acima antes de pedir a recuperação.";return;}
-  el("login-msg").textContent="A enviar pedido de recuperação...";
-  const redirectTo=window.location.origin+window.location.pathname;
-  const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo});
-  if(error){el("login-msg").textContent="Não foi possível enviar o pedido: "+error.message;return;}
-  el("login-msg").textContent="Pedido enviado. Verifique a caixa de entrada e o spam. Abra o link neste mesmo navegador.";
-});
+  if(!email){
+    el("login-msg").textContent="Primeiro, escreva o seu e-mail no campo E-mail.";
+    el("email").focus();
+    return;
+  }
+  botao.disabled=true;
+  botao.textContent="A enviar...";
+  el("login-msg").textContent="A solicitar recuperação da palavra-passe...";
+  try{
+    if(!window.supabase || !supabase.auth){
+      throw new Error("O serviço de autenticação não carregou. Actualize a página e tente novamente.");
+    }
+    const redirectTo=window.location.origin+window.location.pathname;
+    const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo});
+    if(error) throw error;
+    el("login-msg").textContent="Pedido enviado. Verifique a caixa de entrada e o spam. Abra o link neste mesmo navegador.";
+  }catch(error){
+    el("login-msg").textContent="Falha na recuperação: "+(error?.message||"Erro desconhecido. Tente novamente.");
+  }finally{
+    botao.disabled=false;
+    botao.textContent="Esqueci-me da palavra-passe";
+  }
+};
 supabase.auth.onAuthStateChange(async(event,session)=>{
   if(event==="PASSWORD_RECOVERY" && session?.user){
     el("login-box").classList.add("hidden");
