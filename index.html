@@ -139,6 +139,24 @@
     @media (min-width: 640px) {
       .audenia-nav-scroll { justify-content: center; }
     }
+    /* Cabeçalho em várias linhas no telemóvel: nenhum botão fica escondido */
+    @media (max-width: 639px) {
+      header nav[aria-label="Navegação principal"] {
+        justify-content: center !important;
+        flex-wrap: wrap !important;
+        overflow: visible !important;
+        white-space: normal !important;
+        row-gap: 7px !important;
+        padding-top: 9px !important;
+        padding-bottom: 9px !important;
+      }
+      header nav[aria-label="Navegação principal"] > a {
+        flex: 0 0 auto;
+        max-width: 100%;
+        font-size: 10px !important;
+        padding: 8px 9px !important;
+      }
+    }
     /* Acessibilidade, navegação móvel e estados de foco */
     html { scroll-padding-top: 5.5rem; }
     a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
@@ -290,7 +308,7 @@
 
     <div class="bg-[#287A36] border-y border-[#FFF9E9]0/70">
       <div class="max-w-7xl mx-auto px-1.5 sm:px-5">
-        <nav aria-label="Navegação principal" class="audenia-nav-scroll flex items-center gap-1 sm:gap-2 overflow-x-auto whitespace-nowrap py-1.5 text-[10px] sm:text-xs font-extrabold text-white">
+        <nav aria-label="Navegação principal" class="audenia-nav-scroll flex flex-wrap items-center justify-center gap-1 sm:gap-2 overflow-visible whitespace-normal py-2 px-1 text-[10px] sm:text-xs font-extrabold text-white">
           <a href="#topo" class="shrink-0 px-2.5 sm:px-3 py-2 rounded-lg hover:bg-white/10 hover:text-[#E9D89B] transition-colors">Início</a>
           <a href="#catalogo" class="shrink-0 px-2.5 sm:px-3 py-2 rounded-lg hover:bg-white/10 hover:text-[#E9D89B] transition-colors">Catálogo</a>
           <a href="#cabazes" class="shrink-0 px-2.5 sm:px-3 py-2 rounded-lg hover:bg-white/10 hover:text-[#E9D89B] transition-colors">Cabazes</a>
