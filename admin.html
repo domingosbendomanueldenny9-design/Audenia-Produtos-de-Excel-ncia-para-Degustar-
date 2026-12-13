@@ -1,275 +1,80 @@
 <!DOCTYPE html>
 <html lang="pt-AO">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#14532d">
-  <title>Painel de Encomendas | Audenia</title>
-  <script>
-    window.__audeniaLoginReady = false;
-    window.addEventListener("submit", function(event) {
-      if (event.target && event.target.id === "login-form" && !window.__audeniaLoginReady) {
-        event.preventDefault();
-        const message = document.getElementById("login-msg");
-        if (message) message.textContent = window.supabase && window.supabase.createClient
-          ? "O painel não conseguiu inicializar correctamente. Actualize a página e tente novamente."
-          : "A biblioteca de autenticação não carregou. Verifique a ligação à internet e actualize a página.";
-      }
-    }, true);
-  </script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    body{font-family:Inter,system-ui,sans-serif;background:#faf7f2;color:#1e293b}
-    :focus-visible{outline:3px solid #d97706;outline-offset:2px}
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14532d">
+<title>Painel Administrativo | Audenia Produtos</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>body{font-family:Inter,system-ui,sans-serif;background:#faf7f2;color:#1e293b}:focus-visible{outline:3px solid #d97706;outline-offset:2px}</style>
 </head>
 <body class="min-h-screen">
-  <header class="bg-[#14532d] text-white border-b-4 border-[#d97706]">
-    <div class="max-w-6xl mx-auto px-4 py-5 flex items-center justify-between gap-3">
-      <div><p class="text-xs uppercase tracking-widest text-amber-200 font-bold">Audenia • Produtos de Excelência</p><h1 class="text-2xl font-black">Gestão de Encomendas</h1><p class="text-sm text-emerald-100">Painel privado de administração</p></div>
-      <a href="./" class="text-sm font-bold underline text-amber-200">Ver loja</a>
-    </div>
-  </header>
-  <main class="max-w-6xl mx-auto p-4 sm:p-6 space-y-5">
-    <section id="login-box" class="max-w-md mx-auto bg-white rounded-2xl border border-amber-200 shadow p-5 sm:p-7">
-      <h2 class="text-xl font-black text-[#14532d]">Acesso do administrador</h2>
-      <p class="text-sm text-slate-600 mt-1 mb-5">Entre com a conta autorizada no Supabase.</p>
-      <form id="login-form" class="space-y-3">
-        <label class="block text-sm font-bold">E-mail<input id="email" type="email" required autocomplete="username" class="mt-1 w-full border border-slate-300 rounded-xl p-3"></label>
-        <label class="block text-sm font-bold">Palavra-passe<input id="password" type="password" required autocomplete="current-password" class="mt-1 w-full border border-slate-300 rounded-xl p-3"></label>
-        <button class="w-full rounded-xl bg-[#14532d] hover:bg-green-800 text-white font-black p-3">Entrar no painel</button>
-      </form>
-      <p id="login-msg" role="status" class="text-sm mt-3 text-red-700"></p>
-      <button type="button" id="forgot-btn" onclick="solicitarRecuperacaoDireta()" class="mt-3 text-sm font-bold text-[#14532d] underline">Esqueci-me da palavra-passe</button>
-      <p class="text-xs text-slate-500 mt-4">Apenas contas registadas como administradoras podem consultar e alterar encomendas.</p>
-    </section>
-
-    <script>
-      async function solicitarRecuperacaoDireta(){
-        const email=document.getElementById("email").value.trim();
-        const msg=document.getElementById("login-msg");
-        const btn=document.getElementById("forgot-btn");
-        if(!email){msg.textContent="Escreva primeiro o seu e-mail no campo acima.";document.getElementById("email").focus();return;}
-        btn.disabled=true;btn.textContent="A enviar...";
-        msg.textContent="A contactar o serviço de recuperação...";
-        try{
-          const redirect=window.location.origin+window.location.pathname;
-          const response=await fetch("https://ugdovbneolooyuyghcex.supabase.co/auth/v1/recover?redirect_to="+encodeURIComponent(redirect),{
-            method:"POST",
-            headers:{"Content-Type":"application/json","apikey":"sb_publishable_yYnDFKg59Z3H7kmhdNuynw_CJa895al"},
-            body:JSON.stringify({email})
-          });
-          if(!response.ok){
-            let detail="Não foi possível enviar o pedido.";
-            try{const data=await response.json();detail=data.msg||data.message||data.error_description||data.error||detail;}catch(e){}
-            throw new Error(detail);
-          }
-          msg.textContent="Pedido aceite. Verifique a caixa de entrada e o spam. Abra o link neste mesmo navegador.";
-        }catch(error){msg.textContent="Falha na recuperação: "+(error.message||"Verifique a ligação à internet e tente novamente.");}
-        finally{btn.disabled=false;btn.textContent="Esqueci-me da palavra-passe";}
-      }
-    </script>
-    <section id="recovery-box" class="hidden max-w-md mx-auto bg-white rounded-2xl border border-amber-200 shadow p-5 sm:p-7">
-      <h2 class="text-xl font-black text-[#14532d]">Criar nova palavra-passe</h2>
-      <p class="text-sm text-slate-600 mt-1 mb-4">Depois de abrires o link recebido por e-mail, define uma palavra-passe nova.</p>
-      <form id="recovery-form" class="space-y-3">
-        <label class="block text-sm font-bold">Nova palavra-passe<input id="new-password" type="password" minlength="8" required autocomplete="new-password" class="mt-1 w-full border border-slate-300 rounded-xl p-3"></label>
-        <label class="block text-sm font-bold">Confirmar palavra-passe<input id="confirm-password" type="password" minlength="8" required autocomplete="new-password" class="mt-1 w-full border border-slate-300 rounded-xl p-3"></label>
-        <button class="w-full rounded-xl bg-[#14532d] text-white font-black p-3">Guardar nova palavra-passe</button>
-      </form>
-      <p id="recovery-msg" role="status" class="text-sm mt-3"></p>
-    </section>
-
-    <section id="dashboard" class="hidden space-y-4">
-      <div class="bg-white rounded-2xl border border-amber-200 p-4 flex flex-wrap justify-between items-center gap-3">
-        <div><p class="text-xs text-slate-500">Sessão iniciada</p><p id="admin-email" class="font-bold text-[#14532d]"></p></div>
-        <div class="flex gap-2"><button id="refresh-btn" class="rounded-lg bg-amber-100 text-amber-950 px-4 py-2 text-sm font-bold">Actualizar</button><button id="logout-btn" class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-bold">Sair</button></div>
-      </div>
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div class="bg-white rounded-xl border border-amber-200 p-3"><p class="text-xs text-slate-500">Total carregado</p><p id="count-total" class="text-2xl font-black text-[#14532d]">0</p></div>
-        <div class="bg-white rounded-xl border border-amber-200 p-3"><p class="text-xs text-slate-500">Recebidas</p><p id="count-new" class="text-2xl font-black">0</p></div>
-        <div class="bg-white rounded-xl border border-amber-200 p-3"><p class="text-xs text-slate-500">Em preparação</p><p id="count-prep" class="text-2xl font-black">0</p></div>
-        <div class="bg-white rounded-xl border border-amber-200 p-3"><p class="text-xs text-slate-500">Em entrega</p><p id="count-delivery" class="text-2xl font-black">0</p></div>
-      </div>
-      <section class="bg-white rounded-2xl border border-emerald-200 p-4 sm:p-5 space-y-4">
-        <div><h2 class="text-xl font-black text-[#14532d]">Gestão do catálogo</h2><p class="text-sm text-slate-600">Edite produtos, preços, fotografias e registe entradas ou saídas de stock.</p></div>
-        <div id="catalog-msg" class="text-sm text-slate-600" role="status"></div>
-        <form id="product-form" class="grid sm:grid-cols-2 gap-3 bg-[#faf7f2] rounded-xl p-3">
-          <input id="p-slug" required placeholder="Identificador (ex.: arroz)" class="border rounded-lg p-2 text-sm">
-          <input id="p-code" placeholder="Código (ex.: AUD-01)" class="border rounded-lg p-2 text-sm">
-          <input id="p-name" required placeholder="Nome do produto" class="border rounded-lg p-2 text-sm">
-          <select id="p-category" required class="border rounded-lg p-2 text-sm"><option value="">Escolha a categoria</option></select>
-          <input id="p-price" type="number" min="0" step="1" required placeholder="Preço por kg (Kz)" class="border rounded-lg p-2 text-sm">
-          <input id="p-image" type="url" placeholder="URL da imagem principal (https://...)" class="border rounded-lg p-2 text-sm">
-          <textarea id="p-description" placeholder="Descrição do produto" class="border rounded-lg p-2 text-sm sm:col-span-2"></textarea>
-          <label class="text-sm flex items-center gap-2"><input id="p-active" type="checkbox" checked> Produto activo na loja</label>
-          <label class="text-sm flex items-center gap-2"><input id="p-stock-control" type="checkbox"> Controlar stock (bloqueio será activado numa fase seguinte)</label>
-          <button class="sm:col-span-2 bg-[#14532d] text-white rounded-lg p-3 font-bold">Guardar produto / preço</button>
-        </form>
-        <div class="grid sm:grid-cols-2 gap-3 bg-amber-50 rounded-xl p-3">
-          <form id="stock-form" class="space-y-2">
-            <h3 class="font-black text-[#14532d]">Movimento de stock</h3>
-            <select id="stock-product" required class="w-full border rounded-lg p-2 text-sm"><option value="">Produto</option></select>
-            <input id="stock-qty" type="number" step="0.01" min="0.01" required placeholder="Quantidade em kg" class="w-full border rounded-lg p-2 text-sm">
-            <select id="stock-reason" class="w-full border rounded-lg p-2 text-sm"><option value="entrada">Entrada</option><option value="saida">Saída</option><option value="devolucao">Devolução</option><option value="correccao">Correcção</option></select>
-            <input id="stock-note" placeholder="Nota (opcional)" class="w-full border rounded-lg p-2 text-sm">
-            <button class="w-full bg-amber-600 text-white rounded-lg p-2 font-bold">Registar movimento</button>
-          </form>
-          <form id="image-form" class="space-y-2">
-            <h3 class="font-black text-[#14532d]">Adicionar fotografia</h3>
-            <select id="image-product" required class="w-full border rounded-lg p-2 text-sm"><option value="">Produto</option></select>
-            <input id="image-url" type="url" required placeholder="URL HTTPS da fotografia" class="w-full border rounded-lg p-2 text-sm">
-            <label class="text-sm flex items-center gap-2"><input id="image-primary" type="checkbox"> Definir como imagem principal</label>
-            <button class="w-full border border-emerald-700 text-[#14532d] rounded-lg p-2 font-bold">Adicionar fotografia</button>
-          </form>
-        </div>
-        <div id="catalog-products" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-      </section>
-      <p id="dashboard-msg" role="status" class="text-sm text-slate-600"></p>
-      <div id="orders" class="space-y-3"></div>
-    </section>
-  </main>
+<header class="bg-[#14532d] text-white border-b-4 border-[#d97706]"><div class="max-w-6xl mx-auto px-4 py-5 flex justify-between items-center gap-3"><div><p class="text-xs uppercase tracking-widest text-amber-200 font-bold">Audenia • Produtos de Excelência</p><h1 class="text-2xl font-black">Painel administrativo</h1><p class="text-sm text-emerald-100">Catálogo, stock e encomendas</p></div><a href="./" class="text-sm font-bold underline text-amber-200">Ver loja</a></div></header>
+<main class="max-w-6xl mx-auto p-4 sm:p-6 space-y-5">
+<section id="login-box" class="max-w-md mx-auto bg-white rounded-2xl border border-amber-200 shadow p-5 sm:p-7">
+<h2 class="text-xl font-black text-[#14532d]">Acesso do administrador</h2><p class="text-sm text-slate-600 mt-1 mb-5">Entre com o e-mail autorizado na Audenia Produtos.</p>
+<form id="login-form" class="space-y-3"><label class="block text-sm font-bold">E-mail<input id="email" type="email" required autocomplete="username" class="mt-1 w-full border rounded-xl p-3"></label><label class="block text-sm font-bold">Palavra-passe<input id="password" type="password" required autocomplete="current-password" class="mt-1 w-full border rounded-xl p-3"></label><button id="login-btn" class="w-full bg-[#14532d] text-white font-black p-3 rounded-xl">Entrar no painel</button></form>
+<button id="forgot-btn" type="button" class="mt-4 text-sm font-bold text-[#14532d] underline">Esqueci-me da palavra-passe</button><p id="login-msg" role="status" class="text-sm mt-3 text-red-700"></p>
+</section>
+<section id="recovery-box" class="hidden max-w-md mx-auto bg-white rounded-2xl border border-amber-200 shadow p-5 sm:p-7"><h2 class="text-xl font-black text-[#14532d]">Criar nova palavra-passe</h2><p class="text-sm text-slate-600 my-3">Escreva e confirme a sua nova palavra-passe.</p><form id="recovery-form" class="space-y-3"><input id="new-password" type="password" minlength="8" required autocomplete="new-password" placeholder="Nova palavra-passe" class="w-full border rounded-xl p-3"><input id="confirm-password" type="password" minlength="8" required autocomplete="new-password" placeholder="Confirmar palavra-passe" class="w-full border rounded-xl p-3"><button class="w-full bg-[#14532d] text-white font-black p-3 rounded-xl">Guardar nova palavra-passe</button></form><p id="recovery-msg" class="text-sm mt-3" role="status"></p></section>
+<section id="dashboard" class="hidden space-y-5">
+<div class="bg-white rounded-2xl border border-amber-200 p-4 flex flex-wrap justify-between items-center gap-3"><div><p class="text-xs text-slate-500">Sessão iniciada</p><p id="admin-email" class="font-bold text-[#14532d]"></p></div><div class="flex gap-2"><button id="refresh-btn" class="rounded-lg bg-amber-100 px-4 py-2 text-sm font-bold">Actualizar dados</button><button id="logout-btn" class="rounded-lg border px-4 py-2 text-sm font-bold">Sair</button></div></div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3"><div class="bg-white rounded-xl border p-3"><p class="text-xs text-slate-500">Produtos</p><p id="count-products" class="text-2xl font-black text-[#14532d]">0</p></div><div class="bg-white rounded-xl border p-3"><p class="text-xs text-slate-500">Categorias</p><p id="count-categories" class="text-2xl font-black">0</p></div><div class="bg-white rounded-xl border p-3"><p class="text-xs text-slate-500">Encomendas</p><p id="count-orders" class="text-2xl font-black">0</p></div><div class="bg-white rounded-xl border p-3"><p class="text-xs text-slate-500">Pendentes</p><p id="count-pending" class="text-2xl font-black">0</p></div></div>
+<div class="grid lg:grid-cols-2 gap-5">
+<section class="bg-white rounded-2xl border border-emerald-200 p-4 space-y-3"><div><h2 class="text-xl font-black text-[#14532d]">Categorias</h2><p class="text-sm text-slate-500">Criar categorias para organizar os produtos.</p></div><form id="category-form" class="space-y-2"><input id="category-name" required placeholder="Nome da categoria" class="w-full border rounded-lg p-3"><input id="category-description" placeholder="Descrição (opcional)" class="w-full border rounded-lg p-3"><input id="category-image" type="url" placeholder="URL da imagem (opcional)" class="w-full border rounded-lg p-3"><button class="bg-[#14532d] text-white rounded-lg p-3 font-bold w-full">Adicionar categoria</button></form><div id="categories-list" class="space-y-2 text-sm"></div></section>
+<section class="bg-white rounded-2xl border border-emerald-200 p-4 space-y-3"><div><h2 class="text-xl font-black text-[#14532d]">Produtos</h2><p class="text-sm text-slate-500">Adicionar ou editar produtos, preços e stock.</p></div><form id="product-form" class="grid sm:grid-cols-2 gap-2"><input id="product-name" required placeholder="Nome do produto" class="border rounded-lg p-3 sm:col-span-2"><input id="product-sku" placeholder="Código / SKU" class="border rounded-lg p-3"><select id="product-category" class="border rounded-lg p-3"><option value="">Sem categoria</option></select><input id="product-price" type="number" min="0" step="0.01" required placeholder="Preço (Kz)" class="border rounded-lg p-3"><input id="product-stock" type="number" min="0" step="1" required placeholder="Quantidade em stock" class="border rounded-lg p-3"><input id="product-image" type="url" placeholder="URL da imagem principal" class="border rounded-lg p-3 sm:col-span-2"><textarea id="product-description" placeholder="Descrição" class="border rounded-lg p-3 sm:col-span-2"></textarea><label class="text-sm flex gap-2 items-center"><input id="product-active" type="checkbox" checked> Produto activo</label><label class="text-sm flex gap-2 items-center"><input id="product-featured" type="checkbox"> Em destaque</label><div class="sm:col-span-2 flex gap-2"><button class="bg-[#14532d] text-white rounded-lg p-3 font-bold flex-1">Guardar produto</button><button id="cancel-edit" type="button" class="border rounded-lg px-3">Limpar</button></div></form><p id="catalog-msg" class="text-sm" role="status"></p></section>
+</div>
+<section class="bg-white rounded-2xl border border-amber-200 p-4 space-y-3"><h2 class="text-xl font-black text-[#14532d]">Catálogo registado</h2><div id="products-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div></section>
+<section class="bg-white rounded-2xl border border-amber-200 p-4 space-y-3"><h2 class="text-xl font-black text-[#14532d]">Encomendas</h2><p class="text-sm text-slate-500">Consultar encomendas e actualizar o seu estado.</p><div id="orders-list" class="space-y-3"></div><p id="orders-msg" class="text-sm" role="status"></p></section>
+</section>
+</main>
 <script>
-const SUPABASE_URL = "https://ugdovbneolooyuyghcex.supabase.co";
-const SUPABASE_KEY = "sb_publishable_yYnDFKg59Z3H7kmhdNuynw_CJa895al";
-const FUNCTION_URL = SUPABASE_URL + "/functions/v1/audenia-encomendas";
-const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-const estados = ["recebida","em_confirmacao","confirmada","em_preparacao","em_entrega","concluida","cancelada"];
-const nomesEstados = {recebida:"Recebida",em_confirmacao:"Em confirmação",confirmada:"Confirmada",em_preparacao:"Em preparação",em_entrega:"Em entrega",concluida:"Concluída",cancelada:"Cancelada"};
-const el = id => document.getElementById(id);
-async function chamarApi(payload) {
-  const {data:{session}} = await supabase.auth.getSession();
-  const headers = {"Content-Type":"application/json","apikey":SUPABASE_KEY};
-  if(session?.access_token) headers.Authorization = "Bearer " + session.access_token;
-  const response = await fetch(FUNCTION_URL,{method:"POST",headers,body:JSON.stringify(payload)});
-  const result = await response.json().catch(()=>({}));
-  if(!response.ok) throw new Error(result.error || "Não foi possível concluir a operação.");
-  return result;
+const SUPABASE_URL="https://ykseorzdpqvivnlgydeh.supabase.co";
+const SUPABASE_KEY="sb_publishable_aaPVs8U1e8gKTrCM1oYYiA_mm_ZV9xF";
+const supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const db=supabase.schema("audenia_produtos");
+const $=id=>document.getElementById(id);
+let products=[],categories=[],orders=[],editingId=null;
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=v=>Number(v||0).toLocaleString("pt-AO")+" Kz";
+function showLogin(message=""){ $("login-box").classList.remove("hidden");$("dashboard").classList.add("hidden");$("recovery-box").classList.add("hidden");$("login-msg").textContent=message; }
+async function confirmAdmin(user){
+ const {data,error}=await db.from("administradores").select("user_id,nome,ativo").eq("user_id",user.id).eq("ativo",true).maybeSingle();
+ if(error) throw error;
+ if(!data) throw new Error("Esta conta não está autorizada como administradora activa.");
+ $("login-box").classList.add("hidden");$("recovery-box").classList.add("hidden");$("dashboard").classList.remove("hidden");$("admin-email").textContent=user.email||data.nome||"Administrador";
+ await loadAll();
 }
-function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function money(value){return Number(value||0).toLocaleString("pt-PT")+" Kz";}
-async function carregarCatalogoAdmin(){
-  el("catalog-msg").textContent="A carregar catálogo...";
-  try{
-    const result=await chamarApi({action:"admin_catalogo_listar"});
-    const cats=result.categorias||[], products=result.produtos||[];
-    el("p-category").innerHTML='<option value="">Escolha a categoria</option>'+cats.map(c=>'<option value="'+escapeHtml(c.id)+'">'+escapeHtml(c.nome)+'</option>').join("");
-    const options='<option value="">Produto</option>'+products.map(p=>'<option value="'+escapeHtml(p.slug)+'">'+escapeHtml(p.nome)+'</option>').join("");
-    el("stock-product").innerHTML=options;el("image-product").innerHTML=options;
-    el("catalog-products").innerHTML=products.map(p=>'<article class="border border-amber-200 rounded-xl p-3 bg-white space-y-1"><p class="font-black text-[#14532d]">'+escapeHtml(p.nome)+'</p><p class="text-sm">'+money(p.preco_kz)+'/kg</p><p class="text-xs text-slate-500">Stock: '+Number(p.stock_kg||0)+' kg · '+(p.activo?'Activo':'Inactivo')+'</p><button type="button" class="text-xs underline font-bold text-[#14532d]" onclick="editarProdutoCatalogo(\''+escapeHtml(p.slug)+'\')">Editar neste formulário</button></article>').join("");
-    window.__catalogProducts=products;
-    el("catalog-msg").textContent=products.length+" produto(s) e "+cats.length+" categoria(s) carregados.";
-  }catch(error){el("catalog-msg").textContent=error.message;}
+async function loadAll(){
+ $("catalog-msg").textContent="A carregar catálogo...";
+ const [c,p,o]=await Promise.all([
+  db.from("categorias").select("*").order("nome"),
+  db.from("produtos").select("*").order("nome"),
+  db.from("encomendas").select("*").order("criado_em",{ascending:false}).limit(150)
+ ]);
+ if(c.error) throw c.error;if(p.error) throw p.error;if(o.error) throw o.error;
+ categories=c.data||[];products=p.data||[];orders=o.data||[];
+ $("count-products").textContent=products.length;$("count-categories").textContent=categories.length;$("count-orders").textContent=orders.length;$("count-pending").textContent=orders.filter(x=>["pendente","recebida"].includes(x.estado)).length;
+ $("product-category").innerHTML='<option value="">Sem categoria</option>'+categories.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.nome)+'</option>').join("");
+ $("categories-list").innerHTML=categories.map(x=>'<div class="flex justify-between gap-2 border-b py-2"><span>'+esc(x.nome)+'</span><span class="'+(x.ativo?'text-green-700':'text-slate-400')+'">'+(x.ativo?'Activa':'Inactiva')+'</span></div>').join("")||'<p class="text-slate-500">Ainda não existem categorias.</p>';
+ $("products-list").innerHTML=products.map(p=>'<article class="border rounded-xl p-3 space-y-2">'+(p.imagem_principal_url?'<img src="'+esc(p.imagem_principal_url)+'" alt="'+esc(p.nome)+'" class="w-full h-36 object-cover rounded-lg">':'')+'<div class="font-black text-[#14532d]">'+esc(p.nome)+'</div><p class="text-sm">'+money(p.preco)+' · Stock: '+Number(p.quantidade_stock||0)+'</p><p class="text-xs text-slate-500">'+(p.ativo?'Activo':'Inactivo')+(p.destaque?' · Destaque':'')+'</p><button type="button" data-edit="'+esc(p.id)+'" class="text-sm underline font-bold text-[#14532d]">Editar produto</button></article>').join("")||'<p class="text-slate-500">Ainda não existem produtos.</p>';
+ const ids=orders.map(x=>x.id);
+ let items=[];
+ if(ids.length){const ir=await db.from("itens_encomenda").select("*").in("encomenda_id",ids);if(ir.error)throw ir.error;items=ir.data||[];}
+ $("orders-list").innerHTML=orders.map(o=>{const its=items.filter(i=>i.encomenda_id===o.id);return '<article class="border rounded-xl p-3 space-y-2"><div class="flex flex-wrap justify-between gap-2"><b class="text-[#14532d]">'+esc(o.codigo)+'</b><span class="text-xs text-slate-500">'+new Date(o.criado_em).toLocaleString("pt-AO")+'</span></div><p class="text-sm"><b>'+esc(o.nome_cliente)+'</b> · '+esc(o.telefone_cliente)+'</p><p class="text-sm">'+esc(o.endereco_entrega||"Endereço não indicado")+'</p><ul class="text-sm list-disc pl-5">'+its.map(i=>'<li>'+esc(i.nome_produto)+' — '+Number(i.quantidade)+' × '+money(i.preco_unitario)+'</li>').join("")+'</ul><p class="font-bold text-sm">Total: '+money(o.total)+'</p><div class="flex gap-2"><select id="state-'+esc(o.id)+'" class="border rounded-lg p-2 text-sm flex-1">'+["pendente","confirmada","em_preparacao","em_entrega","concluida","cancelada"].map(s=>'<option value="'+s+'" '+(s===o.estado?'selected':'')+'>'+s.replaceAll("_"," ")+'</option>').join("")+'</select><button data-order="'+esc(o.id)+'" class="bg-[#14532d] text-white rounded-lg px-3 text-sm font-bold">Actualizar estado</button></div></article>';}).join("")||'<p class="text-slate-500">Ainda não existem encomendas registadas.</p>';
+ $("catalog-msg").textContent="Catálogo carregado.";
 }
-window.editarProdutoCatalogo=function(slug){
- const p=(window.__catalogProducts||[]).find(x=>x.slug===slug);if(!p)return;
- el("p-slug").value=p.slug;el("p-slug").readOnly=true;el("p-code").value=p.codigo||"";
- el("p-name").value=p.nome;el("p-category").value=p.categoria_id;el("p-price").value=p.preco_kz;
- el("p-image").value=p.imagem_principal_url||"";el("p-description").value=p.descricao||"";
- el("p-active").checked=!!p.activo;el("p-stock-control").checked=!!p.controla_stock;
- el("catalog-msg").textContent="A editar "+p.nome+". Altere os campos e guarde.";
-};
-el("product-form").addEventListener("submit",async e=>{
- e.preventDefault();el("catalog-msg").textContent="A guardar produto...";
- try{await chamarApi({action:"admin_produto_guardar",slug:el("p-slug").value,codigo:el("p-code").value,nome:el("p-name").value,categoria_id:el("p-category").value,preco_kz:Number(el("p-price").value),imagem_principal_url:el("p-image").value,descricao:el("p-description").value,activo:el("p-active").checked,controla_stock:el("p-stock-control").checked});el("p-slug").readOnly=false;el("product-form").reset();el("p-active").checked=true;await carregarCatalogoAdmin();el("catalog-msg").textContent="Produto guardado com sucesso.";}
- catch(error){el("catalog-msg").textContent=error.message;}
-});
-el("stock-form").addEventListener("submit",async e=>{
- e.preventDefault();const reason=el("stock-reason").value;let qty=Math.abs(Number(el("stock-qty").value));if(reason==="saida")qty=-qty;
- el("catalog-msg").textContent="A registar movimento...";
- try{await chamarApi({action:"admin_stock_movimento",produto_slug:el("stock-product").value,variacao_kg:qty,motivo:reason,nota:el("stock-note").value});el("stock-form").reset();await carregarCatalogoAdmin();el("catalog-msg").textContent="Movimento de stock registado.";}
- catch(error){el("catalog-msg").textContent=error.message;}
-});
-el("image-form").addEventListener("submit",async e=>{
- e.preventDefault();el("catalog-msg").textContent="A adicionar fotografia...";
- try{await chamarApi({action:"admin_imagem_adicionar",produto_slug:el("image-product").value,url:el("image-url").value,principal:el("image-primary").checked});el("image-form").reset();await carregarCatalogoAdmin();el("catalog-msg").textContent="Fotografia adicionada.";}
- catch(error){el("catalog-msg").textContent=error.message;}
-});
-async function carregarEncomendas(){
-  el("dashboard-msg").textContent="A carregar encomendas...";
-  try{
-    const result=await chamarApi({action:"admin_listar",limite:150});
-    const rows=result.encomendas||[];
-    el("count-total").textContent=rows.length;
-    el("count-new").textContent=rows.filter(x=>x.estado==="recebida").length;
-    el("count-prep").textContent=rows.filter(x=>x.estado==="em_preparacao").length;
-    el("count-delivery").textContent=rows.filter(x=>x.estado==="em_entrega").length;
-    el("orders").innerHTML=rows.length?rows.map(row=>{
-      const items=Array.isArray(row.itens)?row.itens:[];
-      return `<article class="bg-white rounded-2xl border border-amber-200 p-4 sm:p-5 shadow-sm space-y-3">
-        <div class="flex flex-wrap justify-between gap-2"><div><p class="font-black text-[#14532d] text-lg">${escapeHtml(row.referencia)}</p><p class="text-xs text-slate-500">${new Date(row.criado_em).toLocaleString("pt-AO")}</p></div><span class="rounded-full bg-amber-100 text-amber-950 px-3 py-1 text-xs font-black">${escapeHtml(nomesEstados[row.estado]||row.estado)}</span></div>
-        <div class="grid sm:grid-cols-2 gap-2 text-sm"><p><b>Cliente:</b> ${escapeHtml(row.nome_cliente)}</p><p><b>Telefone:</b> ${escapeHtml(row.telefone_cliente)}</p><p><b>Entrega:</b> ${escapeHtml(row.endereco_entrega||"A combinar")}</p><p><b>Zona:</b> ${escapeHtml(row.zona_entrega||"Não indicada")}</p></div>
-        <div class="bg-[#faf7f2] rounded-xl p-3 text-sm"><b>Produtos</b><ul class="list-disc pl-5 mt-1">${items.map(i=>`<li>${escapeHtml(i.nome)} — ${escapeHtml(i.kg)} kg · ${money(i.total_kz)}</li>`).join("")}</ul></div>
-        <div class="flex flex-wrap gap-x-5 gap-y-1 text-sm"><span>Subtotal: <b>${money(row.subtotal_kz)}</b></span><span>Entrega: <b>${money(row.taxa_entrega_kz)}</b></span><span class="text-[#14532d]">Total: <b>${money(row.total_kz)}</b></span></div>
-        <p class="text-xs text-slate-600">Pagamento: ${escapeHtml(row.metodo_pagamento||"A combinar")} ${row.observacoes?"· Nota: "+escapeHtml(row.observacoes):""}</p>
-        <div class="border-t border-slate-100 pt-3 grid sm:grid-cols-[1fr_2fr_auto] gap-2">
-          <select id="state-${row.id}" class="border border-slate-300 rounded-lg p-2 text-sm">${estados.map(s=>`<option value="${s}" ${s===row.estado?"selected":""}>${nomesEstados[s]}</option>`).join("")}</select>
-          <input id="note-${row.id}" class="border border-slate-300 rounded-lg p-2 text-sm" placeholder="Nota interna (opcional)">
-          <button onclick="guardarEstado('${row.id}')" class="bg-[#14532d] text-white rounded-lg px-4 py-2 text-sm font-bold">Guardar estado</button>
-        </div>
-      </article>`;
-    }).join(""):'<div class="bg-white border border-amber-200 rounded-xl p-8 text-center text-slate-500">Ainda não existem encomendas online.</div>';
-    el("dashboard-msg").textContent="Dados actualizados. "+rows.length+" encomenda(s) carregada(s).";
-    await carregarCatalogoAdmin();
-  }catch(error){el("dashboard-msg").textContent=error.message;}
-}
-window.guardarEstado=async function(id){
-  const estado=el("state-"+id).value, nota=el("note-"+id).value;
-  try{await chamarApi({action:"admin_estado",encomenda_id:id,estado,nota});el("dashboard-msg").textContent="Estado actualizado com sucesso.";await carregarEncomendas();}
-  catch(error){el("dashboard-msg").textContent=error.message;}
-};
-async function abrirPainel(user){
-  el("login-box").classList.add("hidden");el("dashboard").classList.remove("hidden");el("admin-email").textContent=user.email||"Administrador";await carregarEncomendas();
-}
-el("login-form").addEventListener("submit",async event=>{
-  event.preventDefault();
-  const form=el("login-form");
-  const button=form.querySelector('button[type="submit"],button:not([type])');
-  const email=el("email").value.trim();
-  const password=el("password").value;
-  const msg=el("login-msg");
-  if(button){button.disabled=true;button.textContent="A validar acesso...";}
-  msg.textContent="A contactar o serviço de autenticação...";
-  try{
-    const {data,error}=await supabase.auth.signInWithPassword({email,password});
-    if(error) throw error;
-    if(!data?.user) throw new Error("O serviço não confirmou a identidade do administrador.");
-    msg.textContent="Acesso confirmado. A abrir o painel...";
-    await abrirPainel(data.user);
-  }catch(error){
-    console.error("Erro no login Audenia:",error);
-    msg.textContent="Falha no acesso: "+(error?.message||"Erro inesperado. Verifique a ligação e tente novamente.");
-  }finally{
-    if(button){button.disabled=false;button.textContent="Entrar no painel";}
-  }
-});
-  window.__audeniaLoginReady = true;
-// A recuperação é tratada pelo controlador independente acima, sem depender do SDK.
-supabase.auth.onAuthStateChange(async(event,session)=>{
-  if(event==="PASSWORD_RECOVERY" && session?.user){
-    el("login-box").classList.add("hidden");
-    el("dashboard").classList.add("hidden");
-    el("recovery-box").classList.remove("hidden");
-    el("recovery-msg").textContent="Link de recuperação validado. Escolha uma palavra-passe nova.";
-  }
-});
-el("recovery-form").addEventListener("submit",async(event)=>{
-  event.preventDefault();
-  const password=el("new-password").value;
-  if(password!==el("confirm-password").value){el("recovery-msg").textContent="As palavras-passe não coincidem.";return;}
-  el("recovery-msg").textContent="A guardar...";
-  const {error}=await supabase.auth.updateUser({password});
-  if(error){el("recovery-msg").textContent="Não foi possível actualizar: "+error.message;return;}
-  await supabase.auth.signOut();
-  el("recovery-box").classList.add("hidden");
-  el("login-box").classList.remove("hidden");
-  el("password").value="";
-  el("login-msg").textContent="Palavra-passe alterada. Já pode entrar com a nova palavra-passe.";
-});
-el("refresh-btn").addEventListener("click",carregarEncomendas);
-el("logout-btn").addEventListener("click",async()=>{await supabase.auth.signOut();el("dashboard").classList.add("hidden");el("login-box").classList.remove("hidden");});
-(async()=>{const {data:{session}}=await supabase.auth.getSession();if(session?.user)await abrirPainel(session.user);})();
+function resetProductForm(){editingId=null;$("product-form").reset();$("product-active").checked=true;$("product-name").focus();}
+$("login-form").addEventListener("submit",async e=>{e.preventDefault();const b=$("login-btn");b.disabled=true;b.textContent="A validar...";$("login-msg").textContent="A verificar acesso...";try{const {data,error}=await supabase.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)throw error;if(!data.user)throw new Error("O Supabase não confirmou a conta.");await confirmAdmin(data.user);}catch(err){$("login-msg").textContent=err.message||"Não foi possível entrar.";}finally{b.disabled=false;b.textContent="Entrar no painel";}});
+$("forgot-btn").addEventListener("click",async()=>{const email=$("email").value.trim();if(!email){$("login-msg").textContent="Escreva primeiro o seu e-mail.";return;}const b=$("forgot-btn");b.disabled=true;$("login-msg").textContent="A enviar pedido de recuperação...";try{const redirect=window.location.origin+window.location.pathname;const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:redirect});if(error)throw error;$("login-msg").textContent="Se o endereço estiver registado, receberá um link. Verifique também o spam e abra o link neste mesmo navegador.";}catch(err){$("login-msg").textContent="Falha no pedido: "+err.message;}finally{b.disabled=false;}});
+$("recovery-form").addEventListener("submit",async e=>{e.preventDefault();const p=$("new-password").value;if(p!==$("confirm-password").value){$("recovery-msg").textContent="As palavras-passe não coincidem.";return;}$("recovery-msg").textContent="A guardar nova palavra-passe...";const {error}=await supabase.auth.updateUser({password:p});if(error){$("recovery-msg").textContent="Erro: "+error.message;return;}await supabase.auth.signOut();$("password").value="";showLogin("Palavra-passe alterada. Entre agora com a nova palavra-passe.");});
+supabase.auth.onAuthStateChange((event,session)=>{if(event==="PASSWORD_RECOVERY"){ $("login-box").classList.add("hidden");$("dashboard").classList.add("hidden");$("recovery-box").classList.remove("hidden");$("recovery-msg").textContent="Link de recuperação validado. Defina a nova palavra-passe."; }});
+$("category-form").addEventListener("submit",async e=>{e.preventDefault();$("catalog-msg").textContent="A guardar categoria...";const {error}=await db.from("categorias").insert({nome:$("category-name").value.trim(),descricao:$("category-description").value.trim()||null,imagem_url:$("category-image").value.trim()||null,ativo:true});if(error){$("catalog-msg").textContent=error.message;return;}e.target.reset();try{await loadAll();$("catalog-msg").textContent="Categoria adicionada.";}catch(err){$("catalog-msg").textContent=err.message;}});
+$("product-form").addEventListener("submit",async e=>{e.preventDefault();const row={nome:$("product-name").value.trim(),sku:$("product-sku").value.trim()||null,categoria_id:$("product-category").value||null,preco:Number($("product-price").value),quantidade_stock:Number($("product-stock").value),imagem_principal_url:$("product-image").value.trim()||null,descricao:$("product-description").value.trim()||null,ativo:$("product-active").checked,destaque:$("product-featured").checked,atualizado_em:new Date().toISOString()};$("catalog-msg").textContent="A guardar produto...";const result=editingId?await db.from("produtos").update(row).eq("id",editingId):await db.from("produtos").insert(row);if(result.error){$("catalog-msg").textContent=result.error.message;return;}resetProductForm();try{await loadAll();$("catalog-msg").textContent="Produto guardado com sucesso.";}catch(err){$("catalog-msg").textContent=err.message;}});
+$("products-list").addEventListener("click",e=>{const b=e.target.closest("[data-edit]");if(!b)return;const p=products.find(x=>x.id===b.dataset.edit);if(!p)return;editingId=p.id;$("product-name").value=p.nome;$("product-sku").value=p.sku||"";$("product-category").value=p.categoria_id||"";$("product-price").value=p.preco;$("product-stock").value=p.quantidade_stock;$("product-image").value=p.imagem_principal_url||"";$("product-description").value=p.descricao||"";$("product-active").checked=p.ativo;$("product-featured").checked=p.destaque;$("catalog-msg").textContent="A editar "+p.nome+". Altere os campos e guarde.";window.scrollTo({top:document.getElementById("product-form").getBoundingClientRect().top+window.scrollY-20,behavior:"smooth"});});
+$("cancel-edit").addEventListener("click",resetProductForm);
+$("orders-list").addEventListener("click",async e=>{const b=e.target.closest("[data-order]");if(!b)return;const id=b.dataset.order;const estado=$("state-"+id).value;b.disabled=true;b.textContent="A guardar...";const {error}=await db.from("encomendas").update({estado,atualizado_em:new Date().toISOString()}).eq("id",id);b.disabled=false;b.textContent="Actualizar estado";$("orders-msg").textContent=error?"Erro: "+error.message:"Estado da encomenda actualizado.";if(!error){try{await loadAll();}catch(err){$("orders-msg").textContent=err.message;}}});
+$("refresh-btn").addEventListener("click",()=>loadAll().catch(e=>$("orders-msg").textContent=e.message));
+$("logout-btn").addEventListener("click",async()=>{await supabase.auth.signOut();showLogin("Sessão terminada.");});
+(async()=>{try{const {data:{session},error}=await supabase.auth.getSession();if(error)throw error;if(session?.user)await confirmAdmin(session.user);}catch(err){console.error(err);showLogin("Não foi possível inicializar o painel: "+err.message);}})();
 </script>
-</body>
-</html>
+</body></html>
