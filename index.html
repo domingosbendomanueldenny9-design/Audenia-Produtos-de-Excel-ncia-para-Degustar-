@@ -210,6 +210,30 @@
       color: #26332D !important;
       border-color: #B8860B !important;
     }
+    /* Melhorar nitidez e contraste da leitura sobre a fotografia agrícola */
+    body { color: #203326 !important; }
+    main { color: #203326 !important; }
+    main h1, main h2, main h3, main h4,
+    main [class*="font-black"], main [class*="font-extrabold"] {
+      color: #173D25;
+      text-shadow: 0 1px 0 rgba(255,255,255,.85);
+    }
+    main p, main li, main label, main small, main dt, main dd,
+    main [class*="text-slate-400"], main [class*="text-slate-500"],
+    main [class*="text-slate-600"], main [class*="text-gray-400"],
+    main [class*="text-gray-500"], main [class*="text-gray-600"] {
+      color: #26382C !important;
+      text-shadow: 0 1px 0 rgba(255,255,255,.72);
+    }
+    main section, main article {
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+    main input, main select, main textarea {
+      color: #172B1D !important;
+      background-color: #FFFFFF !important;
+      border-color: #718B69 !important;
+    }
     @media print {
       header, button, .no-print { display: none !important; }
       body { background: #fff !important; color: #111827 !important; }
