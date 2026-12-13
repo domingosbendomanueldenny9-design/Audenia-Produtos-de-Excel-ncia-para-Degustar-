@@ -1595,12 +1595,11 @@
       );
     }
 
-    function finalizarCompraWhatsApp() {
+    async function finalizarCompraWhatsApp() {
       esconderErroCesto();
 
       let subtotal = 0;
       const linhasProdutos = [];
-
       PRODUTOS.forEach(prod => {
         const kg = cestoKg[prod.id] || 0;
         if (kg > 0) {
@@ -1614,7 +1613,6 @@
         mostrarErroCesto('Adicione pelo menos um produto ao cesto antes de finalizar.');
         return;
       }
-
       if (subtotal < PEDIDO_MINIMO) {
         mostrarErroCesto(`O pedido mínimo para entrega ao domicílio é de 5.000 Kzs. Faltam ${formatarKzs(PEDIDO_MINIMO - subtotal)}.`);
         return;
@@ -1622,17 +1620,10 @@
 
       const nome = (document.getElementById('cesto-nome')?.value || '').trim();
       const telefone = (document.getElementById('cesto-telefone')?.value || '').trim();
-      const referencia = (document.getElementById('cesto-referencia')?.value || '').trim();
-
-      if (!nome) {
-        mostrarErroCesto('Preencha o seu nome completo.');
-        return;
-      }
-      if (!telefone) {
-        mostrarErroCesto('Preencha o seu telefone ou WhatsApp.');
-        return;
-      }
-      if (!referencia || referencia.length < 5) {
+      const referenciaEntrega = (document.getElementById('cesto-referencia')?.value || '').trim();
+      if (!nome) { mostrarErroCesto('Preencha o seu nome completo.'); return; }
+      if (!telefone) { mostrarErroCesto('Preencha o seu telefone ou WhatsApp.'); return; }
+      if (!referenciaEntrega || referenciaEntrega.length < 5) {
         mostrarErroCesto('Preencha o bairro/rua e um ponto de referência obrigatório.');
         return;
       }
@@ -1641,59 +1632,101 @@
       const extraDist = Number(distSelect?.value || 0);
       const distLabel = distSelect?.options[distSelect.selectedIndex]?.text || 'Distância';
       const taxa = TAXA_BASE + extraDist;
-      const totalGeral = subtotal + taxa;
       const horario = document.getElementById('cesto-horario')?.value || 'Manhã (08:00–12:00)';
       const pagamento = document.getElementById('cesto-pagamento')?.value || 'Pagamento em Casa';
-
       const linhasGps = gpsCoords
-        ? [
-            `• GPS: Lat ${gpsCoords.lat}, Lng ${gpsCoords.lng}`,
-            `• Mapa: ${gpsCoords.mapsUrl}`
-          ]
+        ? [`• GPS: Lat ${gpsCoords.lat}, Lng ${gpsCoords.lng}`, `• Mapa: ${gpsCoords.mapsUrl}`]
         : ['• GPS: Não capturado'];
 
-      const referenciaPedido = 'AUD-' + Date.now().toString().slice(-6);
+      // Abre a janela durante o clique do cliente para evitar bloqueio de pop-ups no Safari.
+      const janelaWhatsApp = window.open('about:blank', '_blank');
+      const botaoFinalizar = document.querySelector('[onclick="finalizarCompraWhatsApp()"]');
+      if (botaoFinalizar) { botaoFinalizar.disabled = true; botaoFinalizar.textContent = 'A registar encomenda...'; }
 
-      const mensagem = [
-        '🛒 *NOVO PEDIDO — AUDENIA (Produtos de Excelência para Degustar)*',
-        `🔎 *Referência do pedido:* ${referenciaPedido}`,
-        '',
-        '*Produtos:*',
-        ...linhasProdutos,
-        '',
-        `*Subtotal Produtos:* ${formatarKzs(subtotal)}`,
-        `*Deslocamento (${distLabel}):* ${formatarKzs(taxa)}`,
-        `*TOTAL ESTIMADO:* ${formatarKzs(totalGeral)}`,
-        `*Janela de Horário:* ${horario}`,
-        `*Forma de Pagamento:* ${pagamento}`,
-        '',
-        '*Entrega e Cliente:*',
-        `• Nome: ${nome}`,
-        `• Telefone/WhatsApp: ${telefone}`,
-        `• Bairro/Rua & Ponto de Referência: ${referencia}`,
-        ...linhasGps,
-        '',
-        `WhatsApp: 951 096 474 | Express: 929 389 415 | IBAN: ${IBAN_NUM} | FB: ${FACEBOOK_NOME}`
-      ].join('\n');
+      try {
+        const resposta = await fetch('https://ugdovbneolooyuyghcex.supabase.co/functions/v1/audenia-encomendas', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': 'sb_publishable_yYnDFKg59Z3H7kmhdNuynw_CJa895al'
+          },
+          body: JSON.stringify({
+            action: 'criar',
+            dados: {
+              nome_cliente: nome,
+              telefone_cliente: telefone,
+              itens: cestoKg,
+              taxa_entrega_kz: taxa,
+              metodo_pagamento: pagamento,
+              endereco_entrega: referenciaEntrega,
+              zona_entrega: distLabel,
+              observacoes: [`Horário preferido: ${horario}`, gpsCoords ? `GPS: ${gpsCoords.lat}, ${gpsCoords.lng} (${gpsCoords.mapsUrl})` : 'GPS não capturado'].join(' | ')
+            }
+          })
+        });
+        const resultado = await resposta.json();
+        if (!resposta.ok || !resultado.ok || !resultado.encomenda) {
+          throw new Error(resultado.error || 'Não foi possível registar a encomenda online.');
+        }
 
-      const waUrl = `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(mensagem)}`;
-      ultimaMensagem = mensagem;
+        const encomenda = resultado.encomenda;
+        const referenciaPedido = encomenda.referencia;
+        const tokenAcompanhamento = encomenda.token;
+        const totalGeral = Number(encomenda.total_kz);
+        const linkAcompanhamento = `https://domingosbendomanueldenny9-design.github.io/Audenia-Produtos-de-Excel-ncia-para-Degustar-/acompanhar.html?ref=${encodeURIComponent(referenciaPedido)}&token=${encodeURIComponent(tokenAcompanhamento)}`;
 
-      guardarNoHistorico({
-        id: referenciaPedido,
-        estadoLocal: 'Mensagem preparada — aguarda confirmação no WhatsApp',
-        data: new Date().toLocaleString('pt-PT'),
-        cliente: nome,
-        telefone,
-        total: totalGeral,
-        itens: { ...cestoKg },
-        mensagem,
-        waUrl
-      });
+        const mensagem = [
+          '🛒 *NOVA ENCOMENDA ONLINE — AUDENIA (Produtos de Excelência para Degustar)*',
+          `🔎 *Referência:* ${referenciaPedido}`,
+          `📦 *Estado inicial:* Recebida`,
+          '',
+          '*Produtos:*',
+          ...linhasProdutos,
+          '',
+          `*Subtotal Produtos:* ${formatarKzs(subtotal)}`,
+          `*Deslocamento (${distLabel}):* ${formatarKzs(taxa)}`,
+          `*TOTAL ESTIMADO:* ${formatarKzs(totalGeral)}`,
+          `*Janela de Horário:* ${horario}`,
+          `*Forma de Pagamento:* ${pagamento}`,
+          '',
+          '*Entrega e Cliente:*',
+          `• Nome: ${nome}`,
+          `• Telefone/WhatsApp: ${telefone}`,
+          `• Bairro/Rua & Ponto de Referência: ${referenciaEntrega}`,
+          ...linhasGps,
+          '',
+          `🔐 *Código privado de acompanhamento:* ${tokenAcompanhamento}`,
+          `🌐 *Acompanhar encomenda:* ${linkAcompanhamento}`,
+          '',
+          `WhatsApp: 951 096 474 | Express: 929 389 415 | IBAN: ${IBAN_NUM} | FB: ${FACEBOOK_NOME}`
+        ].join('\\n');
 
-      window.open(waUrl, '_blank', 'noopener,noreferrer');
-      abrirModalConfirmacao(mensagem, waUrl);
-      mostrarToast('Mensagem preparada. Confirme o envio no WhatsApp.');
+        const waUrl = `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(mensagem)}`;
+        ultimaMensagem = mensagem;
+        guardarNoHistorico({
+          id: referenciaPedido,
+          estadoLocal: 'Recebida online — aguarda confirmação da Audenia',
+          data: new Date().toLocaleString('pt-PT'),
+          cliente: nome,
+          telefone,
+          total: totalGeral,
+          itens: { ...cestoKg },
+          mensagem,
+          waUrl,
+          trackingToken: tokenAcompanhamento,
+          trackingUrl: linkAcompanhamento
+        });
+
+        if (janelaWhatsApp) janelaWhatsApp.location.href = waUrl;
+        else window.location.href = waUrl;
+        abrirModalConfirmacao(mensagem, waUrl, 'Encomenda registada — ' + referenciaPedido);
+        mostrarToast('Encomenda registada online! Confirme o envio da mensagem no WhatsApp.');
+      } catch (erro) {
+        if (janelaWhatsApp) janelaWhatsApp.close();
+        mostrarErroCesto(erro.message || 'Falha ao registar a encomenda. Tente novamente.');
+      } finally {
+        if (botaoFinalizar) { botaoFinalizar.disabled = false; botaoFinalizar.textContent = 'Finalizar pelo WhatsApp'; }
+      }
     }
 
     function enviarOrcamentoEvento(event) {
