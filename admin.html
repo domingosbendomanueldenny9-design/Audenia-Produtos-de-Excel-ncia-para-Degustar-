@@ -210,7 +210,8 @@ async function carregarEncomendas(){
         </div>
       </article>`;
     }).join(""):'<div class="bg-white border border-amber-200 rounded-xl p-8 text-center text-slate-500">Ainda não existem encomendas online.</div>';
-    el("dashboard-msg").textContent="Dados actualizados. "+rows.length+" encomenda(s) carregada(s).";\n    await carregarCatalogoAdmin();
+    el("dashboard-msg").textContent="Dados actualizados. "+rows.length+" encomenda(s) carregada(s).";
+    await carregarCatalogoAdmin();
   }catch(error){el("dashboard-msg").textContent=error.message;}
 }
 window.guardarEstado=async function(id){
