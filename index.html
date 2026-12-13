@@ -888,6 +888,14 @@
     </section>
   </main>
 
+  <!-- Atalho de compra: aparece automaticamente quando há produtos no cesto. -->
+  <div id="atalho-finalizar-compra" class="fixed bottom-3 left-3 right-3 z-40 hidden sm:left-auto sm:right-5 sm:w-[360px]">
+    <button type="button" onclick="abrirGavetaCesto()" class="w-full flex items-center justify-center gap-2 rounded-2xl border-2 border-white bg-[#D9A441] px-5 py-4 text-base font-black uppercase tracking-wide text-[#17451F] shadow-2xl ring-2 ring-[#287A36] transition-all duration-150 hover:bg-[#E7B64F] active:translate-y-1 active:scale-[0.98]">
+      🛒 FINALIZAR COMPRA <span aria-hidden="true">→</span>
+    </button>
+    <p class="mt-1 rounded-lg bg-white/95 px-2 py-1 text-center text-[10px] font-bold text-[#287A36] shadow">O seu cesto já tem produtos. Toque para concluir a encomenda.</p>
+  </div>
+
   <!-- Gaveta Lateral do Cesto -->
   <div id="overlay-cesto" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-2xs flex justify-end">
     <aside class="w-full max-w-xl bg-white h-full overflow-y-auto p-5 sm:p-7 flex flex-col justify-between gap-6 shadow-2xl border-l border-[#E9D89B]">
@@ -2100,6 +2108,8 @@
 
       document.getElementById('badge-cesto-kg').textContent = `${totalKg} kg`;
       document.getElementById('badge-cesto-total').textContent = formatarKzs(subtotal);
+      const atalhoFinalizar = document.getElementById('atalho-finalizar-compra');
+      if (atalhoFinalizar) atalhoFinalizar.classList.toggle('hidden', totalKg <= 0);
       const flutuanteQtd = document.getElementById('cesto-flutuante-qtd');
       const flutuanteTotal = document.getElementById('cesto-flutuante-total');
       if (flutuanteQtd) flutuanteQtd.textContent = totalKg + ' kg';
