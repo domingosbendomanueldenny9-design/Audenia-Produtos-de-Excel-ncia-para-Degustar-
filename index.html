@@ -1652,9 +1652,11 @@
           ]
         : ['• GPS: Não capturado'];
 
+      const referenciaPedido = 'AUD-' + Date.now().toString().slice(-6);
+
       const mensagem = [
         '🛒 *NOVO PEDIDO — AUDENIA (Produtos de Excelência para Degustar)*',
-        '🏷️ Preço de Arrepiar',
+        `🔎 *Referência do pedido:* ${referenciaPedido}`,
         '',
         '*Produtos:*',
         ...linhasProdutos,
@@ -1678,7 +1680,8 @@
       ultimaMensagem = mensagem;
 
       guardarNoHistorico({
-        id: 'AUD-' + Date.now().toString().slice(-6),
+        id: referenciaPedido,
+        estadoLocal: 'Mensagem preparada — aguarda confirmação no WhatsApp',
         data: new Date().toLocaleString('pt-PT'),
         cliente: nome,
         telefone,
@@ -1810,6 +1813,11 @@
       }
     }
 
+    function consultarEstadoPedido(id, cliente) {
+      const texto = `Olá Audenia! Gostaria de consultar o estado do meu pedido ${id}. Nome: ${cliente || ''}.`;
+      window.open(`https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener,noreferrer');
+    }
+
     function abrirHistoricoModal() {
       const lista = document.getElementById('lista-historico');
       const registos = obterHistorico();
@@ -1827,11 +1835,13 @@
                   <span class="text-xs font-bold text-slate-500">${escaparHtml(reg.data)}</span>
                 </div>
                 <p class="text-sm font-black text-[#14532d]">Total: ${formatarKzs(reg.total)}</p>
+                <p class="text-xs text-slate-600">Estado neste dispositivo: ${escaparHtml(reg.estadoLocal || 'Registo guardado localmente')}</p>
                 <div class="flex flex-wrap gap-2 pt-1">
                   <button type="button" onclick="repetirPedido(${idx})" class="px-2.5 py-1.5 rounded-lg bg-[#d97706] hover:bg-amber-500 text-white font-extrabold text-[11px] cursor-pointer">
                     Repetir no Cesto
                   </button>
-                  ${linkSeguro ? `<a href="${escaparHtml(linkSeguro)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-[#14532d] text-white font-bold text-[11px]">Abrir no WhatsApp</a>` : ''}
+                  <a href="https://wa.me/244951096474?text=${encodeURIComponent('Olá Audenia! Gostaria de consultar o estado do meu pedido ' + reg.id + '. Nome: ' + (reg.cliente || '') + '.')}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-emerald-700 text-white font-bold text-[11px]">Consultar estado</a>
+                  ${linkSeguro ? `<a href="${escaparHtml(linkSeguro)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-[#14532d] text-white font-bold text-[11px]">Ver mensagem do pedido</a>` : ''}
                 </div>
               </div>
             `;
