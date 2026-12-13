@@ -155,6 +155,56 @@
         transition-duration: 0.01ms !important;
       }
     }
+    /* Nova identidade: estrutura verde-alface e todos os botões dourados */
+    body {
+      background-color: #F1F8E9 !important;
+    }
+    header {
+      background-color: #7CB342 !important;
+    }
+    header > div:first-child {
+      background-color: #558B2F !important;
+      border-color: #D9A441 !important;
+    }
+    header > div:last-child {
+      background-color: #7CB342 !important;
+      border-color: #D9A441 !important;
+    }
+    main {
+      background-color: #F1F8E9;
+    }
+    body button,
+    body a[class*="rounded"],
+    header button,
+    header nav a,
+    header nav button {
+      background: #D9A441 !important;
+      background-image: none !important;
+      color: #26332D !important;
+      border-color: #B8860B !important;
+      font-weight: 800;
+    }
+    body button:hover,
+    body a[class*="rounded"]:hover,
+    header button:hover,
+    header nav a:hover,
+    header nav button:hover {
+      background: #E6B94F !important;
+      color: #26332D !important;
+    }
+    body button:active,
+    body a[class*="rounded"]:active,
+    header button:active,
+    header nav a:active,
+    header nav button:active {
+      background: #C4932F !important;
+    }
+    .audenia-actions-vertical > button,
+    .audenia-actions-vertical > a {
+      background: #D9A441 !important;
+      color: #26332D !important;
+      border-color: #B8860B !important;
+    }
     @media print {
       header, button, .no-print { display: none !important; }
       body { background: #fff !important; color: #111827 !important; }
