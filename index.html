@@ -19,7 +19,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
@@ -252,6 +252,28 @@
       background-color: #FFFFFF !important;
       border-color: #718B69 !important;
     }
+    /* Tipografia especial exclusiva da apresentação institucional */
+    .audenia-presentation h2 {
+      font-family: 'Playfair Display', Georgia, serif !important;
+      font-weight: 800 !important;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+    .audenia-presentation p {
+      font-family: 'Lora', Georgia, serif !important;
+      font-size: 0.96rem;
+      line-height: 1.8 !important;
+      letter-spacing: 0.005em;
+    }
+    .audenia-presentation > div:first-child span {
+      font-family: 'Inter', sans-serif !important;
+      letter-spacing: 0.035em;
+    }
+    .audenia-presentation .grid > div {
+      font-family: 'Lora', Georgia, serif !important;
+      font-weight: 600;
+      line-height: 1.5;
+    }
     @media print {
       header, button, .no-print { display: none !important; }
       body { background: #fff !important; color: #111827 !important; }
@@ -340,7 +362,7 @@
 
         <!-- Apresentação institucional da Audenia -->
         <div class="lg:col-span-5">
-          <div class="h-full bg-[#FFF9E9] text-slate-900 rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
+          <div class="audenia-presentation h-full bg-[#FFF9E9] text-slate-900 rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
             <div class="flex items-center justify-between gap-2">
               <span class="px-3 py-1 rounded-full bg-[#F4E9C8] text-[#D9A441] border border-[#D9A441] text-xs font-black">
                 Conheça a Audenia
