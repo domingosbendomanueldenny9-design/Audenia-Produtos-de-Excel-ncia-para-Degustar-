@@ -273,6 +273,19 @@
       color: #26332D !important;
       border-color: #B8860B !important;
     }
+    /* Cabeçalho: logótipo à esquerda, cesto ao centro e menu à direita */
+    .audenia-header-main { grid-template-columns: minmax(0,1fr) auto auto !important; }
+    .audenia-cart-button { justify-self: center; white-space: nowrap; min-height: 48px; }
+    .audenia-menu-dropdown { justify-self: end; position: relative; }
+    .audenia-menu-title { min-width: 104px !important; min-height: 48px; }
+    .audenia-menu-content { position: absolute; right: 0; top: calc(100% + 4px); z-index: 60; width: min(92vw, 420px); max-height: 72vh; overflow-y: auto; background: #287A36; border: 2px solid #D9A441; border-radius: 14px; padding: 10px; box-shadow: 0 12px 28px rgba(0,0,0,.22); }
+    .audenia-menu-content nav { display: grid !important; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px !important; }
+    .audenia-menu-content nav > a, .audenia-menu-content nav > button { min-height: 42px; white-space: normal !important; text-align: center; }
+    @media (max-width: 390px) {
+      .audenia-header-main { gap: 5px !important; }
+      .audenia-cart-button { padding: 9px 8px !important; gap: 5px !important; font-size: 12px !important; }
+      .audenia-menu-title { min-width: 78px !important; padding: 8px 9px !important; font-size: 13px !important; }
+    }
     /* Menu recolhível: todos os comandos ficam dentro, excepto o cesto */
     .audenia-menu-dropdown { padding: 5px 0 8px; }
     .audenia-menu-title {
@@ -393,7 +406,7 @@
     </div>
 
     <div class="max-w-7xl mx-auto px-2.5 sm:px-6">
-      <div class="min-h-[68px] sm:min-h-[88px] lg:min-h-[98px] flex items-center justify-between gap-1.5 sm:gap-4 py-2">
+      <div class="audenia-header-main min-h-[68px] sm:min-h-[88px] lg:min-h-[98px] grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-2 sm:gap-4 py-2">
         <a href="#topo" aria-label="Audenia Produtos — página inicial" class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
           <span class="w-10 h-10 sm:w-14 sm:h-14 lg:w-[68px] lg:h-[68px] rounded-xl sm:rounded-2xl overflow-hidden shrink-0 ring-2 ring-[#D9A441] shadow-md bg-white p-0.5">
             <img src="assets/audenia-logo.jpg" alt="Logótipo oficial Audenia Produtos" class="w-full h-full object-contain rounded-[inherit]" width="136" height="136" decoding="async" />
@@ -405,20 +418,14 @@
           </span>
         </a>
 
-        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
           <button type="button" onclick="abrirGavetaCesto()" aria-label="Abrir cesto de compras"
-            class="inline-flex items-center justify-center gap-1 sm:gap-2 px-2 sm:px-3 py-2 sm:py-2.5 rounded-xl sm:rounded-2xl bg-[#287A36] hover:bg-[#226B31] text-white font-extrabold text-[10px] sm:text-xs lg:text-sm shadow-md border border-[#D9A441] transition-colors">
-            <span class="text-base sm:text-lg">🛒</span>
-            <span class="hidden sm:inline">Cesto</span>
-            <span id="badge-cesto-kg" class="px-1.5 py-0.5 rounded-full bg-[#D9A441] text-white text-[9px] sm:text-[10px] font-black">0 kg</span>
+            class="audenia-cart-button inline-flex items-center justify-center gap-2 px-3 sm:px-5 py-3 rounded-xl sm:rounded-2xl bg-[#287A36] hover:bg-[#226B31] text-white font-extrabold text-sm sm:text-base shadow-md border-2 border-[#D9A441] transition-colors">
+            <span class="text-xl sm:text-2xl">🛒</span>
+            <span>Cesto</span>
+            <span id="badge-cesto-kg" class="px-2 py-1 rounded-full bg-[#D9A441] text-[#17451F] text-[10px] sm:text-xs font-black">0 kg</span>
             <span id="badge-cesto-total" class="hidden lg:inline text-[#E9D89B] font-bold text-[11px]">0 Kzs</span>
           </button>
-        </div>
-      </div>
-    </div>
-
-    <div class="bg-[#287A36] border-y border-[#FFF9E9]0/70">
-      <div class="max-w-7xl mx-auto px-1.5 sm:px-5">
+ 
         <details class="audenia-menu-dropdown">
           <summary class="audenia-menu-title" aria-label="Abrir menu principal">MENU <span aria-hidden="true">☰</span></summary>
           <div class="audenia-menu-content">
@@ -461,7 +468,11 @@
         </details>
       </div>
     </div>
+      </div>
+    </div>
 
+    <div class="bg-[#287A36] border-y border-[#FFF9E9]0/70">
+      <div class="max-w-7xl mx-auto px-1.5 sm:px-5">
         <!-- Apresentação institucional da Audenia -->
         <div class="lg:col-span-5">
           <div class="audenia-presentation h-full bg-[#FFF9E9] text-slate-900 rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
