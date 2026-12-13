@@ -92,6 +92,40 @@
         <div class="bg-white rounded-xl border border-amber-200 p-3"><p class="text-xs text-slate-500">Em preparação</p><p id="count-prep" class="text-2xl font-black">0</p></div>
         <div class="bg-white rounded-xl border border-amber-200 p-3"><p class="text-xs text-slate-500">Em entrega</p><p id="count-delivery" class="text-2xl font-black">0</p></div>
       </div>
+      <section class="bg-white rounded-2xl border border-emerald-200 p-4 sm:p-5 space-y-4">
+        <div><h2 class="text-xl font-black text-[#14532d]">Gestão do catálogo</h2><p class="text-sm text-slate-600">Edite produtos, preços, fotografias e registe entradas ou saídas de stock.</p></div>
+        <div id="catalog-msg" class="text-sm text-slate-600" role="status"></div>
+        <form id="product-form" class="grid sm:grid-cols-2 gap-3 bg-[#faf7f2] rounded-xl p-3">
+          <input id="p-slug" required placeholder="Identificador (ex.: arroz)" class="border rounded-lg p-2 text-sm">
+          <input id="p-code" placeholder="Código (ex.: AUD-01)" class="border rounded-lg p-2 text-sm">
+          <input id="p-name" required placeholder="Nome do produto" class="border rounded-lg p-2 text-sm">
+          <select id="p-category" required class="border rounded-lg p-2 text-sm"><option value="">Escolha a categoria</option></select>
+          <input id="p-price" type="number" min="0" step="1" required placeholder="Preço por kg (Kz)" class="border rounded-lg p-2 text-sm">
+          <input id="p-image" type="url" placeholder="URL da imagem principal (https://...)" class="border rounded-lg p-2 text-sm">
+          <textarea id="p-description" placeholder="Descrição do produto" class="border rounded-lg p-2 text-sm sm:col-span-2"></textarea>
+          <label class="text-sm flex items-center gap-2"><input id="p-active" type="checkbox" checked> Produto activo na loja</label>
+          <label class="text-sm flex items-center gap-2"><input id="p-stock-control" type="checkbox"> Controlar stock (bloqueio será activado numa fase seguinte)</label>
+          <button class="sm:col-span-2 bg-[#14532d] text-white rounded-lg p-3 font-bold">Guardar produto / preço</button>
+        </form>
+        <div class="grid sm:grid-cols-2 gap-3 bg-amber-50 rounded-xl p-3">
+          <form id="stock-form" class="space-y-2">
+            <h3 class="font-black text-[#14532d]">Movimento de stock</h3>
+            <select id="stock-product" required class="w-full border rounded-lg p-2 text-sm"><option value="">Produto</option></select>
+            <input id="stock-qty" type="number" step="0.01" min="0.01" required placeholder="Quantidade em kg" class="w-full border rounded-lg p-2 text-sm">
+            <select id="stock-reason" class="w-full border rounded-lg p-2 text-sm"><option value="entrada">Entrada</option><option value="saida">Saída</option><option value="devolucao">Devolução</option><option value="correccao">Correcção</option></select>
+            <input id="stock-note" placeholder="Nota (opcional)" class="w-full border rounded-lg p-2 text-sm">
+            <button class="w-full bg-amber-600 text-white rounded-lg p-2 font-bold">Registar movimento</button>
+          </form>
+          <form id="image-form" class="space-y-2">
+            <h3 class="font-black text-[#14532d]">Adicionar fotografia</h3>
+            <select id="image-product" required class="w-full border rounded-lg p-2 text-sm"><option value="">Produto</option></select>
+            <input id="image-url" type="url" required placeholder="URL HTTPS da fotografia" class="w-full border rounded-lg p-2 text-sm">
+            <label class="text-sm flex items-center gap-2"><input id="image-primary" type="checkbox"> Definir como imagem principal</label>
+            <button class="w-full border border-emerald-700 text-[#14532d] rounded-lg p-2 font-bold">Adicionar fotografia</button>
+          </form>
+        </div>
+        <div id="catalog-products" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </section>
       <p id="dashboard-msg" role="status" class="text-sm text-slate-600"></p>
       <div id="orders" class="space-y-3"></div>
     </section>
@@ -115,6 +149,43 @@ async function chamarApi(payload) {
 }
 function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function money(value){return Number(value||0).toLocaleString("pt-PT")+" Kz";}
+async function carregarCatalogoAdmin(){
+  el("catalog-msg").textContent="A carregar catálogo...";
+  try{
+    const result=await chamarApi({action:"admin_catalogo_listar"});
+    const cats=result.categorias||[], products=result.produtos||[];
+    el("p-category").innerHTML='<option value="">Escolha a categoria</option>'+cats.map(c=>'<option value="'+escapeHtml(c.id)+'">'+escapeHtml(c.nome)+'</option>').join("");
+    const options='<option value="">Produto</option>'+products.map(p=>'<option value="'+escapeHtml(p.slug)+'">'+escapeHtml(p.nome)+'</option>').join("");
+    el("stock-product").innerHTML=options;el("image-product").innerHTML=options;
+    el("catalog-products").innerHTML=products.map(p=>'<article class="border border-amber-200 rounded-xl p-3 bg-white space-y-1"><p class="font-black text-[#14532d]">'+escapeHtml(p.nome)+'</p><p class="text-sm">'+money(p.preco_kz)+'/kg</p><p class="text-xs text-slate-500">Stock: '+Number(p.stock_kg||0)+' kg · '+(p.activo?'Activo':'Inactivo')+'</p><button type="button" class="text-xs underline font-bold text-[#14532d]" onclick="editarProdutoCatalogo(\''+escapeHtml(p.slug)+'\')">Editar neste formulário</button></article>').join("");
+    window.__catalogProducts=products;
+    el("catalog-msg").textContent=products.length+" produto(s) e "+cats.length+" categoria(s) carregados.";
+  }catch(error){el("catalog-msg").textContent=error.message;}
+}
+window.editarProdutoCatalogo=function(slug){
+ const p=(window.__catalogProducts||[]).find(x=>x.slug===slug);if(!p)return;
+ el("p-slug").value=p.slug;el("p-slug").readOnly=true;el("p-code").value=p.codigo||"";
+ el("p-name").value=p.nome;el("p-category").value=p.categoria_id;el("p-price").value=p.preco_kz;
+ el("p-image").value=p.imagem_principal_url||"";el("p-description").value=p.descricao||"";
+ el("p-active").checked=!!p.activo;el("p-stock-control").checked=!!p.controla_stock;
+ el("catalog-msg").textContent="A editar "+p.nome+". Altere os campos e guarde.";
+};
+el("product-form").addEventListener("submit",async e=>{
+ e.preventDefault();el("catalog-msg").textContent="A guardar produto...";
+ try{await chamarApi({action:"admin_produto_guardar",slug:el("p-slug").value,codigo:el("p-code").value,nome:el("p-name").value,categoria_id:el("p-category").value,preco_kz:Number(el("p-price").value),imagem_principal_url:el("p-image").value,descricao:el("p-description").value,activo:el("p-active").checked,controla_stock:el("p-stock-control").checked});el("p-slug").readOnly=false;el("product-form").reset();el("p-active").checked=true;await carregarCatalogoAdmin();el("catalog-msg").textContent="Produto guardado com sucesso.";}
+ catch(error){el("catalog-msg").textContent=error.message;}
+});
+el("stock-form").addEventListener("submit",async e=>{
+ e.preventDefault();const reason=el("stock-reason").value;let qty=Math.abs(Number(el("stock-qty").value));if(reason==="saida")qty=-qty;
+ el("catalog-msg").textContent="A registar movimento...";
+ try{await chamarApi({action:"admin_stock_movimento",produto_slug:el("stock-product").value,variacao_kg:qty,motivo:reason,nota:el("stock-note").value});el("stock-form").reset();await carregarCatalogoAdmin();el("catalog-msg").textContent="Movimento de stock registado.";}
+ catch(error){el("catalog-msg").textContent=error.message;}
+});
+el("image-form").addEventListener("submit",async e=>{
+ e.preventDefault();el("catalog-msg").textContent="A adicionar fotografia...";
+ try{await chamarApi({action:"admin_imagem_adicionar",produto_slug:el("image-product").value,url:el("image-url").value,principal:el("image-primary").checked});el("image-form").reset();await carregarCatalogoAdmin();el("catalog-msg").textContent="Fotografia adicionada.";}
+ catch(error){el("catalog-msg").textContent=error.message;}
+});
 async function carregarEncomendas(){
   el("dashboard-msg").textContent="A carregar encomendas...";
   try{
@@ -139,7 +210,7 @@ async function carregarEncomendas(){
         </div>
       </article>`;
     }).join(""):'<div class="bg-white border border-amber-200 rounded-xl p-8 text-center text-slate-500">Ainda não existem encomendas online.</div>';
-    el("dashboard-msg").textContent="Dados actualizados. "+rows.length+" encomenda(s) carregada(s).";
+    el("dashboard-msg").textContent="Dados actualizados. "+rows.length+" encomenda(s) carregada(s).";\n    await carregarCatalogoAdmin();
   }catch(error){el("dashboard-msg").textContent=error.message;}
 }
 window.guardarEstado=async function(id){
