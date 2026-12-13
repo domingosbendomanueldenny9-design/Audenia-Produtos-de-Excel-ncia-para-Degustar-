@@ -275,7 +275,7 @@
     }
     /* Cabeçalho: logótipo à esquerda, cesto ao centro e menu à direita */
     .audenia-header-main { grid-template-columns: minmax(0,1fr) auto minmax(0,1fr) !important; }
-    .audenia-cart-button { justify-self: center; white-space: nowrap; min-height: 48px; }
+    .audenia-cart-button { justify-self: center; white-space: nowrap; min-height: 48px; min-width: 64px; }
     .audenia-menu-dropdown { justify-self: end; position: relative; }
     .audenia-menu-title { min-width: 104px !important; min-height: 48px; }
     .audenia-menu-content { position: absolute; right: 0; top: calc(100% + 4px); z-index: 60; width: min(92vw, 420px); max-height: 72vh; overflow-y: auto; background: #287A36; border: 2px solid #D9A441; border-radius: 14px; padding: 10px; box-shadow: 0 12px 28px rgba(0,0,0,.22); }
@@ -420,8 +420,7 @@
 
           <button type="button" onclick="abrirGavetaCesto()" aria-label="Abrir cesto de compras"
             class="audenia-cart-button inline-flex items-center justify-center gap-2 px-3 sm:px-5 py-3 rounded-xl sm:rounded-2xl bg-[#287A36] hover:bg-[#226B31] text-white font-extrabold text-sm sm:text-base shadow-md border-2 border-[#D9A441] transition-colors">
-            <span class="text-xl sm:text-2xl">🛒</span>
-            <span>Cesto</span>
+            <span class="text-2xl sm:text-3xl leading-none" aria-hidden="true">🛒</span>
             <span id="badge-cesto-kg" class="px-2 py-1 rounded-full bg-[#D9A441] text-[#17451F] text-[10px] sm:text-xs font-black">0 kg</span>
             <span id="badge-cesto-total" class="hidden lg:inline text-[#E9D89B] font-bold text-[11px]">0 Kzs</span>
           </button>
