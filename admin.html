@@ -28,11 +28,21 @@
 </section>
 </main>
 <script>
+const $=id=>document.getElementById(id);
+// Regista primeiro o botão de recuperação para nunca ficar sem resposta, mesmo se a biblioteca externa falhar.
+let supabaseClient=null;
+$("forgot-btn").addEventListener("click",async()=>{
+ const email=$("email").value.trim();
+ if(!email){$("login-msg").textContent="Escreva primeiro o seu e-mail.";return;}
+ if(!supabaseClient){$("login-msg").textContent="O serviço de segurança ainda não carregou. Actualize a página e tente novamente; se continuar, avise-nos.";return;}
+ const b=$("forgot-btn");b.disabled=true;$("login-msg").textContent="A enviar pedido de recuperação...";
+ try{const redirect=window.location.origin+window.location.pathname;const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:redirect});if(error)throw error;$("login-msg").textContent="Pedido enviado. Verifique a caixa de entrada e o spam.";}catch(err){$("login-msg").textContent="Falha no pedido: "+(err.message||"erro desconhecido");}finally{b.disabled=false;}
+});
 const SUPABASE_URL="https://ykseorzdpqvivnlgydeh.supabase.co";
 const SUPABASE_KEY="sb_publishable_aaPVs8U1e8gKTrCM1oYYiA_mm_ZV9xF";
-const supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+if(window.supabase&&typeof window.supabase.createClient==="function"){supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);}
+const supabase=supabaseClient;
 const db=supabase.schema("audenia_produtos");
-const $=id=>document.getElementById(id);
 let products=[],categories=[],orders=[],editingId=null;
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=v=>Number(v||0).toLocaleString("pt-AO")+" Kz";
@@ -65,7 +75,6 @@ async function loadAll(){
 }
 function resetProductForm(){editingId=null;$("product-form").reset();$("product-active").checked=true;$("product-name").focus();}
 $("login-form").addEventListener("submit",async e=>{e.preventDefault();const b=$("login-btn");b.disabled=true;b.textContent="A validar...";$("login-msg").textContent="A verificar acesso...";try{const {data,error}=await supabase.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)throw error;if(!data.user)throw new Error("O Supabase não confirmou a conta.");await confirmAdmin(data.user);}catch(err){$("login-msg").textContent=err.message||"Não foi possível entrar.";}finally{b.disabled=false;b.textContent="Entrar no painel";}});
-$("forgot-btn").addEventListener("click",async()=>{const email=$("email").value.trim();if(!email){$("login-msg").textContent="Escreva primeiro o seu e-mail.";return;}const b=$("forgot-btn");b.disabled=true;$("login-msg").textContent="A enviar pedido de recuperação...";try{const redirect=window.location.origin+window.location.pathname;const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:redirect});if(error)throw error;$("login-msg").textContent="Se o endereço estiver registado, receberá um link. Verifique também o spam e abra o link neste mesmo navegador.";}catch(err){$("login-msg").textContent="Falha no pedido: "+err.message;}finally{b.disabled=false;}});
 $("recovery-form").addEventListener("submit",async e=>{e.preventDefault();const p=$("new-password").value;if(p!==$("confirm-password").value){$("recovery-msg").textContent="As palavras-passe não coincidem.";return;}$("recovery-msg").textContent="A guardar nova palavra-passe...";const {error}=await supabase.auth.updateUser({password:p});if(error){$("recovery-msg").textContent="Erro: "+error.message;return;}await supabase.auth.signOut();$("password").value="";showLogin("Palavra-passe alterada. Entre agora com a nova palavra-passe.");});
 supabase.auth.onAuthStateChange((event,session)=>{if(event==="PASSWORD_RECOVERY"){ $("login-box").classList.add("hidden");$("dashboard").classList.add("hidden");$("recovery-box").classList.remove("hidden");$("recovery-msg").textContent="Link de recuperação validado. Defina a nova palavra-passe."; }});
 $("category-form").addEventListener("submit",async e=>{e.preventDefault();$("catalog-msg").textContent="A guardar categoria...";const {error}=await db.from("categorias").insert({nome:$("category-name").value.trim(),descricao:$("category-description").value.trim()||null,imagem_url:$("category-image").value.trim()||null,ativo:true});if(error){$("catalog-msg").textContent=error.message;return;}e.target.reset();try{await loadAll();$("catalog-msg").textContent="Categoria adicionada.";}catch(err){$("catalog-msg").textContent=err.message;}});
