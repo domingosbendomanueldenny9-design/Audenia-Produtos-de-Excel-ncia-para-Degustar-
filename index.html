@@ -4,6 +4,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Audenia — Produtos de Excelência para Degustar. Arroz, feijões, ginguba, milho, farinhas e cabazes. Encomendas para domicílio, eventos e revenda em Angola pelo WhatsApp." />
+  <meta name="theme-color" content="#14532d" />
+  <meta name="color-scheme" content="light" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_AO" />
+  <meta property="og:site_name" content="Audenia" />
+  <meta property="og:title" content="Audenia — Produtos de Excelência para Degustar" />
+  <meta property="og:description" content="Grãos selecionados, farinhas tradicionais, ginguba, milho e cabazes. Encomende pelo WhatsApp." />
+  <meta property="og:url" content="https://domingosbendomanueldenny9-design.github.io/Audenia-Produtos-de-Excel-ncia-para-Degustar-/" />
+  <meta name="twitter:card" content="summary" />
   <title>Audenia — Produtos de Excelência para Degustar</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -43,6 +53,28 @@
       transform: translateY(-3px);
       box-shadow: 0 18px 34px -14px rgba(20, 83, 45, 0.2);
       border-color: #d97706;
+    }
+    /* Acessibilidade, navegação móvel e estados de foco */
+    html { scroll-padding-top: 5.5rem; }
+    a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+    :focus-visible {
+      outline: 3px solid #d97706;
+      outline-offset: 3px;
+    }
+    button, a { touch-action: manipulation; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+    @media print {
+      header, button, .no-print { display: none !important; }
+      body { background: #fff !important; color: #111827 !important; }
+      main { max-width: 100% !important; padding: 0 !important; }
+      section { break-inside: avoid; }
     }
   </style>
 </head>
