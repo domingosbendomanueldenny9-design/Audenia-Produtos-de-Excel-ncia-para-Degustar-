@@ -967,7 +967,14 @@
     let modoContaAudenia = 'entrar';
     let utilizadorAudenia = null;
 
+    function fecharTodasJanelasAudenia(exceptId = null) {
+      ['overlay-cesto', 'modal-produto', 'modal-confirmacao', 'modal-diagnostico', 'modal-historico', 'modal-conta'].forEach(id => {
+        if (id !== exceptId) document.getElementById(id)?.classList.add('hidden');
+      });
+    }
+
     function abrirContaModal() {
+      fecharTodasJanelasAudenia('modal-conta');
       document.getElementById('modal-conta')?.classList.remove('hidden');
       verificarSessaoConta();
     }
@@ -1745,6 +1752,7 @@
     }
 
     function abrirGavetaCesto() {
+      fecharTodasJanelasAudenia('overlay-cesto');
       atualizarTudo();
       document.getElementById('overlay-cesto')?.classList.remove('hidden');
     }
@@ -2046,6 +2054,7 @@
     }
 
     function abrirModalConfirmacao(mensagem, waUrl, titulo = 'Notificação Gerada — 951 096 474') {
+      fecharTodasJanelasAudenia('modal-confirmacao');
       document.getElementById('confirmacao-titulo').textContent = titulo;
       document.getElementById('confirmacao-texto').textContent = mensagem;
       const linkEl = document.getElementById('confirmacao-wa-link');
@@ -2058,6 +2067,7 @@
     }
 
     function abrirModalProduto(id) {
+      fecharTodasJanelasAudenia('modal-produto');
       const prod = PRODUTOS.find(p => p.id === id);
       if (!prod) return;
       document.getElementById('modal-prod-cat').textContent = `${prod.categoriaLabel} • ${prod.codigo}`;
@@ -2081,6 +2091,7 @@
     }
 
     function abrirModalDiagnostico() {
+      fecharTodasJanelasAudenia('modal-diagnostico');
       const grelha = document.getElementById('grelha-diagnostico');
       if (grelha) {
         grelha.innerHTML = PRODUTOS.map(prod => `
@@ -2130,6 +2141,7 @@
     }
 
     function abrirHistoricoModal() {
+      fecharTodasJanelasAudenia('modal-historico');
       const lista = document.getElementById('lista-historico');
       const registos = obterHistorico();
 
@@ -2302,6 +2314,36 @@
       carregarChecklistEquipa();
       atualizarTudo();
     })();
-  </script>
+  
+    // Navegação por janelas: apenas a apresentação aparece ao entrar no site.
+    function mostrarSecaoAudenia(destino = 'inicio') {
+      const secoes = Array.from(document.querySelectorAll('#topo > section'));
+      if (!secoes.length) return;
+      secoes.forEach(secao => secao.classList.add('hidden'));
+
+      if (destino === 'inicio' || destino === 'topo') {
+        secoes[0]?.classList.remove('hidden');
+        document.getElementById('compromisso')?.classList.remove('hidden');
+      } else {
+        const alvo = document.getElementById(destino);
+        if (alvo && alvo.parentElement?.id === 'topo') alvo.classList.remove('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.addEventListener('click', event => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link) return;
+      const destino = decodeURIComponent(link.getAttribute('href').slice(1));
+      if (destino === 'topo' || document.getElementById(destino)?.parentElement?.id === 'topo') {
+        event.preventDefault();
+        mostrarSecaoAudenia(destino || 'inicio');
+      }
+    });
+
+    // Garantir que nenhuma janela secundária fica aberta ao carregar a página.
+    fecharTodasJanelasAudenia();
+    mostrarSecaoAudenia('inicio');
+</script>
 </body>
 </html>
