@@ -1,4 +1,4 @@
-const CACHE_NAME = 'audenia-produtos-v2';
+const CACHE_NAME = 'praca-online-v3';
 const APP_SHELL = [
   './',
   './index.html',
