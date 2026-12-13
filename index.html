@@ -1650,41 +1650,15 @@
       if (botaoFinalizar) { botaoFinalizar.disabled = true; botaoFinalizar.textContent = 'A registar encomenda...'; }
 
       try {
-        const resposta = await fetch('https://ugdovbneolooyuyghcex.supabase.co/functions/v1/audenia-encomendas', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'apikey': 'sb_publishable_yYnDFKg59Z3H7kmhdNuynw_CJa895al'
-          },
-          body: JSON.stringify({
-            action: 'criar',
-            dados: {
-              nome_cliente: nome,
-              telefone_cliente: telefone,
-              itens: cestoKg,
-              taxa_entrega_kz: taxa,
-              metodo_pagamento: pagamento,
-              endereco_entrega: referenciaEntrega,
-              zona_entrega: distLabel,
-              observacoes: [`Horário preferido: ${horario}`, gpsCoords ? `GPS: ${gpsCoords.lat}, ${gpsCoords.lng} (${gpsCoords.mapsUrl})` : 'GPS não capturado'].join(' | ')
-            }
-          })
-        });
-        const resultado = await resposta.json();
-        if (!resposta.ok || !resultado.ok || !resultado.encomenda) {
-          throw new Error(resultado.error || 'Não foi possível registar a encomenda online.');
-        }
-
-        const encomenda = resultado.encomenda;
-        const referenciaPedido = encomenda.referencia;
-        const tokenAcompanhamento = encomenda.token;
-        const totalGeral = Number(encomenda.total_kz);
-        const linkAcompanhamento = `https://domingosbendomanueldenny9-design.github.io/Audenia-Produtos-de-Excel-ncia-para-Degustar-/acompanhar.html?ref=${encodeURIComponent(referenciaPedido)}&token=${encodeURIComponent(tokenAcompanhamento)}`;
-
+        // Nesta fase o pedido é preparado localmente e enviado pelo WhatsApp.
+        // Não fingimos registo na base de dados: a gravação online será activada
+        // quando o endpoint seguro de encomendas estiver implementado.
+        const referenciaPedido = 'AUD-' + Date.now().toString().slice(-8);
+        const totalGeral = subtotal + taxa;
         const mensagem = [
-          '🛒 *NOVA ENCOMENDA ONLINE — AUDENIA (Produtos de Excelência para Degustar)*',
-          `🔎 *Referência:* ${referenciaPedido}`,
-          `📦 *Estado inicial:* Recebida`,
+          '🛒 *NOVA ENCOMENDA — AUDENIA (Produtos de Excelência para Degustar)*',
+          `🔎 *Referência provisória:* ${referenciaPedido}`,
+          '📦 *Estado:* Aguarda confirmação da Audenia pelo WhatsApp',
           '',
           '*Produtos:*',
           ...linhasProdutos,
@@ -1701,33 +1675,28 @@
           `• Bairro/Rua & Ponto de Referência: ${referenciaEntrega}`,
           ...linhasGps,
           '',
-          `🔐 *Código privado de acompanhamento:* ${tokenAcompanhamento}`,
-          `🌐 *Acompanhar encomenda:* ${linkAcompanhamento}`,
+          '⚠️ Este pedido ainda não foi gravado no painel online. Aguarda confirmação da Audenia.',
           '',
           `WhatsApp: 951 096 474 | Express: 929 389 415 | IBAN: ${IBAN_NUM} | FB: ${FACEBOOK_NOME}`
         ].join('\\n');
-
         const waUrl = `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(mensagem)}`;
         ultimaMensagem = mensagem;
         guardarNoHistorico({
           id: referenciaPedido,
-          estadoLocal: 'Recebida online — aguarda confirmação da Audenia',
+          estadoLocal: 'Preparado neste dispositivo — aguarda confirmação pelo WhatsApp',
           data: new Date().toLocaleString('pt-PT'),
           cliente: nome,
           telefone,
           total: totalGeral,
           itens: { ...cestoKg },
           mensagem,
-          waUrl,
-          trackingToken: tokenAcompanhamento,
-          trackingUrl: linkAcompanhamento
+          waUrl
         });
-
         if (janelaWhatsApp) janelaWhatsApp.location.href = waUrl;
         else window.location.href = waUrl;
-        abrirModalConfirmacao(mensagem, waUrl, 'Encomenda registada — ' + referenciaPedido);
-        mostrarToast('Encomenda registada online! Confirme o envio da mensagem no WhatsApp.');
-      } catch (erro) {
+        abrirModalConfirmacao(mensagem, waUrl, 'Pedido preparado — ' + referenciaPedido);
+        mostrarToast('Pedido preparado. Envie a mensagem no WhatsApp para confirmar.');
+            } catch (erro) {
         if (janelaWhatsApp) janelaWhatsApp.close();
         mostrarErroCesto(erro.message || 'Falha ao registar a encomenda. Tente novamente.');
       } finally {
