@@ -82,6 +82,30 @@
       color: #fff !important;
       border-color: rgba(255,255,255,.35) !important;
     }
+    /* Acabamento de tecla física para botões e ligações de acção */
+    body button:not(header button),
+    body a[class*="rounded"]:not(header a) {
+      border-style: solid !important;
+      border-width: 1px 1px 4px !important;
+      border-bottom-color: rgba(15, 23, 42, .38) !important;
+      border-radius: 11px !important;
+      box-shadow: 0 3px 0 rgba(15, 23, 42, .16), 0 5px 10px rgba(15, 23, 42, .12) !important;
+      text-shadow: 0 1px 1px rgba(0, 0, 0, .12);
+      transform: translateY(0);
+      transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+    }
+    body button:not(header button):active,
+    body a[class*="rounded"]:not(header a):active {
+      transform: translateY(3px);
+      border-bottom-width: 1px !important;
+      box-shadow: 0 1px 0 rgba(15, 23, 42, .16) !important;
+      filter: brightness(.94);
+    }
+    body button:not(header button):focus-visible,
+    body a[class*="rounded"]:not(header a):focus-visible {
+      outline: 3px solid #f59e0b;
+      outline-offset: 3px;
+    }
     .audenia-nav-scroll { scrollbar-width: none; -ms-overflow-style: none; }
     .audenia-nav-scroll::-webkit-scrollbar { display: none; }
     @media (min-width: 640px) {
