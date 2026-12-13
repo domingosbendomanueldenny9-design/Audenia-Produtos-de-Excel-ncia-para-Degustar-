@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "Audenia — Produtos de Excelência para Degustar",
+  "short_name": "Audenia",
+  "description": "Catálogo, cabazes e encomendas de produtos Audenia em Angola.",
+  "lang": "pt-AO",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF9E9",
+  "theme_color": "#287A36",
+  "icons": [
+    {
+      "src": "assets/audenia-app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
