@@ -55,6 +55,33 @@
       box-shadow: 0 18px 34px -14px rgba(20, 83, 45, 0.2);
       border-color: #d97706;
     }
+    /* Botões: disposição vertical, espaçamento compacto e cores distintas */
+    .audenia-actions-vertical {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 2px !important;
+    }
+    .audenia-actions-vertical > button,
+    .audenia-actions-vertical > a {
+      width: 100%;
+      max-width: 100%;
+      margin: 0 !important;
+      justify-content: center;
+      text-align: center;
+    }
+    .audenia-actions-vertical > :nth-child(6n + 1) { --audenia-action-bg: #14532d; }
+    .audenia-actions-vertical > :nth-child(6n + 2) { --audenia-action-bg: #d97706; }
+    .audenia-actions-vertical > :nth-child(6n + 3) { --audenia-action-bg: #1d4ed8; }
+    .audenia-actions-vertical > :nth-child(6n + 4) { --audenia-action-bg: #7c3aed; }
+    .audenia-actions-vertical > :nth-child(6n + 5) { --audenia-action-bg: #0f766e; }
+    .audenia-actions-vertical > :nth-child(6n + 6) { --audenia-action-bg: #be123c; }
+    .audenia-actions-vertical > button,
+    .audenia-actions-vertical > a {
+      background-color: var(--audenia-action-bg, #14532d) !important;
+      color: #fff !important;
+      border-color: rgba(255,255,255,.35) !important;
+    }
     .audenia-nav-scroll { scrollbar-width: none; -ms-overflow-style: none; }
     .audenia-nav-scroll::-webkit-scrollbar { display: none; }
     @media (min-width: 640px) {
@@ -2315,6 +2342,23 @@
       atualizarTudo();
     })();
   
+    // Organizar grupos de acções sem alterar o cabeçalho nem controlos de quantidade.
+    function organizarBotoesAudenia() {
+      document.querySelectorAll('main div, main section, [role="dialog"] div').forEach(grupo => {
+        const acoes = Array.from(grupo.children).filter(el =>
+          (el.tagName === 'BUTTON' || el.tagName === 'A') &&
+          (el.tagName === 'BUTTON' || /rounded|bg-/.test(el.className || ''))
+        );
+        if (acoes.length < 2) return;
+        if (acoes.some(el => el.matches('[data-quantity-control], .quantity-control'))) return;
+        grupo.classList.add('audenia-actions-vertical');
+      });
+    }
+    organizarBotoesAudenia();
+    document.addEventListener('DOMContentLoaded', organizarBotoesAudenia);
+    const audeniaButtonsObserver = new MutationObserver(() => organizarBotoesAudenia());
+    audeniaButtonsObserver.observe(document.body, { childList: true, subtree: true });
+
     // Navegação por janelas: apenas a apresentação aparece ao entrar no site.
     function mostrarSecaoAudenia(destino = 'inicio') {
       const secoes = Array.from(document.querySelectorAll('#topo > section'));
