@@ -1968,38 +1968,53 @@
     }
 
     async function carregarCatalogoPublico() {
-      const endpoint = 'https://ugdovbneolooyuyghcex.supabase.co/functions/v1/audenia-encomendas';
-      const publicKey = 'sb_publishable_yYnDFKg59Z3H7kmhdNuynw_CJa895al';
+      const api = 'https://ykseorzdpqvivnlgydeh.supabase.co/rest/v1';
+      const publicKey = 'sb_publishable_aaPVs8U1e8gKTrCM1oYYiA_mm_ZV9xF';
+      const headers = {
+        apikey: publicKey,
+        Authorization: 'Bearer ' + publicKey,
+        'Accept-Profile': 'audenia_produtos'
+      };
       try {
-        const response = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'apikey': publicKey },
-          body: JSON.stringify({ action: 'catalogo_publico' })
-        });
-        const data = await response.json();
-        if (!response.ok || !Array.isArray(data.produtos) || !data.produtos.length) throw new Error(data.error || 'Catálogo indisponível.');
-        const categorias = data.categorias || [];
-        const produtosActivos = data.produtos.map(p => {
-          const cat = categorias.find(c => c.id === p.categoria_id) || p.categorias_produtos || {};
-          const imagens = Array.isArray(p.imagens) ? p.imagens : [];
-          const principal = imagens.find(im => im.principal) || imagens[0];
+        const [catResponse, productResponse] = await Promise.all([
+          fetch(api + '/categorias?select=id,nome,ativo&ativo=eq.true&order=nome', { headers }),
+          fetch(api + '/produtos?select=id,categoria_id,nome,descricao,sku,preco,imagem_principal_url,ativo,destaque&ativo=eq.true&order=nome', { headers })
+        ]);
+        if (!catResponse.ok) throw new Error('Não foi possível carregar as categorias (' + catResponse.status + ').');
+        if (!productResponse.ok) throw new Error('Não foi possível carregar os produtos (' + productResponse.status + ').');
+        const categorias = await catResponse.json();
+        const produtos = await productResponse.json();
+        if (!Array.isArray(produtos)) throw new Error('A resposta do catálogo é inválida.');
+        let imagens = [];
+        if (produtos.length) {
+          const ids = produtos.map(p => p.id).join(',');
+          const imageResponse = await fetch(api + '/imagens_produtos?select=produto_id,imagem_url,ordem&produto_id=in.(' + ids + ')&order=ordem', { headers });
+          if (imageResponse.ok) imagens = await imageResponse.json();
+        }
+        const produtosActivos = produtos.map(p => {
+          const cat = categorias.find(c => c.id === p.categoria_id) || {};
+          const principal = imagens.find(im => im.produto_id === p.id);
           return {
-            id: p.slug, codigo: p.codigo, nome: p.nome,
-            categoria: cat.slug || 'outros',
+            id: p.id,
+            codigo: p.sku || '',
+            nome: p.nome,
+            categoria: p.categoria_id || 'outros',
             categoriaLabel: cat.nome || 'Produtos Audenia',
-            precoKg: Number(p.preco_kz),
-            varianteSvg: p.slug,
-            imagemUrl: p.imagem_principal_url || principal?.url || '',
+            precoKg: Number(p.preco),
+            varianteSvg: p.sku || p.id,
+            imagemUrl: p.imagem_principal_url || principal?.imagem_url || '',
             descricao: p.descricao || ''
           };
         });
         PRODUTOS.splice(0, PRODUTOS.length, ...produtosActivos);
-        Object.keys(cestoKg).forEach(id => { if (!PRODUTOS.some(p => p.id === id)) delete cestoKg[id]; });
+        Object.keys(cestoKg).forEach(id => {
+          if (!PRODUTOS.some(p => p.id === id)) delete cestoKg[id];
+        });
         guardarCesto();
         return true;
       } catch (error) {
         console.warn('Catálogo online indisponível; a usar catálogo de reserva:', error);
-        mostrarToast('A mostrar catálogo de reserva. Tente actualizar a página mais tarde.');
+        mostrarToast('A mostrar catálogo de reserva. Verifique a ligação do catálogo mais tarde.');
         return false;
       }
     }
