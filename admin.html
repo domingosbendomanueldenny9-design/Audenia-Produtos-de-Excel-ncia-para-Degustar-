@@ -139,10 +139,26 @@ async function abrirPainel(user){
   el("login-box").classList.add("hidden");el("dashboard").classList.remove("hidden");el("admin-email").textContent=user.email||"Administrador";await carregarEncomendas();
 }
 el("login-form").addEventListener("submit",async event=>{
-  event.preventDefault();el("login-msg").textContent="A validar acesso...";
-  const {data,error}=await supabase.auth.signInWithPassword({email:el("email").value.trim(),password:el("password").value});
-  if(error){el("login-msg").textContent="Não foi possível entrar. Confirme o e-mail e a palavra-passe.";return;}
-  await abrirPainel(data.user);
+  event.preventDefault();
+  const form=el("login-form");
+  const button=form.querySelector('button[type="submit"],button:not([type])');
+  const email=el("email").value.trim();
+  const password=el("password").value;
+  const msg=el("login-msg");
+  if(button){button.disabled=true;button.textContent="A validar acesso...";}
+  msg.textContent="A contactar o serviço de autenticação...";
+  try{
+    const {data,error}=await supabase.auth.signInWithPassword({email,password});
+    if(error) throw error;
+    if(!data?.user) throw new Error("O serviço não confirmou a identidade do administrador.");
+    msg.textContent="Acesso confirmado. A abrir o painel...";
+    await abrirPainel(data.user);
+  }catch(error){
+    console.error("Erro no login Audenia:",error);
+    msg.textContent="Falha no acesso: "+(error?.message||"Erro inesperado. Verifique a ligação e tente novamente.");
+  }finally{
+    if(button){button.disabled=false;button.textContent="Entrar no painel";}
+  }
 });
 // A recuperação é tratada pelo controlador independente acima, sem depender do SDK.
 supabase.auth.onAuthStateChange(async(event,session)=>{
