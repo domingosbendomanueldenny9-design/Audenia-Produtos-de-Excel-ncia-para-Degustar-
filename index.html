@@ -841,6 +841,7 @@
         categoriaLabel: 'Arroz, Ginguba & Milhos',
         precoKg: 750,
         varianteSvg: 'arroz',
+        imagemUrl: 'https://images.pexels.com/photos/36346844/pexels-photo-36346844/free-photo-of-close-up-of-uncooked-white-rice-grains.jpeg?auto=compress&dpr=1&w=900',
         descricao: 'Arroz selecionado a 750 Kzs/kg com ótimo rendimento para casa, eventos e revenda.'
       },
       {
@@ -851,6 +852,7 @@
         categoriaLabel: 'Feijões',
         precoKg: 1300,
         varianteSvg: 'feijao-preto',
+        imagemUrl: 'https://images.pexels.com/photos/31672561/pexels-photo-31672561/free-photo-of-close-up-of-hands-holding-bowl-of-black-beans.jpeg?auto=compress&dpr=1&w=900',
         descricao: 'Feijão preto de qualidade para pratos saborosos e refeições nutritivas.'
       },
       {
@@ -871,6 +873,7 @@
         categoriaLabel: 'Feijões',
         precoKg: 950,
         varianteSvg: 'feijao-macundi',
+        imagemUrl: 'https://images.pexels.com/photos/36285397/pexels-photo-36285397/free-photo-of-wooden-bowl-of-black-eyed-peas-on-a-heap.jpeg?auto=compress&dpr=1&w=900',
         descricao: 'Feijão Macundi creme com olho escuro, cozedura prática e excelente rendimento.'
       },
       {
@@ -881,6 +884,7 @@
         categoriaLabel: 'Feijões',
         precoKg: 1700,
         varianteSvg: 'feijao-manteiga',
+        imagemUrl: 'https://images.pexels.com/photos/5228850/pexels-photo-5228850.jpeg?auto=compress&dpr=1&w=900',
         descricao: 'Feijão Manteiga graúdo e macio para refeições especiais e cabazes de excelência.'
       },
       {
@@ -891,6 +895,7 @@
         categoriaLabel: 'Feijões',
         precoKg: 1200,
         varianteSvg: 'feijao-pinto',
+        imagemUrl: 'https://images.pexels.com/photos/6316673/pexels-photo-6316673.jpeg?auto=compress&dpr=1&w=900',
         descricao: 'Feijão Pinto nacional rajado com sabor autêntico e caldo encorpado.'
       },
       {
@@ -1155,6 +1160,13 @@
       alterarKg(prodId, kg);
     }
 
+    function visualizarProduto(prod) {
+      if (prod.imagemUrl) {
+        return `<img src="${prod.imagemUrl}" alt="Fotografia ilustrativa de ${prod.nome}" loading="lazy" referrerpolicy="no-referrer" class="w-full h-44 sm:h-48 object-cover rounded-xl" />`;
+      }
+      return gerarSvgProduto(prod.varianteSvg, prod.nome);
+    }
+
     function renderizarCatalogo() {
       const grelha = document.getElementById('grelha-catalogo');
       if (!grelha) return;
@@ -1180,7 +1192,7 @@
           <article class="produto-card bg-white rounded-3xl border border-amber-200 p-5 flex flex-col justify-between gap-4 shadow-2xs">
             <div class="space-y-3">
               <button type="button" aria-label="Ver detalhes de ${prod.nome}" onclick="abrirModalProduto('${prod.id}')" class="block w-full overflow-hidden rounded-2xl border border-amber-100 bg-[#faf7f2] cursor-zoom-in hover:border-amber-300 focus-visible:outline-amber-600">
-                ${gerarSvgProduto(prod.varianteSvg, prod.nome)}
+                ${visualizarProduto(prod)}
                 <span class="block px-3 pb-2 text-[10px] font-bold text-[#14532d]">Toque para ampliar o produto</span>
               </button>
               <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -1692,7 +1704,7 @@
       const prod = PRODUTOS.find(p => p.id === id);
       if (!prod) return;
       document.getElementById('modal-prod-cat').textContent = `${prod.categoriaLabel} • ${prod.codigo}`;
-      document.getElementById('modal-prod-svg').innerHTML = gerarSvgProduto(prod.varianteSvg, prod.nome);
+      document.getElementById('modal-prod-svg').innerHTML = visualizarProduto(prod);
       document.getElementById('modal-prod-nome').textContent = prod.nome;
       document.getElementById('modal-prod-preco').textContent = `${formatarKzs(prod.precoKg)} por kg`;
       document.getElementById('modal-prod-desc').textContent = prod.descricao;
