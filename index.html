@@ -1,0 +1,1814 @@
+
+<!DOCTYPE html>
+<html lang="pt-AO" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Audenia — Produtos de Excelência para Degustar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            audenia: {
+              verdeEscuro: '#14532d',
+              verde: '#166534',
+              ambar: '#d97706',
+              ambarClaro: '#f59e0b',
+              marfim: '#faf7f2',
+              carvao: '#1e293b',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #faf7f2;
+      color: #1e293b;
+    }
+    .produto-card {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .produto-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 34px -14px rgba(20, 83, 45, 0.2);
+      border-color: #d97706;
+    }
+  </style>
+</head>
+<body class="bg-[#faf7f2] text-[#1e293b] antialiased selection:bg-amber-200 selection:text-slate-900">
+
+  <!-- Cabeçalho Fixo de Navegação -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-amber-200 shadow-2xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <a href="#topo" class="flex items-center gap-3 min-w-0">
+        <!-- Logótipo da Marca: Senhora com bacia/banheira de grãos à cabeça -->
+        <div
+          class="w-12 h-12 rounded-2xl bg-[#14532d] text-amber-300 flex items-center justify-center shrink-0 ring-2 ring-[#d97706]/60 shadow-2xs"
+          title="Audenia — Senhora com bacia/banheira de grãos à cabeça"
+        >
+          <svg viewBox="0 0 64 64" class="w-8 h-8" fill="none" aria-hidden="true">
+            <ellipse cx="32" cy="13" rx="19" ry="5" fill="#f59e0b" stroke="#14532d" stroke-width="2" />
+            <path d="M13 13 C13 21 22 25 32 25 C42 25 51 21 51 13 Z" fill="#d97706" stroke="#14532d" stroke-width="2" />
+            <circle cx="32" cy="34" r="6.5" fill="#fde68a" stroke="#ffffff" stroke-width="2" />
+            <path d="M18 55 C18 45 24 42 32 42 C40 42 46 45 46 55" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-black text-sm sm:text-lg text-slate-900 tracking-tight truncate">
+              Audenia — Produtos de Excelência para Degustar
+            </span>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-[#d97706] border border-amber-300 text-[11px] font-black uppercase">
+              Preço de Arrepiar
+            </span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-slate-600 truncate">
+            WhatsApp: <strong class="text-[#14532d]">951 096 474</strong> • Express: <strong class="text-slate-900">929 389 415</strong> • Mínimo: <strong class="text-[#d97706]">5.000 Kzs</strong>
+          </p>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <nav class="hidden xl:flex items-center gap-4 text-xs font-bold text-slate-700 mr-2">
+          <a href="#catalogo" class="hover:text-[#d97706]">Catálogo</a>
+          <a href="#cabazes" class="hover:text-[#d97706]">Cabazes</a>
+          <a href="#sacos-eventos" class="hover:text-[#d97706]">Sacos & Eventos</a>
+          <a href="#pagamentos" class="hover:text-[#d97706]">Pagamentos</a>
+          <a href="#operacao-equipa" class="hover:text-[#d97706]">Expedição</a>
+        </nav>
+
+        <button
+          type="button"
+          onclick="abrirModalDiagnostico()"
+          class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-slate-900 font-bold text-[11px] border border-amber-300 cursor-pointer"
+        >
+          <span>🖼️ Inspeção</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="abrirHistoricoModal()"
+          class="hidden md:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-[#14532d] font-bold text-[11px] border border-emerald-200 cursor-pointer"
+        >
+          <span>🕒 Histórico</span>
+          <span id="badge-historico-qtd" class="px-1.5 py-0.5 rounded-full bg-[#14532d] text-white text-[10px] font-black">0</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="abrirGavetaCesto()"
+          class="px-3 py-1.5 rounded-xl bg-[#14532d] hover:bg-[#166534] text-white font-bold text-xs shadow-2xs flex items-center gap-1.5 cursor-pointer"
+        >
+          <span>🛒 Cesto</span>
+          <span id="badge-cesto-kg" class="px-1.5 py-0.5 rounded-full bg-[#d97706] text-white text-[10px] font-black">0 kg</span>
+          <span id="badge-cesto-total" class="hidden sm:inline text-amber-200 font-bold text-[11px]">0 Kzs</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="topo" class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-16">
+
+    <!-- Secção Hero Principal -->
+    <section class="rounded-3xl bg-[#14532d] text-white p-6 sm:p-10 shadow-xl border-2 border-[#d97706]/50">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-[#d97706] text-white text-xs font-black uppercase tracking-wide">
+              Preço de Arrepiar
+            </span>
+            <span class="px-3 py-1 rounded-full bg-white/10 text-amber-200 text-xs font-bold border border-amber-300/30">
+              Domicílio • Eventos • Revenda
+            </span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-black leading-tight tracking-tight text-white">
+            Audenia — Produtos de Excelência para Degustar
+          </h1>
+
+          <p class="text-emerald-50 text-sm sm:text-lg leading-relaxed max-w-2xl">
+            Grãos selecionados, farinhas tradicionais, ginguba e milho com qualidade rigorosa e <strong class="text-amber-300">preço de arrepiar</strong>. Perfeito para o consumo familiar, <strong class="text-amber-200">casamentos, aniversários, pedidos de noivado</strong> e <strong class="text-amber-200">revenda</strong>.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 text-slate-900">
+            <div class="bg-[#faf7f2] rounded-2xl p-4 border border-amber-200">
+              <p class="text-[11px] font-black uppercase text-[#14532d]">Pedido Mínimo</p>
+              <p class="text-xl font-black mt-0.5 text-slate-900">5.000 Kzs</p>
+              <p class="text-xs text-slate-600 mt-0.5">Entrega ao domicílio</p>
+            </div>
+            <div class="bg-[#faf7f2] rounded-2xl p-4 border border-amber-200">
+              <p class="text-[11px] font-black uppercase text-[#14532d]">Taxa de Entrega</p>
+              <p class="text-xl font-black mt-0.5 text-slate-900">1.000 Kzs + dist.</p>
+              <p class="text-xs text-slate-600 mt-0.5">Faixas claras por distância</p>
+            </div>
+            <div class="bg-[#faf7f2] rounded-2xl p-4 border border-amber-200">
+              <p class="text-[11px] font-black uppercase text-[#14532d]">Arroz & 5 Feijões</p>
+              <p class="text-xl font-black mt-0.5 text-[#d97706]">Arroz 750 Kzs/kg</p>
+              <p class="text-xs text-slate-600 mt-0.5">Preto, Catarina, Macundi, Manteiga e Pinto</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-1.5">
+            <a href="#catalogo" class="px-4 py-2 rounded-xl bg-[#d97706] hover:bg-amber-500 text-white font-extrabold text-xs sm:text-sm shadow-2xs">
+              Explorar 11 Produtos
+            </a>
+            <a href="#cabazes" class="px-3.5 py-2 rounded-xl bg-white/12 hover:bg-white/20 text-white font-bold text-xs sm:text-sm border border-amber-200/35">
+              Ver Cabazes
+            </a>
+            <a
+              href="https://wa.me/244951096474"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3.5 py-2 rounded-xl bg-emerald-950 hover:bg-emerald-900 text-amber-300 font-bold text-xs sm:text-sm border border-amber-400/35"
+            >
+              WhatsApp: 951 096 474
+            </a>
+            <a
+              href="https://www.facebook.com/search/top?q=Audenia%20Produtos%20de%20Excel%C3%AAncia%20para%20degustar"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-emerald-50 font-bold text-xs sm:text-sm border border-white/20"
+            >
+              Facebook Oficial
+            </a>
+            <button
+              type="button"
+              onclick="repetirUltimoPedidoRapido()"
+              class="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-slate-950 font-extrabold text-xs cursor-pointer"
+            >
+              ⚡ Repetir Último
+            </button>
+          </div>
+        </div>
+
+        <!-- Cartão de Identidade & Logótipo da Senhora com Bacia/Banheira de Grãos à Cabeça -->
+        <div class="lg:col-span-5">
+          <div class="bg-[#faf7f2] text-slate-900 rounded-3xl p-5 sm:p-6 shadow-xl border-2 border-[#d97706] space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-amber-100 text-[#d97706] border border-amber-300 text-xs font-black">
+                Emblema Audenia
+              </span>
+              <button
+                type="button"
+                onclick="abrirModalDiagnostico()"
+                class="text-xs font-extrabold text-[#14532d] hover:text-[#d97706] underline cursor-pointer"
+              >
+                Diagnóstico Visual
+              </button>
+            </div>
+
+            <svg viewBox="0 0 360 255" class="w-full h-52 rounded-2xl bg-white border border-amber-200" role="img" aria-label="Senhora elegante carregando bacia de grãos dourados à cabeça">
+              <rect width="360" height="255" fill="#faf7f2" />
+              <circle cx="180" cy="132" r="94" fill="#fef3c7" opacity="0.8" />
+
+              <!-- Bacia / Banheira cheia de grãos quentes à cabeça -->
+              <ellipse cx="180" cy="48" rx="70" ry="14" fill="#f59e0b" stroke="#14532d" stroke-width="3" />
+              <path d="M110 48 C110 78 138 94 180 94 C222 94 250 78 250 48 Z" fill="#d97706" stroke="#14532d" stroke-width="3" />
+              <line x1="106" y1="48" x2="254" y2="48" stroke="#14532d" stroke-width="3.5" stroke-linecap="round" />
+
+              <!-- Grãos variados -->
+              <ellipse cx="146" cy="45" rx="10" ry="5.5" fill="#ffffff" stroke="#14532d" stroke-width="1.5" />
+              <ellipse cx="169" cy="42" rx="10.5" ry="6" fill="#fde047" stroke="#14532d" stroke-width="1.5" />
+              <ellipse cx="192" cy="42" rx="10.5" ry="6" fill="#1e293b" stroke="#14532d" stroke-width="1.5" />
+              <ellipse cx="215" cy="45" rx="10" ry="5.5" fill="#b45309" stroke="#14532d" stroke-width="1.5" />
+
+              <!-- Rosto e postura graciosa -->
+              <circle cx="180" cy="122" r="24" fill="#fde68a" stroke="#14532d" stroke-width="3" />
+              <path d="M156 116 C156 100 204 100 204 116 C196 109 164 109 156 116 Z" fill="#14532d" />
+              <circle cx="172" cy="123" r="2.4" fill="#1e293b" />
+              <circle cx="188" cy="123" r="2.4" fill="#1e293b" />
+              <path d="M173 132 Q180 139 187 132" stroke="#14532d" stroke-width="2.5" fill="none" stroke-linecap="round" />
+
+              <!-- Vestuário verde-esmeralda e detalhes âmbar -->
+              <path d="M135 232 C135 174 154 153 180 153 C206 153 225 174 225 232 Z" fill="#14532d" stroke="#14532d" stroke-width="3" />
+              <path d="M162 154 L180 183 L198 154" fill="#f59e0b" />
+              <path d="M145 168 C126 140 120 106 127 76" stroke="#fde68a" stroke-width="9" stroke-linecap="round" fill="none" />
+              <path d="M215 168 C234 140 240 106 233 76" stroke="#fde68a" stroke-width="9" stroke-linecap="round" fill="none" />
+              <path d="M145 168 C126 140 120 106 127 76" stroke="#14532d" stroke-width="2.8" stroke-linecap="round" fill="none" />
+              <path d="M215 168 C234 140 240 106 233 76" stroke="#14532d" stroke-width="2.8" stroke-linecap="round" fill="none" />
+            </svg>
+
+            <div class="space-y-1">
+              <h2 class="font-black text-base text-slate-900">
+                Senhora com Bacia de Grãos à Cabeça
+              </h2>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Símbolo de dedicação, fartura e qualidade na página <strong>Audenia Produtos de Excelência para degustar</strong> e no WhatsApp <strong>951 096 474</strong>.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 text-[11px]">
+              <button
+                type="button"
+                onclick="copiarTexto('Audenia Produtos de Excelência para degustar', 'Página do Facebook copiada!')"
+                class="py-1.5 px-2.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-[#14532d] font-bold border border-emerald-200 cursor-pointer truncate"
+              >
+                Copiar Nome FB
+              </button>
+              <button
+                type="button"
+                onclick="copiarTexto('951096474', 'WhatsApp 951 096 474 copiado!')"
+                class="py-1.5 px-2.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-slate-900 font-bold border border-amber-300 cursor-pointer truncate"
+              >
+                Copiar WhatsApp
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catálogo Completo (11 Produtos) -->
+    <section id="catalogo" class="space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-black uppercase tracking-wider text-[#d97706]">
+            Catálogo Completo • 11 Produtos em Kwanzas (Kzs)
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-black text-[#14532d] mt-1">
+            Produtos por Quilo
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-1">
+            Arroz a <strong class="text-[#14532d]">750 Kzs/kg</strong>, 5 variedades de feijão, ginguba, milhos e farinhas. Escolha o peso e adicione ao cesto.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          <input
+            id="pesquisa-produto"
+            type="search"
+            oninput="renderizarCatalogo()"
+            placeholder="Pesquisar (ex.: arroz, pinto, malanje)..."
+            class="rounded-xl border-2 border-amber-200 bg-white px-3.5 py-1.5 text-xs sm:text-sm font-medium text-slate-800 focus:border-[#14532d] focus:outline-none sm:w-56"
+          />
+
+          <div id="filtros-categoria" class="flex flex-wrap gap-1.5">
+            <button type="button" data-cat="todos" onclick="filtrarCategoria('todos')" class="filtro-btn px-2.5 py-1.5 rounded-lg bg-[#14532d] text-white font-bold text-xs cursor-pointer">
+              Todos (11)
+            </button>
+            <button type="button" data-cat="feijoes" onclick="filtrarCategoria('feijoes')" class="filtro-btn px-2.5 py-1.5 rounded-lg bg-white hover:bg-amber-50 text-slate-800 font-semibold text-xs border border-amber-200 cursor-pointer">
+              Feijões (5)
+            </button>
+            <button type="button" data-cat="graos-arroz" onclick="filtrarCategoria('graos-arroz')" class="filtro-btn px-2.5 py-1.5 rounded-lg bg-white hover:bg-amber-50 text-slate-800 font-semibold text-xs border border-amber-200 cursor-pointer">
+              Arroz, Ginguba & Milhos (4)
+            </button>
+            <button type="button" data-cat="farinhas" onclick="filtrarCategoria('farinhas')" class="filtro-btn px-2.5 py-1.5 rounded-lg bg-white hover:bg-amber-50 text-slate-800 font-semibold text-xs border border-amber-200 cursor-pointer">
+              Farinhas (2)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="grelha-catalogo" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- Cabazes Prontos Acima de 5.000 Kzs -->
+    <section id="cabazes" class="space-y-6">
+      <div>
+        <span class="text-xs font-black uppercase tracking-wider text-[#d97706]">
+          Combinações Prontas • Acima de 5.000 Kzs
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-black text-[#14532d] mt-1">
+          Cabazes da Audenia
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-1">
+          Conjuntos prontos para adicionar ao cesto de uma só vez.
+        </p>
+      </div>
+
+      <div id="grelha-cabazes" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- Sacos de 25 kg / 50 kg e Orçamento de Eventos / Revenda -->
+    <section id="sacos-eventos" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-5 bg-white rounded-3xl border border-amber-200 p-6 shadow-2xs space-y-5">
+        <div>
+          <span class="px-3 py-1 rounded-full bg-amber-100 text-[#d97706] border border-amber-300 text-xs font-black">
+            Sacos de 25 kg e 50 kg
+          </span>
+          <h2 class="text-2xl font-black text-[#14532d] mt-2">
+            Sacos e Grandes Volumes
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Adicione sacos de 25 kg ou 50 kg diretamente ao cesto.
+          </p>
+        </div>
+
+        <div id="lista-sacos" class="space-y-3"></div>
+      </div>
+
+      <div class="lg:col-span-7 bg-white rounded-3xl border-2 border-[#14532d]/25 p-6 sm:p-7 shadow-2xs space-y-5">
+        <div class="space-y-2">
+          <span class="px-3 py-1 rounded-full bg-emerald-100 text-[#14532d] border border-emerald-200 text-xs font-black">
+            Casamentos • Aniversários • Noivados • Revenda
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black text-[#14532d]">
+            Orçamento para Eventos e Revenda
+          </h2>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            Envie o seu pedido de orçamento ou encomenda em massa diretamente para o WhatsApp <strong>951 096 474</strong>.
+          </p>
+          <div class="rounded-2xl bg-amber-50 border-2 border-[#d97706]/50 p-3.5 text-xs sm:text-sm text-slate-900 font-semibold">
+            ⚠️ <strong>Confirmação / Sinal Prévio:</strong> Para eventos (casamentos, aniversários, pedidos de noivado) e revenda/encomendas em massa, a reserva definitiva requer confirmação ou sinal prévio via <strong>Multicaixa Express (929 389 415)</strong> ou <strong>IBAN (000600008644279130188)</strong>.
+          </div>
+        </div>
+
+        <form id="form-eventos" onsubmit="enviarOrcamentoEvento(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="ev-tipo" class="block text-xs font-black uppercase text-slate-700 mb-1">
+                Finalidade *
+              </label>
+              <select id="ev-tipo" class="w-full rounded-xl border-2 border-amber-200 bg-white px-3.5 py-2.5 text-sm font-bold text-slate-800 focus:border-[#14532d] focus:outline-none">
+                <option value="Casamento">Casamento</option>
+                <option value="Aniversário">Aniversário</option>
+                <option value="Pedido de Noivado">Pedido de Noivado</option>
+                <option value="Revenda / Massa">Revenda / Massa</option>
+              </select>
+            </div>
+            <div>
+              <label for="ev-data" class="block text-xs font-black uppercase text-slate-700 mb-1">
+                Data Prevista ou Janela
+              </label>
+              <input id="ev-data" type="text" placeholder="Ex.: Próximo fim de semana" class="w-full rounded-xl border-2 border-amber-200 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-[#14532d] focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="ev-nome" class="block text-xs font-black uppercase text-slate-700 mb-1">
+                Seu Nome *
+              </label>
+              <input id="ev-nome" type="text" placeholder="Ex.: Helena Domingos" class="w-full rounded-xl border-2 border-amber-200 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-[#14532d] focus:outline-none" />
+            </div>
+            <div>
+              <label for="ev-telefone" class="block text-xs font-black uppercase text-slate-700 mb-1">
+                Telefone / WhatsApp *
+              </label>
+              <input id="ev-telefone" type="tel" placeholder="Ex.: 923 500 600" class="w-full rounded-xl border-2 border-amber-200 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-[#14532d] focus:outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label for="ev-itens" class="block text-xs font-black uppercase text-slate-700 mb-1">
+              Produtos, Quantidades e Local / Ponto de Referência *
+            </label>
+            <textarea id="ev-itens" rows="3" placeholder="Ex.: 2 sacos de 50 kg de Arroz (750 Kzs/kg), 20 kg de Feijão Catarina, 10 kg de Ginguba..." class="w-full rounded-xl border-2 border-amber-200 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-[#14532d] focus:outline-none"></textarea>
+          </div>
+
+          <div id="erro-evento" class="hidden rounded-2xl bg-red-50 border border-red-300 p-3.5 text-sm font-bold text-red-800"></div>
+
+          <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-[#d97706] hover:bg-amber-500 text-white font-extrabold text-xs sm:text-sm shadow-2xs cursor-pointer">
+            📲 Enviar Orçamento para WhatsApp (951 096 474)
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Pagamentos, Regras de Entrega e Canais Oficiais -->
+    <section id="pagamentos" class="bg-[#14532d] text-white rounded-3xl p-6 sm:p-10 space-y-8 shadow-xl border-2 border-[#d97706]/50">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-emerald-800 pb-6">
+        <div>
+          <span class="text-xs font-black uppercase tracking-wider text-amber-300">
+            Pagamentos & Condições de Entrega
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-black mt-1 text-white">
+            Formas de Pagamento e Contactos
+          </h2>
+          <p class="text-emerald-50 text-sm sm:text-base mt-1">
+            Pedido mínimo: <strong class="text-amber-300">5.000 Kzs</strong> • Deslocamento base: <strong class="text-amber-300">1.000 Kzs + distância</strong>.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <a href="https://wa.me/244951096474" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-[#d97706] hover:bg-amber-500 text-white font-extrabold text-xs">
+            WhatsApp: 951 096 474
+          </a>
+          <a href="https://www.facebook.com/search/top?q=Audenia%20Produtos%20de%20Excel%C3%AAncia%20para%20degustar" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-white/12 hover:bg-white/20 text-white font-bold text-xs border border-amber-200/30">
+            Facebook: Audenia Produtos de Excelência para degustar
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-slate-900">
+        <div class="bg-[#faf7f2] rounded-2xl p-5 border border-amber-200 space-y-2">
+          <p class="text-xs font-black uppercase text-[#14532d]">Pagamento em Casa</p>
+          <h3 class="text-xl font-black text-slate-900">Na Entrega ao Domicílio</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Pague no momento da entrega (pedido mínimo de 5.000 Kzs com ponto de referência obrigatório).
+          </p>
+        </div>
+
+        <div class="bg-[#faf7f2] rounded-2xl p-5 border-2 border-[#d97706] space-y-3">
+          <p class="text-xs font-black uppercase text-[#d97706]">Multicaixa Express</p>
+          <p class="text-2xl font-black text-slate-900 tracking-wide">929 389 415</p>
+          <p class="text-xs text-slate-600">Partilhe a confirmação no WhatsApp 951 096 474.</p>
+          <button type="button" onclick="copiarTexto('929389415', 'Multicaixa Express 929 389 415 copiado!')" class="w-full py-2 px-3 rounded-lg bg-[#d97706] hover:bg-amber-500 text-white font-extrabold text-xs cursor-pointer">
+            Copiar Express (929 389 415)
+          </button>
+        </div>
+
+        <div class="bg-[#faf7f2] rounded-2xl p-5 border border-amber-200 space-y-3">
+          <p class="text-xs font-black uppercase text-[#14532d]">Transferência Bancária (IBAN)</p>
+          <p class="text-sm sm:text-base font-black text-slate-900 break-all">000600008644279130188</p>
+          <p class="text-xs text-slate-600">Ideal para eventos, revenda e encomendas maiores.</p>
+          <button type="button" onclick="copiarTexto('000600008644279130188', 'IBAN 000600008644279130188 copiado!')" class="w-full py-2 px-3 rounded-lg bg-[#14532d] hover:bg-[#166534] text-white font-extrabold text-xs cursor-pointer">
+            Copiar IBAN
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2 text-sm text-emerald-50">
+        <div class="bg-emerald-950/70 rounded-2xl p-5 border border-amber-300/25 space-y-1.5">
+          <h3 class="text-base font-black text-amber-300">Faixas de Deslocamento (Base 1.000 Kzs + Distância)</h3>
+          <p>• <strong>Curta distância:</strong> +500 Kzs (Total 1.500 Kzs)</p>
+          <p>• <strong>Distância média:</strong> +1.200 Kzs (Total 2.200 Kzs)</p>
+          <p>• <strong>Distância longa:</strong> +2.500 Kzs (Total 3.500 Kzs)</p>
+        </div>
+        <div class="bg-emerald-950/70 rounded-2xl p-5 border border-amber-300/25 space-y-1.5">
+          <h3 class="text-base font-black text-amber-300">Janelas Horárias & Atendimento</h3>
+          <p>• <strong>Manhã (08:00–12:00)</strong>, <strong>Tarde (13:00–17:30)</strong> ou <strong>A combinar / Rota do dia</strong></p>
+          <p>• <strong>WhatsApp:</strong> 951 096 474</p>
+          <p>• <strong>Facebook:</strong> Audenia Produtos de Excelência para degustar</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Checklist & Resumo de Expedição para a Equipa Audenia -->
+    <section id="operacao-equipa" class="bg-white rounded-3xl border-2 border-amber-200 p-6 sm:p-8 shadow-2xs space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-amber-100 pb-5">
+        <div>
+          <span class="px-3 py-1 rounded-full bg-amber-100 text-[#d97706] border border-amber-300 text-xs font-black">
+            Operação & Conferência
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black text-[#14532d] mt-2">
+            Checklist & Resumo de Expedição — Equipa Audenia
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Conferência rápida de pesagens, mínimo de 5.000 Kzs, deslocamento, janela horária e pagamentos.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onclick="copiarResumoExpedicao()"
+            class="px-3 py-1.5 rounded-lg bg-[#14532d] hover:bg-[#166534] text-white font-bold text-xs cursor-pointer"
+          >
+            📋 Copiar Resumo
+          </button>
+          <button
+            type="button"
+            onclick="resetarChecklistEquipa()"
+            class="px-3 py-1.5 rounded-lg bg-[#faf7f2] hover:bg-amber-50 text-slate-800 font-semibold text-xs border border-amber-200 cursor-pointer"
+          >
+            Reiniciar Checklist
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div id="lista-checklist-equipa" class="lg:col-span-7 space-y-2.5"></div>
+
+        <div class="lg:col-span-5 rounded-2xl bg-[#faf7f2] border border-amber-300 p-5 space-y-3">
+          <h3 class="text-base font-black text-[#14532d]">
+            Resumo de Expedição em Tempo Real
+          </h3>
+          <pre id="nota-expedicao-resumo" class="whitespace-pre-wrap text-xs text-slate-800 bg-white rounded-xl p-3.5 border border-amber-200 font-sans leading-relaxed"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Gaveta Lateral do Cesto -->
+  <div id="overlay-cesto" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-2xs flex justify-end">
+    <aside class="w-full max-w-xl bg-white h-full overflow-y-auto p-5 sm:p-7 flex flex-col justify-between gap-6 shadow-2xl border-l border-amber-200">
+      <div class="space-y-5">
+        <div class="flex items-center justify-between border-b border-amber-100 pb-4">
+          <div>
+            <h2 class="text-2xl font-black text-[#14532d]">🛒 Cesto de Compras</h2>
+            <p class="text-xs text-slate-600">Mínimo: <strong>5.000 Kzs</strong> • Envio para <strong>951 096 474</strong></p>
+          </div>
+          <button type="button" onclick="fecharGavetaCesto()" class="px-2.5 py-1.5 rounded-lg bg-[#faf7f2] hover:bg-amber-50 text-slate-800 font-bold text-xs border border-amber-200 cursor-pointer">
+            ✕ Fechar
+          </button>
+        </div>
+
+        <!-- Progresso do Pedido Mínimo de 5.000 Kzs -->
+        <div class="rounded-2xl bg-[#faf7f2] border-2 border-[#d97706]/50 p-4 space-y-2">
+          <div class="flex items-center justify-between text-xs sm:text-sm font-black text-slate-900">
+            <span id="cesto-minimo-texto">Faltam 5.000 Kzs para o mínimo de 5.000 Kzs</span>
+            <span id="cesto-minimo-pct" class="text-[#d97706]">0%</span>
+          </div>
+          <div class="w-full h-3.5 rounded-full bg-amber-200/80 overflow-hidden">
+            <div id="cesto-minimo-barra" class="h-full bg-[#14532d] transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- Itens no Cesto -->
+        <div id="cesto-itens" class="space-y-3"></div>
+
+        <!-- Distância e Janela de Horário -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="cesto-distancia" class="block text-xs font-black uppercase text-slate-700 mb-1">
+              Deslocamento (1.000 Kzs +)
+            </label>
+            <select id="cesto-distancia" onchange="atualizarTudo()" class="w-full rounded-xl border-2 border-amber-200 bg-white px-3 py-2.5 text-sm font-bold text-slate-800 focus:border-[#14532d] focus:outline-none">
+              <option value="500">Curta distância (+500 Kzs)</option>
+              <option value="1200">Distância média (+1.200 Kzs)</option>
+              <option value="2500">Distância longa (+2.500 Kzs)</option>
+              <option value="0">A combinar / Rota (+0 Kzs extra)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="cesto-horario" class="block text-xs font-black uppercase text-slate-700 mb-1">
+              Janela de Horário
+            </label>
+            <select id="cesto-horario" onchange="atualizarTudo()" class="w-full rounded-xl border-2 border-amber-200 bg-white px-3 py-2.5 text-sm font-bold text-slate-800 focus:border-[#14532d] focus:outline-none">
+              <option value="Manhã (08:00–12:00)">Manhã (08:00–12:00)</option>
+              <option value="Tarde (13:00–17:30)">Tarde (13:00–17:30)</option>
+              <option value="A combinar / Rota do dia">A combinar / Rota do dia</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Forma de Pagamento com Cópia Rápida -->
+        <div class="space-y-2">
+          <label for="cesto-pagamento" class="block text-xs font-black uppercase text-slate-700">
+            Forma de Pagamento
+          </label>
+          <select id="cesto-pagamento" onchange="atualizarTudo()" class="w-full rounded-xl border-2 border-amber-200 bg-white px-3 py-2.5 text-sm font-bold text-slate-800 focus:border-[#14532d] focus:outline-none">
+            <option value="Pagamento em Casa">Pagamento em Casa</option>
+            <option value="Multicaixa Express (929 389 415)">Multicaixa Express (929 389 415)</option>
+            <option value="IBAN (000600008644279130188)">IBAN (000600008644279130188)</option>
+          </select>
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-[#faf7f2] rounded-xl p-2.5 border border-amber-200">
+            <span id="cesto-pagamento-info" class="text-xs font-bold text-[#14532d]"></span>
+            <div class="flex gap-1.5">
+              <button type="button" onclick="copiarTexto('929389415', 'Express 929 389 415 copiado!')" class="px-2.5 py-1 rounded-lg bg-[#d97706] hover:bg-amber-500 text-white font-black text-[11px] cursor-pointer">
+                Copiar Express
+              </button>
+              <button type="button" onclick="copiarTexto('000600008644279130188', 'IBAN copiado!')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-50 text-slate-900 font-black text-[11px] border border-amber-300 cursor-pointer">
+                Copiar IBAN
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dados do Cliente, Ponto de Referência Obrigatório e GPS Opcional -->
+        <div class="space-y-3 pt-1">
+          <h3 class="text-sm font-black uppercase tracking-wide text-slate-900">
+            Dados de Entrega
+          </h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="cesto-nome" class="block text-xs font-extrabold text-slate-700 mb-1">
+                Nome Completo *
+              </label>
+              <input id="cesto-nome" type="text" placeholder="Ex.: Paulo Mateus" class="w-full rounded-xl border-2 border-amber-200 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-[#14532d] focus:outline-none" />
+            </div>
+            <div>
+              <label for="cesto-telefone" class="block text-xs font-extrabold text-slate-700 mb-1">
+                Telefone / WhatsApp *
+              </label>
+              <input id="cesto-telefone" type="tel" placeholder="Ex.: 923 700 800" class="w-full rounded-xl border-2 border-amber-200 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-[#14532d] focus:outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label for="cesto-referencia" class="block text-xs font-extrabold text-slate-700 mb-1">
+              Bairro / Rua e Ponto de Referência Obrigatório *
+            </label>
+            <input id="cesto-referencia" type="text" placeholder="Ex.: Morro Bento / Próximo à bomba de combustível / Igreja" class="w-full rounded-xl border-2 border-amber-200 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-[#14532d] focus:outline-none" />
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-[#faf7f2] rounded-2xl p-3 border border-amber-200">
+            <div class="text-xs text-slate-700 min-w-0">
+              <p class="font-extrabold text-slate-900">Localização GPS (Opcional)</p>
+              <p id="gps-status" class="truncate text-slate-600">Sem coordenadas GPS capturadas</p>
+            </div>
+            <button type="button" onclick="capturarGPS()" class="px-2.5 py-1.5 rounded-lg bg-[#d97706] hover:bg-amber-500 text-white font-extrabold text-[11px] cursor-pointer shrink-0">
+              📍 Capturar GPS
+            </button>
+          </div>
+        </div>
+
+        <!-- Totais -->
+        <div class="rounded-2xl bg-[#14532d] text-white p-4 space-y-2 text-sm border border-[#d97706]/40">
+          <div class="flex justify-between">
+            <span class="text-emerald-100">Subtotal produtos:</span>
+            <strong id="cesto-subtotal">0 Kzs</strong>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-emerald-100">Taxa de entrega (1.000 Kzs + distância):</span>
+            <strong id="cesto-taxa">1.500 Kzs</strong>
+          </div>
+          <div class="flex justify-between text-lg font-black text-amber-300 pt-2 border-t border-emerald-800">
+            <span>Total Estimado:</span>
+            <span id="cesto-total">1.500 Kzs</span>
+          </div>
+        </div>
+
+        <!-- Erro de Validação -->
+        <div id="cesto-erro" class="hidden rounded-2xl bg-red-50 border-2 border-red-300 p-3.5 text-sm font-bold text-red-800"></div>
+      </div>
+
+      <!-- Ações do Cesto -->
+      <div class="space-y-2 pt-2 border-t border-amber-100">
+        <button type="button" onclick="finalizarCompraWhatsApp()" class="w-full py-2.5 px-4 rounded-xl bg-[#14532d] hover:bg-[#166534] text-white font-extrabold text-xs sm:text-sm shadow-2xs cursor-pointer">
+          📲 Enviar Pedido para WhatsApp (951 096 474)
+        </button>
+        <div class="flex items-center justify-between gap-2 text-xs">
+          <button type="button" onclick="limparCesto()" class="text-red-700 font-bold hover:underline cursor-pointer">
+            Limpar Cesto
+          </button>
+          <button type="button" onclick="abrirHistoricoModal()" class="text-[#14532d] font-bold hover:underline cursor-pointer">
+            Ver Histórico / Repetir
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Modal de Ampliação de Produto -->
+  <div id="modal-produto" class="fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-2xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4 border border-amber-200">
+      <div class="flex items-center justify-between">
+        <span id="modal-prod-cat" class="px-3 py-1 rounded-full bg-amber-100 text-[#d97706] border border-amber-300 text-xs font-black"></span>
+        <button type="button" onclick="fecharModalProduto()" class="px-2.5 py-1 rounded-lg bg-[#faf7f2] hover:bg-amber-50 text-slate-800 font-bold text-xs border border-amber-200 cursor-pointer">
+          ✕
+        </button>
+      </div>
+      <div id="modal-prod-svg"></div>
+      <div>
+        <h3 id="modal-prod-nome" class="text-2xl font-black text-slate-900"></h3>
+        <p id="modal-prod-preco" class="text-xl font-black text-[#14532d] mt-1"></p>
+        <p id="modal-prod-desc" class="text-sm text-slate-600 mt-2 leading-relaxed"></p>
+      </div>
+      <div class="grid grid-cols-2 gap-2 pt-2">
+        <button id="modal-btn-1kg" type="button" class="py-2 px-3 rounded-xl bg-[#14532d] hover:bg-[#166534] text-white font-bold text-xs sm:text-sm cursor-pointer">
+          + 1 Kg
+        </button>
+        <button id="modal-btn-5kg" type="button" class="py-2 px-3 rounded-xl bg-[#d97706] hover:bg-amber-500 text-white font-extrabold text-xs sm:text-sm cursor-pointer">
+          + 5 Kg
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Confirmação e Resumo do Pedido -->
+  <div id="modal-confirmacao" class="fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-2xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl space-y-4 border-2 border-[#14532d]">
+      <div class="flex items-center justify-between border-b border-amber-100 pb-3">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#14532d] border border-emerald-200 text-xs font-black">
+            ✓ Pedido Preparado para WhatsApp
+          </span>
+          <h3 id="confirmacao-titulo" class="text-xl font-black text-slate-900 mt-1">
+            Notificação Gerada — 951 096 474
+          </h3>
+        </div>
+        <button type="button" onclick="fecharModalConfirmacao()" class="px-2.5 py-1 rounded-lg bg-[#faf7f2] hover:bg-amber-50 text-slate-800 font-bold text-xs border border-amber-200 cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-slate-600">
+        O WhatsApp foi aberto com os detalhes do pedido. Pode também copiar a mensagem ou abrir a ligação direta abaixo:
+      </p>
+
+      <pre id="confirmacao-texto" class="whitespace-pre-wrap text-xs text-slate-800 bg-[#faf7f2] rounded-2xl p-4 border border-amber-200 max-h-60 overflow-y-auto font-sans"></pre>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+        <button type="button" onclick="copiarUltimaMensagem()" class="py-2 px-3.5 rounded-xl bg-[#d97706] hover:bg-amber-500 text-white font-extrabold text-xs sm:text-sm cursor-pointer">
+          📋 Copiar Notificação
+        </button>
+        <a id="confirmacao-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="py-2 px-3.5 rounded-xl bg-[#14532d] hover:bg-[#166534] text-white font-bold text-xs sm:text-sm text-center">
+          📲 Abrir WhatsApp 951 096 474
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Diagnóstico / Galeria SVG -->
+  <div id="modal-diagnostico" class="fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-2xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[88vh] overflow-y-auto p-6 shadow-2xl space-y-5 border border-amber-200">
+      <div class="flex items-center justify-between border-b border-amber-100 pb-3">
+        <div>
+          <h3 class="text-xl font-black text-slate-900">Inspeção Visual das 11 Ilustrações SVG</h3>
+          <p class="text-xs text-slate-600">Verificação de todas as 5 variedades de feijão, arroz, ginguba, milhos e farinhas.</p>
+        </div>
+        <button type="button" onclick="fecharModalDiagnostico()" class="px-2.5 py-1.5 rounded-lg bg-[#faf7f2] hover:bg-amber-50 text-slate-800 font-bold text-xs border border-amber-200 cursor-pointer">
+          ✕ Fechar
+        </button>
+      </div>
+      <div id="grelha-diagnostico" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4"></div>
+    </div>
+  </div>
+
+  <!-- Modal de Histórico / Repetir Pedido -->
+  <div id="modal-historico" class="fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-2xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 shadow-2xl space-y-4 border border-amber-200">
+      <div class="flex items-center justify-between border-b border-amber-100 pb-3">
+        <div>
+          <h3 class="text-xl font-black text-slate-900">Histórico Local de Pedidos</h3>
+          <p class="text-xs text-slate-600">Repita pedidos anteriores num clique ou reabra no WhatsApp 951 096 474.</p>
+        </div>
+        <button type="button" onclick="fecharHistoricoModal()" class="px-2.5 py-1.5 rounded-lg bg-[#faf7f2] hover:bg-amber-50 text-slate-800 font-bold text-xs border border-amber-200 cursor-pointer">
+          ✕ Fechar
+        </button>
+      </div>
+      <div id="lista-historico" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- Toast de Mensagem -->
+  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-[#14532d] text-white text-xs sm:text-sm font-black shadow-2xl border border-[#d97706]"></div>
+
+  <script>
+    // Constantes e Regras Oficiais da Audenia — Produtos de Excelência para Degustar
+    const WHATSAPP_NUM = '244951096474';
+    const EXPRESS_NUM = '929389415';
+    const IBAN_NUM = '000600008644279130188';
+    const FACEBOOK_NOME = 'Audenia Produtos de Excelência para degustar';
+    const PEDIDO_MINIMO = 5000;
+    const TAXA_BASE = 1000;
+    const STORAGE_HISTORICO = 'audenia_historico_pedidos_v3';
+    const STORAGE_CHECKLIST = 'audenia_checklist_equipa_v2';
+
+    const CHECKLIST_ITENS = [
+      { id: 'chk-1', texto: 'Conferir peso exato em kg/sacos de cada grão e farinha antes de embalar.' },
+      { id: 'chk-2', texto: 'Validar pedido mínimo de 5.000 Kzs e taxa de entrega (1.000 Kzs + distância).' },
+      { id: 'chk-3', texto: 'Confirmar ponto de referência obrigatório e janela de horário selecionada.' },
+      { id: 'chk-4', texto: 'Verificar confirmação/sinal prévio em pedidos de eventos e revenda.' },
+      { id: 'chk-5', texto: 'Acompanhar confirmação e envio pelo WhatsApp 951 096 474.' }
+    ];
+
+    const PRODUTOS = [
+      {
+        id: 'arroz',
+        codigo: 'AUD-01',
+        nome: 'Arroz',
+        categoria: 'graos-arroz',
+        categoriaLabel: 'Arroz, Ginguba & Milhos',
+        precoKg: 750,
+        varianteSvg: 'arroz',
+        descricao: 'Arroz selecionado a 750 Kzs/kg com ótimo rendimento para casa, eventos e revenda.'
+      },
+      {
+        id: 'feijao-preto',
+        codigo: 'AUD-02',
+        nome: 'Feijão Preto',
+        categoria: 'feijoes',
+        categoriaLabel: 'Feijões',
+        precoKg: 1300,
+        varianteSvg: 'feijao-preto',
+        descricao: 'Feijão preto de qualidade para pratos saborosos e refeições nutritivas.'
+      },
+      {
+        id: 'feijao-catarina',
+        codigo: 'AUD-03',
+        nome: 'Feijão Catarina',
+        categoria: 'feijoes',
+        categoriaLabel: 'Feijões',
+        precoKg: 1400,
+        varianteSvg: 'feijao-catarina',
+        descricao: 'Feijão Catarina rajado encarnado, cremoso e muito procurado para festas e família.'
+      },
+      {
+        id: 'feijao-macundi',
+        codigo: 'AUD-04',
+        nome: 'Feijão Macundi',
+        categoria: 'feijoes',
+        categoriaLabel: 'Feijões',
+        precoKg: 950,
+        varianteSvg: 'feijao-macundi',
+        descricao: 'Feijão Macundi creme com olho escuro, cozedura prática e excelente rendimento.'
+      },
+      {
+        id: 'feijao-manteiga',
+        codigo: 'AUD-05',
+        nome: 'Feijão Manteiga',
+        categoria: 'feijoes',
+        categoriaLabel: 'Feijões',
+        precoKg: 1700,
+        varianteSvg: 'feijao-manteiga',
+        descricao: 'Feijão Manteiga graúdo e macio para refeições especiais e cabazes de excelência.'
+      },
+      {
+        id: 'feijao-pinto',
+        codigo: 'AUD-06',
+        nome: 'Feijão Pinto (Espera Cunhado Nacional)',
+        categoria: 'feijoes',
+        categoriaLabel: 'Feijões',
+        precoKg: 1200,
+        varianteSvg: 'feijao-pinto',
+        descricao: 'Feijão Pinto nacional rajado com sabor autêntico e caldo encorpado.'
+      },
+      {
+        id: 'ginguba',
+        codigo: 'AUD-07',
+        nome: 'Ginguba',
+        categoria: 'graos-arroz',
+        categoriaLabel: 'Arroz, Ginguba & Milhos',
+        precoKg: 2500,
+        varianteSvg: 'ginguba',
+        descricao: 'Ginguba selecionada para torrar, molhos, petiscos caseiros e revenda.'
+      },
+      {
+        id: 'milho-cachupa',
+        codigo: 'AUD-08',
+        nome: 'Milho de Cachupa',
+        categoria: 'graos-arroz',
+        categoriaLabel: 'Arroz, Ginguba & Milhos',
+        precoKg: 600,
+        varianteSvg: 'milho-cachupa',
+        descricao: 'Milho de cachupa firme e selecionado para pratos tradicionais e encontros.'
+      },
+      {
+        id: 'milho-pipoca',
+        codigo: 'AUD-09',
+        nome: 'Milho Pipoca',
+        categoria: 'graos-arroz',
+        categoriaLabel: 'Arroz, Ginguba & Milhos',
+        precoKg: 1200,
+        varianteSvg: 'milho-pipoca',
+        descricao: 'Milho pipoca selecionado para aniversários, festas e revenda.'
+      },
+      {
+        id: 'farinha-malanje',
+        codigo: 'AUD-10',
+        nome: 'Farinha de Malanje',
+        categoria: 'farinhas',
+        categoriaLabel: 'Farinhas',
+        precoKg: 500,
+        varianteSvg: 'farinha-malanje',
+        descricao: 'Farinha de Malanje a 500 Kzs/kg para funje tradicional e consumo diário.'
+      },
+      {
+        id: 'farinha-musseke',
+        codigo: 'AUD-11',
+        nome: 'Farinha Musseke',
+        categoria: 'farinhas',
+        categoriaLabel: 'Farinhas',
+        precoKg: 900,
+        varianteSvg: 'farinha-musseke',
+        descricao: 'Farinha Musseke de qualidade com sabor tradicional para a mesa da família.'
+      }
+    ];
+
+    const CABAZES = [
+      {
+        id: 'cabaz-familiar',
+        nome: 'Cabaz Familiar Audenia',
+        precoTotal: 5150,
+        resumo: '3 kg Arroz (2.250 Kzs) + 2 kg Feijão Macundi (1.900 Kzs) + 2 kg Farinha de Malanje (1.000 Kzs)',
+        itens: [
+          { id: 'arroz', kg: 3 },
+          { id: 'feijao-macundi', kg: 2 },
+          { id: 'farinha-malanje', kg: 2 }
+        ]
+      },
+      {
+        id: 'cabaz-degustar',
+        nome: 'Cabaz Excelência para Degustar',
+        precoTotal: 7550,
+        resumo: '3 kg Arroz (2.250 Kzs) + 2 kg Feijão Catarina (2.800 Kzs) + 1 kg Ginguba (2.500 Kzs)',
+        itens: [
+          { id: 'arroz', kg: 3 },
+          { id: 'feijao-catarina', kg: 2 },
+          { id: 'ginguba', kg: 1 }
+        ]
+      },
+      {
+        id: 'cabaz-celebracao',
+        nome: 'Cabaz Celebração & Eventos',
+        precoTotal: 8400,
+        resumo: '2 kg Feijão Preto (2.600 Kzs) + 2 kg Feijão Manteiga (3.400 Kzs) + 2 kg Milho Pipoca (2.400 Kzs)',
+        itens: [
+          { id: 'feijao-preto', kg: 2 },
+          { id: 'feijao-manteiga', kg: 2 },
+          { id: 'milho-pipoca', kg: 2 }
+        ]
+      }
+    ];
+
+    const SACOS = [
+      { id: 'arroz', peso: 25, nome: 'Saco de Arroz — 25 kg' },
+      { id: 'arroz', peso: 50, nome: 'Saco de Arroz — 50 kg' },
+      { id: 'feijao-catarina', peso: 25, nome: 'Saco de Feijão Catarina — 25 kg' },
+      { id: 'feijao-macundi', peso: 25, nome: 'Saco de Feijão Macundi — 25 kg' },
+      { id: 'farinha-malanje', peso: 25, nome: 'Saco de Farinha de Malanje — 25 kg' },
+      { id: 'milho-cachupa', peso: 25, nome: 'Saco de Milho de Cachupa — 25 kg' }
+    ];
+
+    let categoriaAtiva = 'todos';
+    let cestoKg = {};
+    let gpsCoords = null;
+    let ultimaMensagem = '';
+    let estadoChecklist = {};
+
+    function formatarKzs(valor) {
+      return Number(valor || 0).toLocaleString('pt-PT') + ' Kzs';
+    }
+
+    // Protege os dados recuperados do armazenamento local antes de os inserir no HTML.
+    function escaparHtml(valor) {
+      return String(valor ?? '').replace(/[&<>"']/g, caractere => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      })[caractere]);
+    }
+
+    // Só permite ligações para o WhatsApp oficial da Audenia.
+    function validarUrlWhatsApp(valor) {
+      try {
+        const url = new URL(String(valor || ''));
+        if (url.protocol !== 'https:' || url.hostname !== 'wa.me' ||
+            !url.pathname.endsWith('/' + WHATSAPP_NUM)) return '';
+        return url.href;
+      } catch (e) {
+        return '';
+      }
+    }
+
+    // Ilustrações SVG distintas para cada produto
+    function gerarSvgProduto(variante, titulo) {
+      let graos = '';
+      switch (variante) {
+        case 'feijao-preto':
+          graos = `
+            <ellipse cx="145" cy="108" rx="22" ry="13" fill="#18181b" stroke="#09090b" stroke-width="2" />
+            <ellipse cx="190" cy="95" rx="23" ry="14" fill="#27272a" stroke="#09090b" stroke-width="2" />
+            <ellipse cx="232" cy="110" rx="22" ry="13" fill="#18181b" stroke="#09090b" stroke-width="2" />
+          `;
+          break;
+        case 'feijao-catarina':
+          graos = `
+            <ellipse cx="145" cy="108" rx="23" ry="14" fill="#eab59c" stroke="#881337" stroke-width="2.5" />
+            <ellipse cx="190" cy="95" rx="24" ry="14" fill="#f3c8b2" stroke="#881337" stroke-width="2.5" />
+            <ellipse cx="232" cy="110" rx="23" ry="14" fill="#eab59c" stroke="#881337" stroke-width="2.5" />
+            <circle cx="145" cy="108" r="4.5" fill="#881337" />
+            <circle cx="190" cy="95" r="5" fill="#881337" />
+            <circle cx="232" cy="110" r="4.5" fill="#881337" />
+          `;
+          break;
+        case 'feijao-macundi':
+          graos = `
+            <ellipse cx="145" cy="108" rx="22" ry="13" fill="#fef3c7" stroke="#78716c" stroke-width="2" />
+            <ellipse cx="190" cy="95" rx="23" ry="14" fill="#fffbeb" stroke="#78716c" stroke-width="2" />
+            <ellipse cx="232" cy="110" rx="22" ry="13" fill="#fef3c7" stroke="#78716c" stroke-width="2" />
+            <ellipse cx="145" cy="103" rx="5.5" ry="3.2" fill="#18181b" />
+            <ellipse cx="190" cy="90" rx="6" ry="3.5" fill="#18181b" />
+            <ellipse cx="232" cy="105" rx="5.5" ry="3.2" fill="#18181b" />
+          `;
+          break;
+        case 'feijao-manteiga':
+          graos = `
+            <ellipse cx="145" cy="108" rx="25" ry="15" fill="#fef08a" stroke="#a16207" stroke-width="2" />
+            <ellipse cx="190" cy="94" rx="26" ry="15" fill="#fde047" stroke="#a16207" stroke-width="2" />
+            <ellipse cx="232" cy="110" rx="25" ry="15" fill="#fef08a" stroke="#a16207" stroke-width="2" />
+          `;
+          break;
+        case 'feijao-pinto':
+          graos = `
+            <ellipse cx="145" cy="108" rx="22" ry="13" fill="#e6ccb2" stroke="#78350f" stroke-width="2" />
+            <ellipse cx="190" cy="95" rx="23" ry="14" fill="#edd6be" stroke="#78350f" stroke-width="2" />
+            <ellipse cx="232" cy="110" rx="22" ry="13" fill="#e6ccb2" stroke="#78350f" stroke-width="2" />
+            <circle cx="140" cy="107" r="3" fill="#78350f" />
+            <circle cx="194" cy="94" r="3.5" fill="#78350f" />
+            <circle cx="228" cy="109" r="3" fill="#78350f" />
+          `;
+          break;
+        case 'arroz':
+          graos = `
+            <ellipse cx="148" cy="108" rx="22" ry="8" transform="rotate(-14 148 108)" fill="#ffffff" stroke="#9ca3af" stroke-width="2" />
+            <ellipse cx="190" cy="96" rx="23" ry="8" transform="rotate(11 190 96)" fill="#ffffff" stroke="#9ca3af" stroke-width="2" />
+            <ellipse cx="230" cy="109" rx="22" ry="8" transform="rotate(-10 230 109)" fill="#ffffff" stroke="#9ca3af" stroke-width="2" />
+          `;
+          break;
+        case 'ginguba':
+          graos = `
+            <ellipse cx="148" cy="108" rx="19" ry="12" fill="#c27849" stroke="#7c2d12" stroke-width="2" />
+            <ellipse cx="190" cy="95" rx="20" ry="13" fill="#d98a56" stroke="#7c2d12" stroke-width="2" />
+            <ellipse cx="230" cy="108" rx="19" ry="12" fill="#c27849" stroke="#7c2d12" stroke-width="2" />
+          `;
+          break;
+        case 'milho-cachupa':
+        case 'milho-pipoca': {
+          const cor = variante === 'milho-pipoca' ? '#fef08a' : '#eab308';
+          graos = `
+            <circle cx="148" cy="108" r="14" fill="${cor}" stroke="#92400e" stroke-width="2" />
+            <circle cx="190" cy="95" r="15" fill="${cor}" stroke="#92400e" stroke-width="2" />
+            <circle cx="230" cy="108" r="14" fill="${cor}" stroke="#92400e" stroke-width="2" />
+          `;
+          break;
+        }
+        case 'farinha-malanje':
+        case 'farinha-musseke': {
+          const cor = variante === 'farinha-musseke' ? '#fbbf24' : '#fef3c7';
+          graos = `<path d="M124 120 Q190 66 256 120 Z" fill="${cor}" stroke="#b45309" stroke-width="2.5" />`;
+          break;
+        }
+        default:
+          graos = `<circle cx="190" cy="102" r="20" fill="#f59e0b" />`;
+      }
+
+      return `
+        <svg viewBox="0 0 380 185" class="w-full h-40 rounded-2xl bg-[#faf7f2] border border-amber-200/80 cursor-pointer" role="img" aria-label="${titulo}">
+          ${graos}
+          <path d="M122 120 C122 160 152 175 190 175 C228 175 258 160 258 120 Z" fill="#14532d" />
+          <line x1="115" y1="119" x2="265" y2="119" stroke="#d97706" stroke-width="7" stroke-linecap="round" />
+        </svg>
+      `;
+    }
+
+    function filtrarCategoria(cat) {
+      categoriaAtiva = cat;
+      document.querySelectorAll('.filtro-btn').forEach(btn => {
+        const ativo = btn.getAttribute('data-cat') === cat;
+        btn.className = ativo
+          ? 'filtro-btn px-2.5 py-1.5 rounded-lg bg-[#14532d] text-white font-bold text-xs cursor-pointer'
+          : 'filtro-btn px-2.5 py-1.5 rounded-lg bg-white hover:bg-amber-50 text-slate-800 font-semibold text-xs border border-amber-200 cursor-pointer';
+      });
+      renderizarCatalogo();
+    }
+
+    function adicionarPesoSelecionado(prodId) {
+      const sel = document.getElementById(`peso-sel-${prodId}`);
+      const kg = Number(sel ? sel.value : 1) || 1;
+      alterarKg(prodId, kg);
+    }
+
+    function renderizarCatalogo() {
+      const grelha = document.getElementById('grelha-catalogo');
+      if (!grelha) return;
+
+      const termo = (document.getElementById('pesquisa-produto')?.value || '').trim().toLowerCase();
+      const lista = PRODUTOS.filter(prod => {
+        const matchCat = categoriaAtiva === 'todos' || prod.categoria === categoriaAtiva;
+        const matchBusca = !termo ||
+          prod.nome.toLowerCase().includes(termo) ||
+          prod.categoriaLabel.toLowerCase().includes(termo) ||
+          prod.descricao.toLowerCase().includes(termo);
+        return matchCat && matchBusca;
+      });
+
+      if (lista.length === 0) {
+        grelha.innerHTML = `<p class="col-span-full text-center text-sm font-bold text-slate-500 py-10 bg-white rounded-3xl border border-amber-200">Nenhum produto encontrado para essa pesquisa.</p>`;
+        return;
+      }
+
+      grelha.innerHTML = lista.map(prod => {
+        const kg = cestoKg[prod.id] || 0;
+        return `
+          <article class="produto-card bg-white rounded-3xl border border-amber-200 p-5 flex flex-col justify-between gap-4 shadow-2xs">
+            <div class="space-y-3">
+              <div onclick="abrirModalProduto('${prod.id}')">
+                ${gerarSvgProduto(prod.varianteSvg, prod.nome)}
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-[#14532d] border border-emerald-200 text-[11px] font-black">
+                  ${prod.categoriaLabel}
+                </span>
+                <span class="text-[11px] font-bold text-slate-400">${prod.codigo}</span>
+              </div>
+              <div>
+                <h3 class="text-lg font-black text-slate-900 leading-snug">${prod.nome}</h3>
+                <p class="text-xs text-slate-600 mt-1">${prod.descricao}</p>
+              </div>
+              <p class="text-2xl font-black text-[#14532d]">
+                ${formatarKzs(prod.precoKg)} <span class="text-xs font-bold text-[#d97706]">/ kg</span>
+              </p>
+            </div>
+
+            <div class="space-y-2 pt-2.5 border-t border-amber-100">
+              <div class="flex items-center gap-1.5">
+                <select id="peso-sel-${prod.id}" aria-label="Selecionar peso de ${prod.nome}" class="rounded-lg border border-amber-300 bg-[#faf7f2] px-2 py-1.5 text-xs font-bold text-slate-900 focus:border-[#14532d] focus:outline-none">
+                  <option value="1">1 kg (${formatarKzs(prod.precoKg)})</option>
+                  <option value="2">2 kg (${formatarKzs(prod.precoKg * 2)})</option>
+                  <option value="5">5 kg (${formatarKzs(prod.precoKg * 5)})</option>
+                  <option value="10">10 kg (${formatarKzs(prod.precoKg * 10)})</option>
+                </select>
+                <button type="button" onclick="adicionarPesoSelecionado('${prod.id}')" class="flex-1 py-1.5 px-2.5 rounded-lg bg-[#14532d] hover:bg-[#166534] text-white font-bold text-xs cursor-pointer truncate">
+                  + Adicionar
+                </button>
+              </div>
+
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" onclick="alterarKg('${prod.id}', 1)" class="py-1.5 px-2 rounded-lg bg-amber-100 hover:bg-amber-200 text-slate-900 font-extrabold text-[11px] border border-amber-300 cursor-pointer">
+                  + 1 Kg Rápido
+                </button>
+                <button type="button" onclick="abrirModalProduto('${prod.id}')" class="py-1.5 px-2 rounded-lg bg-[#faf7f2] hover:bg-amber-50 text-[#14532d] font-bold text-[11px] border border-amber-200 cursor-pointer">
+                  🔍 Ampliar
+                </button>
+              </div>
+
+              ${kg > 0 ? `
+                <div class="flex items-center justify-between bg-[#faf7f2] rounded-lg px-2.5 py-1.5 border border-[#d97706]/50">
+                  <span class="text-[11px] font-bold text-slate-900">
+                    No cesto: ${kg} kg (${formatarKzs(kg * prod.precoKg)})
+                  </span>
+                  <div class="flex items-center gap-1">
+                    <button type="button" onclick="alterarKg('${prod.id}', -1)" class="w-6 h-6 rounded-md bg-white border border-amber-300 font-bold text-xs cursor-pointer">-</button>
+                    <button type="button" onclick="alterarKg('${prod.id}', 1)" class="w-6 h-6 rounded-md bg-[#14532d] text-white font-bold text-xs cursor-pointer">+</button>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderizarCabazes() {
+      const grelha = document.getElementById('grelha-cabazes');
+      if (!grelha) return;
+
+      grelha.innerHTML = CABAZES.map(cabaz => `
+        <article class="produto-card bg-white rounded-3xl border-2 border-amber-200 p-6 flex flex-col justify-between gap-5 shadow-2xs">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-amber-100 text-[#d97706] border border-amber-300 text-xs font-black">
+                Acima de 5.000 Kzs
+              </span>
+              <span class="text-xs font-extrabold text-[#14532d]">Cabaz Pronto</span>
+            </div>
+            <h3 class="text-xl font-black text-slate-900">${cabaz.nome}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">${cabaz.resumo}</p>
+          </div>
+
+          <div class="pt-4 border-t border-amber-100 space-y-2.5">
+            <p class="text-2xl font-black text-[#14532d]">${formatarKzs(cabaz.precoTotal)}</p>
+            <button type="button" onclick="adicionarCabaz('${cabaz.id}')" class="w-full py-2 px-3.5 rounded-xl bg-[#14532d] hover:bg-[#166534] text-white font-bold text-xs sm:text-sm cursor-pointer">
+              + Adicionar Cabaz ao Cesto
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderizarSacos() {
+      const container = document.getElementById('lista-sacos');
+      if (!container) return;
+
+      container.innerHTML = SACOS.map(saco => {
+        const prod = PRODUTOS.find(p => p.id === saco.id);
+        if (!prod) return '';
+        const precoSaco = prod.precoKg * saco.peso;
+        return `
+          <div class="flex items-center justify-between gap-3 bg-[#faf7f2] rounded-2xl p-3.5 border border-amber-200">
+            <div class="min-w-0">
+              <p class="text-sm font-black text-slate-900 truncate">${saco.nome}</p>
+              <p class="text-xs text-slate-600">${formatarKzs(prod.precoKg)}/kg • <strong class="text-[#14532d]">${formatarKzs(precoSaco)}</strong></p>
+            </div>
+            <button type="button" onclick="alterarKg('${prod.id}', ${saco.peso})" class="px-2.5 py-1.5 rounded-lg bg-[#d97706] hover:bg-amber-500 text-white font-extrabold text-[11px] shrink-0 cursor-pointer">
+              + ${saco.peso} kg
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function carregarChecklistEquipa() {
+      try {
+        estadoChecklist = JSON.parse(localStorage.getItem(STORAGE_CHECKLIST) || '{}');
+      } catch (e) {
+        estadoChecklist = {};
+      }
+      renderizarChecklistEquipa();
+    }
+
+    function renderizarChecklistEquipa() {
+      const container = document.getElementById('lista-checklist-equipa');
+      if (!container) return;
+
+      container.innerHTML = CHECKLIST_ITENS.map(item => {
+        const marcado = Boolean(estadoChecklist[item.id]);
+        return `
+          <label class="flex items-start gap-3 p-3.5 rounded-2xl border ${marcado ? 'bg-emerald-50 border-emerald-300' : 'bg-[#faf7f2] border-amber-200'} cursor-pointer">
+            <input
+              type="checkbox"
+              ${marcado ? 'checked' : ''}
+              onchange="alternarItemChecklist('${item.id}', this.checked)"
+              class="mt-0.5 w-4 h-4 accent-[#14532d] cursor-pointer"
+            />
+            <span class="text-xs sm:text-sm font-semibold ${marcado ? 'line-through text-slate-400' : 'text-slate-800'}">
+              ${item.texto}
+            </span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function alternarItemChecklist(id, marcado) {
+      estadoChecklist[id] = marcado;
+      try {
+        localStorage.setItem(STORAGE_CHECKLIST, JSON.stringify(estadoChecklist));
+      } catch (e) {
+        // Ignorar falha de armazenamento
+      }
+      renderizarChecklistEquipa();
+      atualizarNotaExpedicao();
+    }
+
+    function resetarChecklistEquipa() {
+      estadoChecklist = {};
+      try {
+        localStorage.removeItem(STORAGE_CHECKLIST);
+      } catch (e) {
+        // Ignorar falha de armazenamento
+      }
+      renderizarChecklistEquipa();
+      atualizarNotaExpedicao();
+      mostrarToast('Checklist da equipa reiniciado.');
+    }
+
+    function atualizarNotaExpedicao() {
+      const notaEl = document.getElementById('nota-expedicao-resumo');
+      if (!notaEl) return;
+
+      let subtotal = 0;
+      let totalKg = 0;
+      const linhas = [];
+
+      PRODUTOS.forEach(prod => {
+        const kg = cestoKg[prod.id] || 0;
+        if (kg > 0) {
+          subtotal += kg * prod.precoKg;
+          totalKg += kg;
+          linhas.push(`• ${prod.nome}: ${kg} kg (${formatarKzs(kg * prod.precoKg)})`);
+        }
+      });
+
+      const extraDist = Number(document.getElementById('cesto-distancia')?.value || 0);
+      const taxa = TAXA_BASE + extraDist;
+      const horario = document.getElementById('cesto-horario')?.value || 'Manhã (08:00–12:00)';
+      const pagamento = document.getElementById('cesto-pagamento')?.value || 'Pagamento em Casa';
+      const concluidos = CHECKLIST_ITENS.filter(i => estadoChecklist[i.id]).length;
+
+      notaEl.textContent = [
+        `AUDENIA — EXPEDIÇÃO (${concluidos}/${CHECKLIST_ITENS.length} conferidos)`,
+        `Peso total: ${totalKg} kg`,
+        `Subtotal: ${formatarKzs(subtotal)} | Entrega: ${formatarKzs(taxa)}`,
+        `Total estimado: ${formatarKzs(subtotal + taxa)}`,
+        `Janela: ${horario}`,
+        `Pagamento: ${pagamento}`,
+        `WhatsApp: 951 096 474 | Express: 929 389 415`,
+        linhas.length > 0 ? linhas.join('\n') : '• Sem itens no cesto'
+      ].join('\n');
+    }
+
+    function copiarResumoExpedicao() {
+      const texto = document.getElementById('nota-expedicao-resumo')?.textContent || '';
+      if (!texto) return;
+      copiarTexto(texto, 'Resumo de expedição copiado!');
+    }
+
+    function alterarKg(id, delta) {
+      const atual = cestoKg[id] || 0;
+      const novo = atual + delta;
+      if (novo <= 0) {
+        delete cestoKg[id];
+      } else {
+        cestoKg[id] = novo;
+      }
+      const prod = PRODUTOS.find(p => p.id === id);
+      if (prod && delta > 0) {
+        mostrarToast(`Adicionado ${delta} kg de ${prod.nome}`);
+      }
+      renderizarCatalogo();
+      atualizarTudo();
+    }
+
+    function adicionarCabaz(cabazId) {
+      const cabaz = CABAZES.find(c => c.id === cabazId);
+      if (!cabaz) return;
+      cabaz.itens.forEach(item => {
+        cestoKg[item.id] = (cestoKg[item.id] || 0) + item.kg;
+      });
+      renderizarCatalogo();
+      atualizarTudo();
+      mostrarToast(`${cabaz.nome} adicionado ao cesto!`);
+      abrirGavetaCesto();
+    }
+
+    function limparCesto() {
+      cestoKg = {};
+      esconderErroCesto();
+      renderizarCatalogo();
+      atualizarTudo();
+      mostrarToast('Cesto limpo.');
+    }
+
+    function abrirGavetaCesto() {
+      atualizarTudo();
+      document.getElementById('overlay-cesto')?.classList.remove('hidden');
+    }
+
+    function fecharGavetaCesto() {
+      document.getElementById('overlay-cesto')?.classList.add('hidden');
+    }
+
+    function atualizarDetalhePagamento() {
+      const pag = document.getElementById('cesto-pagamento')?.value || '';
+      const info = document.getElementById('cesto-pagamento-info');
+      if (!info) return;
+      if (pag.includes('Express')) {
+        info.textContent = 'Multicaixa Express: 929 389 415';
+      } else if (pag.includes('IBAN')) {
+        info.textContent = 'IBAN: 000600008644279130188';
+      } else {
+        info.textContent = 'Pagamento em Casa na entrega';
+      }
+    }
+
+    function atualizarTudo() {
+      let subtotal = 0;
+      let totalKg = 0;
+      const itensHtml = [];
+
+      PRODUTOS.forEach(prod => {
+        const kg = cestoKg[prod.id] || 0;
+        if (kg > 0) {
+          const itemSubtotal = kg * prod.precoKg;
+          subtotal += itemSubtotal;
+          totalKg += kg;
+          itensHtml.push(`
+            <div class="flex items-center justify-between gap-2 bg-[#faf7f2] rounded-2xl p-3 border border-amber-200">
+              <div class="min-w-0">
+                <p class="text-sm font-black text-slate-900 truncate">${prod.nome}</p>
+                <p class="text-xs text-slate-600">${kg} kg × ${formatarKzs(prod.precoKg)} = <strong class="text-[#14532d]">${formatarKzs(itemSubtotal)}</strong></p>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" onclick="alterarKg('${prod.id}', -1)" class="w-6 h-6 rounded-md bg-white border border-amber-300 font-bold text-xs cursor-pointer">-</button>
+                <span class="text-xs font-bold w-9 text-center">${kg} kg</span>
+                <button type="button" onclick="alterarKg('${prod.id}', 1)" class="w-6 h-6 rounded-md bg-[#14532d] text-white font-bold text-xs cursor-pointer">+</button>
+              </div>
+            </div>
+          `);
+        }
+      });
+
+      document.getElementById('badge-cesto-kg').textContent = `${totalKg} kg`;
+      document.getElementById('badge-cesto-total').textContent = formatarKzs(subtotal);
+
+      const listaCesto = document.getElementById('cesto-itens');
+      if (listaCesto) {
+        listaCesto.innerHTML = itensHtml.length > 0
+          ? itensHtml.join('')
+          : `<p class="text-center text-sm font-semibold text-slate-500 py-6 bg-[#faf7f2] rounded-2xl border border-dashed border-amber-300">O cesto está vazio. Adicione produtos, cabazes ou sacos.</p>`;
+      }
+
+      const falta = Math.max(0, PEDIDO_MINIMO - subtotal);
+      const pct = Math.min(100, Math.round((subtotal / PEDIDO_MINIMO) * 100));
+      document.getElementById('cesto-minimo-texto').textContent = subtotal >= PEDIDO_MINIMO
+        ? '✓ Pedido mínimo de 5.000 Kzs atingido!'
+        : `Faltam ${formatarKzs(falta)} para o mínimo de 5.000 Kzs`;
+      document.getElementById('cesto-minimo-pct').textContent = `${pct}%`;
+      document.getElementById('cesto-minimo-barra').style.width = `${pct}%`;
+
+      const extraDist = Number(document.getElementById('cesto-distancia')?.value || 0);
+      const taxa = TAXA_BASE + extraDist;
+      const total = subtotal + taxa;
+
+      document.getElementById('cesto-subtotal').textContent = formatarKzs(subtotal);
+      document.getElementById('cesto-taxa').textContent = formatarKzs(taxa);
+      document.getElementById('cesto-total').textContent = formatarKzs(total);
+
+      atualizarDetalhePagamento();
+      atualizarBadgeHistorico();
+      atualizarNotaExpedicao();
+    }
+
+    function mostrarErroCesto(msg) {
+      const box = document.getElementById('cesto-erro');
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      mostrarToast(msg);
+    }
+
+    function esconderErroCesto() {
+      const box = document.getElementById('cesto-erro');
+      if (!box) return;
+      box.textContent = '';
+      box.classList.add('hidden');
+    }
+
+    function capturarGPS() {
+      const statusEl = document.getElementById('gps-status');
+      if (!navigator.geolocation) {
+        if (statusEl) statusEl.textContent = 'Geolocalização não suportada neste dispositivo.';
+        mostrarToast('GPS não suportado neste dispositivo.');
+        return;
+      }
+
+      if (statusEl) statusEl.textContent = 'A obter coordenadas GPS...';
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          const lat = pos.coords.latitude.toFixed(6);
+          const lng = pos.coords.longitude.toFixed(6);
+          const mapsUrl = `https://maps.google.com/?q=${lat},${lng}`;
+          gpsCoords = { lat, lng, mapsUrl };
+          if (statusEl) statusEl.textContent = `GPS: ${lat}, ${lng}`;
+          mostrarToast('Coordenadas GPS capturadas!');
+        },
+        () => {
+          if (statusEl) statusEl.textContent = 'GPS não capturado — utilize o ponto de referência.';
+          mostrarToast('GPS não disponível; prossiga com o ponto de referência.');
+        },
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
+    }
+
+    function finalizarCompraWhatsApp() {
+      esconderErroCesto();
+
+      let subtotal = 0;
+      const linhasProdutos = [];
+
+      PRODUTOS.forEach(prod => {
+        const kg = cestoKg[prod.id] || 0;
+        if (kg > 0) {
+          const totalItem = kg * prod.precoKg;
+          subtotal += totalItem;
+          linhasProdutos.push(`• [${prod.codigo}] ${prod.nome} — ${kg} kg × ${formatarKzs(prod.precoKg)} = ${formatarKzs(totalItem)}`);
+        }
+      });
+
+      if (linhasProdutos.length === 0) {
+        mostrarErroCesto('Adicione pelo menos um produto ao cesto antes de finalizar.');
+        return;
+      }
+
+      if (subtotal < PEDIDO_MINIMO) {
+        mostrarErroCesto(`O pedido mínimo para entrega ao domicílio é de 5.000 Kzs. Faltam ${formatarKzs(PEDIDO_MINIMO - subtotal)}.`);
+        return;
+      }
+
+      const nome = (document.getElementById('cesto-nome')?.value || '').trim();
+      const telefone = (document.getElementById('cesto-telefone')?.value || '').trim();
+      const referencia = (document.getElementById('cesto-referencia')?.value || '').trim();
+
+      if (!nome) {
+        mostrarErroCesto('Preencha o seu nome completo.');
+        return;
+      }
+      if (!telefone) {
+        mostrarErroCesto('Preencha o seu telefone ou WhatsApp.');
+        return;
+      }
+      if (!referencia || referencia.length < 5) {
+        mostrarErroCesto('Preencha o bairro/rua e um ponto de referência obrigatório.');
+        return;
+      }
+
+      const distSelect = document.getElementById('cesto-distancia');
+      const extraDist = Number(distSelect?.value || 0);
+      const distLabel = distSelect?.options[distSelect.selectedIndex]?.text || 'Distância';
+      const taxa = TAXA_BASE + extraDist;
+      const totalGeral = subtotal + taxa;
+      const horario = document.getElementById('cesto-horario')?.value || 'Manhã (08:00–12:00)';
+      const pagamento = document.getElementById('cesto-pagamento')?.value || 'Pagamento em Casa';
+
+      const linhasGps = gpsCoords
+        ? [
+            `• GPS: Lat ${gpsCoords.lat}, Lng ${gpsCoords.lng}`,
+            `• Mapa: ${gpsCoords.mapsUrl}`
+          ]
+        : ['• GPS: Não capturado'];
+
+      const mensagem = [
+        '🛒 *NOVO PEDIDO — AUDENIA (Produtos de Excelência para Degustar)*',
+        '🏷️ Preço de Arrepiar',
+        '',
+        '*Produtos:*',
+        ...linhasProdutos,
+        '',
+        `*Subtotal Produtos:* ${formatarKzs(subtotal)}`,
+        `*Deslocamento (${distLabel}):* ${formatarKzs(taxa)}`,
+        `*TOTAL ESTIMADO:* ${formatarKzs(totalGeral)}`,
+        `*Janela de Horário:* ${horario}`,
+        `*Forma de Pagamento:* ${pagamento}`,
+        '',
+        '*Entrega e Cliente:*',
+        `• Nome: ${nome}`,
+        `• Telefone/WhatsApp: ${telefone}`,
+        `• Bairro/Rua & Ponto de Referência: ${referencia}`,
+        ...linhasGps,
+        '',
+        `WhatsApp: 951 096 474 | Express: 929 389 415 | IBAN: ${IBAN_NUM} | FB: ${FACEBOOK_NOME}`
+      ].join('\n');
+
+      const waUrl = `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(mensagem)}`;
+      ultimaMensagem = mensagem;
+
+      guardarNoHistorico({
+        id: 'AUD-' + Date.now().toString().slice(-6),
+        data: new Date().toLocaleString('pt-PT'),
+        cliente: nome,
+        telefone,
+        total: totalGeral,
+        itens: { ...cestoKg },
+        mensagem,
+        waUrl
+      });
+
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      abrirModalConfirmacao(mensagem, waUrl);
+      mostrarToast('Mensagem preparada. Confirme o envio no WhatsApp.');
+    }
+
+    function enviarOrcamentoEvento(event) {
+      event.preventDefault();
+      const erroEl = document.getElementById('erro-evento');
+      if (erroEl) erroEl.classList.add('hidden');
+
+      const tipo = document.getElementById('ev-tipo')?.value || 'Evento / Revenda';
+      const dataPrev = (document.getElementById('ev-data')?.value || '').trim() || 'A combinar';
+      const nome = (document.getElementById('ev-nome')?.value || '').trim();
+      const telefone = (document.getElementById('ev-telefone')?.value || '').trim();
+      const itens = (document.getElementById('ev-itens')?.value || '').trim();
+
+      if (!nome || !telefone || !itens) {
+        if (erroEl) {
+          erroEl.textContent = 'Preencha o nome, telefone/WhatsApp e produtos/quantidades pretendidos.';
+          erroEl.classList.remove('hidden');
+        }
+        mostrarToast('Preencha os campos obrigatórios.');
+        return;
+      }
+
+      const mensagem = [
+        '🎉 *ORÇAMENTO EVENTOS / REVENDA — AUDENIA*',
+        `• Finalidade: ${tipo}`,
+        `• Data / Janela: ${dataPrev}`,
+        `• Cliente: ${nome}`,
+        `• Telefone/WhatsApp: ${telefone}`,
+        `• Produtos e Quantidades: ${itens}`,
+        `• Confirmação / Sinal: Express 929 389 415 ou IBAN ${IBAN_NUM}`
+      ].join('\n');
+
+      const waUrl = `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(mensagem)}`;
+      ultimaMensagem = mensagem;
+
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      abrirModalConfirmacao(mensagem, waUrl, 'Orçamento Preparado — 951 096 474');
+      mostrarToast('Orçamento preparado. Confirme o envio no WhatsApp.');
+    }
+
+    function abrirModalConfirmacao(mensagem, waUrl, titulo = 'Notificação Gerada — 951 096 474') {
+      document.getElementById('confirmacao-titulo').textContent = titulo;
+      document.getElementById('confirmacao-texto').textContent = mensagem;
+      const linkEl = document.getElementById('confirmacao-wa-link');
+      if (linkEl) linkEl.href = waUrl;
+      document.getElementById('modal-confirmacao')?.classList.remove('hidden');
+    }
+
+    function fecharModalConfirmacao() {
+      document.getElementById('modal-confirmacao')?.classList.add('hidden');
+    }
+
+    function abrirModalProduto(id) {
+      const prod = PRODUTOS.find(p => p.id === id);
+      if (!prod) return;
+      document.getElementById('modal-prod-cat').textContent = `${prod.categoriaLabel} • ${prod.codigo}`;
+      document.getElementById('modal-prod-svg').innerHTML = gerarSvgProduto(prod.varianteSvg, prod.nome);
+      document.getElementById('modal-prod-nome').textContent = prod.nome;
+      document.getElementById('modal-prod-preco').textContent = `${formatarKzs(prod.precoKg)} por kg`;
+      document.getElementById('modal-prod-desc').textContent = prod.descricao;
+      document.getElementById('modal-btn-1kg').onclick = () => {
+        alterarKg(prod.id, 1);
+        fecharModalProduto();
+      };
+      document.getElementById('modal-btn-5kg').onclick = () => {
+        alterarKg(prod.id, 5);
+        fecharModalProduto();
+      };
+      document.getElementById('modal-produto')?.classList.remove('hidden');
+    }
+
+    function fecharModalProduto() {
+      document.getElementById('modal-produto')?.classList.add('hidden');
+    }
+
+    function abrirModalDiagnostico() {
+      const grelha = document.getElementById('grelha-diagnostico');
+      if (grelha) {
+        grelha.innerHTML = PRODUTOS.map(prod => `
+          <div class="rounded-2xl border border-amber-200 p-3 bg-[#faf7f2] space-y-2">
+            ${gerarSvgProduto(prod.varianteSvg, prod.nome)}
+            <p class="text-sm font-black text-slate-900">${prod.nome}</p>
+            <p class="text-xs font-bold text-[#14532d]">${formatarKzs(prod.precoKg)}/kg • ${prod.codigo}</p>
+          </div>
+        `).join('');
+      }
+      document.getElementById('modal-diagnostico')?.classList.remove('hidden');
+    }
+
+    function fecharModalDiagnostico() {
+      document.getElementById('modal-diagnostico')?.classList.add('hidden');
+    }
+
+    function obterHistorico() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_HISTORICO) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function atualizarBadgeHistorico() {
+      const badge = document.getElementById('badge-historico-qtd');
+      if (badge) {
+        badge.textContent = String(obterHistorico().length);
+      }
+    }
+
+    function guardarNoHistorico(pedido) {
+      try {
+        const atual = obterHistorico();
+        atual.unshift(pedido);
+        localStorage.setItem(STORAGE_HISTORICO, JSON.stringify(atual.slice(0, 10)));
+        atualizarBadgeHistorico();
+      } catch (e) {
+        // Ignorar falha de armazenamento
+      }
+    }
+
+    function abrirHistoricoModal() {
+      const lista = document.getElementById('lista-historico');
+      const registos = obterHistorico();
+
+      if (lista) {
+        if (registos.length === 0) {
+          lista.innerHTML = `<p class="text-sm text-slate-500 py-6 text-center bg-[#faf7f2] rounded-2xl border border-amber-200">Ainda não existem pedidos guardados neste dispositivo.</p>`;
+        } else {
+          lista.innerHTML = registos.map((reg, idx) => {
+            const linkSeguro = validarUrlWhatsApp(reg.waUrl);
+            return `
+              <div class="rounded-2xl border border-amber-200 bg-[#faf7f2] p-4 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-sm font-black text-slate-900">${escaparHtml(reg.id)} • ${escaparHtml(reg.cliente)}</span>
+                  <span class="text-xs font-bold text-slate-500">${escaparHtml(reg.data)}</span>
+                </div>
+                <p class="text-sm font-black text-[#14532d]">Total: ${formatarKzs(reg.total)}</p>
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <button type="button" onclick="repetirPedido(${idx})" class="px-2.5 py-1.5 rounded-lg bg-[#d97706] hover:bg-amber-500 text-white font-extrabold text-[11px] cursor-pointer">
+                    Repetir no Cesto
+                  </button>
+                  ${linkSeguro ? `<a href="${escaparHtml(linkSeguro)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-[#14532d] text-white font-bold text-[11px]">Abrir no WhatsApp</a>` : ''}
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+      document.getElementById('modal-historico')?.classList.remove('hidden');
+    }
+
+    function fecharHistoricoModal() {
+      document.getElementById('modal-historico')?.classList.add('hidden');
+    }
+
+    function repetirPedido(index) {
+      const registos = obterHistorico();
+      const escolhido = registos[index];
+      if (!escolhido || !escolhido.itens) return;
+      cestoKg = { ...escolhido.itens };
+      fecharHistoricoModal();
+      renderizarCatalogo();
+      atualizarTudo();
+      abrirGavetaCesto();
+      mostrarToast(`Pedido ${escolhido.id} carregado no cesto!`);
+    }
+
+    function repetirUltimoPedidoRapido() {
+      const registos = obterHistorico();
+      if (!registos.length) {
+        mostrarToast('Ainda não há um pedido anterior guardado neste dispositivo.');
+        abrirHistoricoModal();
+        return;
+      }
+      repetirPedido(0);
+    }
+
+    function copiarUltimaMensagem() {
+      if (!ultimaMensagem) return;
+      copiarTexto(ultimaMensagem, 'Notificação completa copiada!');
+    }
+
+    async function copiarTexto(texto, msgSucesso) {
+      // Primeiro tenta a Clipboard API (em HTTPS); mantém fallback para Safari/iOS.
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(String(texto));
+          mostrarToast(msgSucesso || 'Copiado!');
+          return;
+        }
+      } catch (err) {
+        // Continua para o método alternativo.
+      }
+
+      let area;
+      try {
+        area = document.createElement('textarea');
+        area.value = String(texto);
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.left = '-9999px';
+        area.style.top = '0';
+        document.body.appendChild(area);
+        area.focus();
+        area.select();
+        area.setSelectionRange(0, area.value.length);
+        const copiado = document.execCommand('copy');
+        if (!copiado) throw new Error('Comando de cópia não confirmado');
+        mostrarToast(msgSucesso || 'Copiado!');
+      } catch (err) {
+        mostrarToast('Não foi possível copiar. Seleccione e copie o texto manualmente.');
+      } finally {
+        if (area && area.parentNode) area.parentNode.removeChild(area);
+      }
+    }
+
+    let toastTimer = null;
+    function mostrarToast(mensagem) {
+      const box = document.getElementById('toast-box');
+      if (!box) return;
+      box.textContent = mensagem;
+      box.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 2800);
+    }
+
+    // Inicialização
+    renderizarCatalogo();
+    renderizarCabazes();
+    renderizarSacos();
+    carregarChecklistEquipa();
+    atualizarTudo();
+  </script>
+</body>
+</html>
