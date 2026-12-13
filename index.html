@@ -217,80 +217,59 @@
           </div>
         </div>
 
-        <!-- Cartão de Identidade & Logótipo da Senhora com Bacia/Banheira de Grãos à Cabeça -->
+        <!-- Apresentação institucional da Audenia -->
         <div class="lg:col-span-5">
-          <div class="bg-[#faf7f2] text-slate-900 rounded-3xl p-5 sm:p-6 shadow-xl border-2 border-[#d97706] space-y-4">
+          <div class="h-full bg-[#faf7f2] text-slate-900 rounded-3xl p-5 sm:p-6 shadow-xl border-2 border-[#d97706] space-y-4">
             <div class="flex items-center justify-between gap-2">
               <span class="px-3 py-1 rounded-full bg-amber-100 text-[#d97706] border border-amber-300 text-xs font-black">
-                Emblema Audenia
+                Conheça a Audenia
               </span>
-              <button
-                type="button"
-                onclick="abrirModalDiagnostico()"
-                class="text-xs font-extrabold text-[#14532d] hover:text-[#d97706] underline cursor-pointer"
-              >
-                Diagnóstico Visual
-              </button>
+              <span class="text-xs font-extrabold text-[#14532d]">Qualidade • Sabor • Tradição</span>
             </div>
 
-            <svg viewBox="0 0 360 255" class="w-full h-52 rounded-2xl bg-white border border-amber-200" role="img" aria-label="Senhora elegante carregando bacia de grãos dourados à cabeça">
-              <rect width="360" height="255" fill="#faf7f2" />
-              <circle cx="180" cy="132" r="94" fill="#fef3c7" opacity="0.8" />
+            <img
+              src="assets/audenia-logo.jpg"
+              alt="Logótipo oficial Audenia, com uma senhora a transportar produtos numa cesta à cabeça"
+              class="w-full h-56 sm:h-64 object-contain rounded-2xl bg-white border border-amber-200 p-2"
+              width="640"
+              height="640"
+              loading="eager"
+              decoding="async"
+            />
 
-              <!-- Bacia / Banheira cheia de grãos quentes à cabeça -->
-              <ellipse cx="180" cy="48" rx="70" ry="14" fill="#f59e0b" stroke="#14532d" stroke-width="3" />
-              <path d="M110 48 C110 78 138 94 180 94 C222 94 250 78 250 48 Z" fill="#d97706" stroke="#14532d" stroke-width="3" />
-              <line x1="106" y1="48" x2="254" y2="48" stroke="#14532d" stroke-width="3.5" stroke-linecap="round" />
-
-              <!-- Grãos variados -->
-              <ellipse cx="146" cy="45" rx="10" ry="5.5" fill="#ffffff" stroke="#14532d" stroke-width="1.5" />
-              <ellipse cx="169" cy="42" rx="10.5" ry="6" fill="#fde047" stroke="#14532d" stroke-width="1.5" />
-              <ellipse cx="192" cy="42" rx="10.5" ry="6" fill="#1e293b" stroke="#14532d" stroke-width="1.5" />
-              <ellipse cx="215" cy="45" rx="10" ry="5.5" fill="#b45309" stroke="#14532d" stroke-width="1.5" />
-
-              <!-- Rosto e postura graciosa -->
-              <circle cx="180" cy="122" r="24" fill="#fde68a" stroke="#14532d" stroke-width="3" />
-              <path d="M156 116 C156 100 204 100 204 116 C196 109 164 109 156 116 Z" fill="#14532d" />
-              <circle cx="172" cy="123" r="2.4" fill="#1e293b" />
-              <circle cx="188" cy="123" r="2.4" fill="#1e293b" />
-              <path d="M173 132 Q180 139 187 132" stroke="#14532d" stroke-width="2.5" fill="none" stroke-linecap="round" />
-
-              <!-- Vestuário verde-esmeralda e detalhes âmbar -->
-              <path d="M135 232 C135 174 154 153 180 153 C206 153 225 174 225 232 Z" fill="#14532d" stroke="#14532d" stroke-width="3" />
-              <path d="M162 154 L180 183 L198 154" fill="#f59e0b" />
-              <path d="M145 168 C126 140 120 106 127 76" stroke="#fde68a" stroke-width="9" stroke-linecap="round" fill="none" />
-              <path d="M215 168 C234 140 240 106 233 76" stroke="#fde68a" stroke-width="9" stroke-linecap="round" fill="none" />
-              <path d="M145 168 C126 140 120 106 127 76" stroke="#14532d" stroke-width="2.8" stroke-linecap="round" fill="none" />
-              <path d="M215 168 C234 140 240 106 233 76" stroke="#14532d" stroke-width="2.8" stroke-linecap="round" fill="none" />
-            </svg>
-
-            <div class="space-y-1">
-              <h2 class="font-black text-base text-slate-900">
-                Senhora com Bacia de Grãos à Cabeça
+            <div class="space-y-2">
+              <h2 class="font-black text-xl sm:text-2xl text-[#14532d]">
+                Bem-vindo à Audenia — Produtos de Excelência para Degustar
               </h2>
-              <p class="text-xs text-slate-600 leading-relaxed">
-                Símbolo de dedicação, fartura e qualidade na página <strong>Audenia Produtos de Excelência para degustar</strong> e no WhatsApp <strong>951 096 474</strong>.
+              <p class="text-sm text-slate-700 leading-relaxed">
+                A Audenia é a sua loja de confiança para encontrar arroz, feijões, ginguba, milho e farinhas,
+                seleccionados para levar mais sabor e qualidade à sua mesa.
+              </p>
+              <p class="text-sm text-slate-700 leading-relaxed">
+                Escolha os produtos por quilo, prepare o seu cabaz ou solicite sacos e grandes quantidades.
+                Faça a encomenda de forma simples pelo WhatsApp e consulte as opções de entrega ao domicílio.
               </p>
             </div>
 
-            <div class="grid grid-cols-2 gap-2 text-[11px]">
-              <button
-                type="button"
-                onclick="copiarTexto('Audenia Produtos de Excelência para degustar', 'Página do Facebook copiada!')"
-                class="py-1.5 px-2.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-[#14532d] font-bold border border-emerald-200 cursor-pointer truncate"
-              >
-                Copiar Nome FB
-              </button>
-              <button
-                type="button"
-                onclick="copiarTexto('951096474', 'WhatsApp 951 096 474 copiado!')"
-                class="py-1.5 px-2.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-slate-900 font-bold border border-amber-300 cursor-pointer truncate"
-              >
-                Copiar WhatsApp
-              </button>
+            <div class="grid grid-cols-2 gap-2 text-xs font-bold">
+              <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-[#14532d]">🌾 Produtos seleccionados</div>
+              <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-slate-800">🛒 Encomenda fácil</div>
+              <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-slate-800">📦 Cabazes e grandes volumes</div>
+              <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-[#14532d]">🏠 Entrega ao domicílio</div>
             </div>
+
+            <a
+              href="#catalogo"
+              class="block w-full text-center py-3 px-4 rounded-xl bg-[#14532d] hover:bg-emerald-800 text-white font-extrabold text-sm shadow cursor-pointer"
+            >
+              Explorar os nossos produtos →
+            </a>
+            <p class="text-center text-xs text-slate-600">
+              Encomendas e informações: <strong class="text-[#14532d]">WhatsApp 951 096 474</strong>
+            </p>
           </div>
         </div>
+
       </div>
     </section>
 
@@ -855,7 +834,7 @@
         categoriaLabel: 'Feijões',
         precoKg: 1400,
         varianteSvg: 'feijao-catarina',
-        imagemUrl: 'https://vmracoes.pt/1101-large_default/Feijao-Catarino-Red-Extra-Kg.jpg',
+        imagemUrl: 'https://upload.wikimedia.org/wikipedia/commons/7/7a/Feijao-catarino.jpg',
         descricao: 'Feijão Catarina rajado encarnado, cremoso e muito procurado para festas e família.'
       },
       {
