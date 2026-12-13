@@ -81,78 +81,59 @@
 </head>
 <body class="bg-[#faf7f2] text-[#1e293b] antialiased selection:bg-amber-200 selection:text-slate-900">
 
-  <!-- Cabeçalho Fixo de Navegação -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-amber-200 shadow-2xs">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
-      <a href="#topo" class="flex items-center gap-3 min-w-0">
-        <!-- Logótipo oficial Audenia: segunda proposta circular -->
-        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden shrink-0 ring-2 ring-[#d97706]/70 shadow-md bg-white">
-          <img src="assets/audenia-logo.jpg" alt="Logótipo Audenia — senhora com cesta de produtos na cabeça" class="w-full h-full object-contain" width="128" height="128" decoding="async" />
-        </div>
-
-        <div class="min-w-0">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="font-black text-sm sm:text-lg text-slate-900 tracking-tight truncate">
-              Audenia — Produtos de Excelência para Degustar
-            </span>
-            <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-[#d97706] border border-amber-300 text-[11px] font-black uppercase">
-              Qualidade • Sabor • Tradição
-            </span>
-          </div>
-          <p class="text-[11px] sm:text-xs text-slate-600 truncate">
-            WhatsApp: <strong class="text-[#14532d]">951 096 474</strong> • Express: <strong class="text-slate-900">929 389 415</strong> • Mínimo: <strong class="text-[#d97706]">5.000 Kzs</strong>
-          </p>
-        </div>
-      </a>
-
-      <div class="flex items-center gap-1.5 shrink-0">
-        <nav class="hidden xl:flex items-center gap-4 text-xs font-bold text-slate-700 mr-2">
-          <a href="#catalogo" class="hover:text-[#d97706]">Catálogo</a>
-          <a href="#cabazes" class="hover:text-[#d97706]">Cabazes</a>
-          <a href="#sacos-eventos" class="hover:text-[#d97706]">Sacos & Eventos</a>
-          <a href="#pagamentos" class="hover:text-[#d97706]">Pagamentos</a>
-          <a href="#perguntas" class="hover:text-[#d97706]">Dúvidas</a>
-          <a href="#operacao-equipa" class="hover:text-[#d97706]">Expedição</a>
-        </nav>
-
-        <button
-          type="button"
-          onclick="abrirModalDiagnostico()"
-          class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-slate-900 font-bold text-[11px] border border-amber-300 cursor-pointer"
-        >
-          <span>🖼️ Galeria de Produtos</span>
-        </button>
-
-        <button
-          type="button"
-          onclick="abrirHistoricoModal()"
-          class="hidden md:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-[#14532d] font-bold text-[11px] border border-emerald-200 cursor-pointer"
-        >
-          <span>🕒 Histórico</span>
-          <span id="badge-historico-qtd" class="px-1.5 py-0.5 rounded-full bg-[#14532d] text-white text-[10px] font-black">0</span>
-        </button>
-
-        <button
-          type="button"
-          onclick="abrirContaModal()"
-          aria-label="Abrir a minha conta Audenia"
-          class="shrink-0 inline-flex items-center justify-center gap-2 px-3 sm:px-4 py-2.5 rounded-2xl bg-gradient-to-r from-[#14532d] to-[#166534] hover:from-[#166534] hover:to-[#15803d] text-white border-2 border-amber-400 font-black text-xs sm:text-sm shadow-lg shadow-emerald-900/20 ring-2 ring-amber-100 cursor-pointer transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0"
-        >
-          <span class="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border-2 border-amber-300 p-0.5 shadow-sm overflow-hidden">
-            <img src="assets/audenia-logo.jpg" alt="Logótipo Audenia Produtos" class="w-full h-full object-contain rounded-full" width="36" height="36" loading="eager" decoding="async" />
+  <!-- Cabeçalho institucional Audenia: identidade, navegação e acções -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-xl border-b border-amber-200 shadow-lg shadow-emerald-950/5">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6">
+      <div class="min-h-[76px] sm:min-h-[88px] flex items-center justify-between gap-3 sm:gap-5 py-2.5">
+        <a href="#topo" aria-label="Audenia Produtos — página inicial" class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <span class="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl sm:rounded-3xl overflow-hidden shrink-0 ring-2 ring-amber-400 shadow-md bg-white p-0.5">
+            <img src="assets/audenia-logo.jpg" alt="Logótipo oficial Audenia Produtos" class="w-full h-full object-contain rounded-[inherit]" width="128" height="128" decoding="async" />
           </span>
-          <span id="conta-botao-texto" class="whitespace-nowrap">A minha conta</span>
-        </button>
+          <span class="min-w-0 block">
+            <span class="block text-[15px] sm:text-xl font-black text-[#14532d] tracking-tight leading-tight">AUDENIA</span>
+            <span class="block text-[9px] sm:text-xs font-extrabold uppercase tracking-[.08em] text-slate-700 leading-snug">Produtos de Excelência</span>
+            <span class="hidden sm:block text-[10px] text-slate-500 font-medium">Para Degustar · Qualidade • Sabor • Tradição</span>
+            <span class="sm:hidden block text-[9px] text-slate-500 font-semibold">Para Degustar</span>
+          </span>
+        </a>
 
-        <button
-          type="button"
-          onclick="abrirGavetaCesto()"
-          class="px-3 py-1.5 rounded-xl bg-[#14532d] hover:bg-[#166534] text-white font-bold text-xs shadow-2xs flex items-center gap-1.5 cursor-pointer"
-        >
-          <span>🛒 Cesto</span>
-          <span id="badge-cesto-kg" class="px-1.5 py-0.5 rounded-full bg-[#d97706] text-white text-[10px] font-black">0 kg</span>
-          <span id="badge-cesto-total" class="hidden sm:inline text-amber-200 font-bold text-[11px]">0 Kzs</span>
-        </button>
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="hidden lg:flex flex-col items-end text-[10px] leading-relaxed text-slate-500 mr-2">
+            <span>Atendimento WhatsApp</span>
+            <strong class="text-[#14532d] text-xs">951 096 474</strong>
+          </span>
+          <button type="button" onclick="abrirContaModal()" aria-label="Abrir a minha conta Audenia"
+            class="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 rounded-xl sm:rounded-2xl bg-gradient-to-r from-[#14532d] to-[#166534] hover:from-[#166534] hover:to-[#15803d] text-white border-2 border-amber-400 font-black text-[11px] sm:text-sm shadow-md shadow-emerald-900/15 transition-all duration-200 hover:-translate-y-0.5">
+            <span class="inline-flex items-center justify-center w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-white border-2 border-amber-300 p-0.5 shadow-sm overflow-hidden">
+              <img src="assets/audenia-logo.jpg" alt="" class="w-full h-full object-contain rounded-full" width="36" height="36" loading="eager" decoding="async" />
+            </span>
+            <span id="conta-botao-texto" class="whitespace-nowrap">A minha conta</span>
+          </button>
+          <button type="button" onclick="abrirGavetaCesto()" aria-label="Abrir cesto de compras"
+            class="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-2.5 rounded-xl sm:rounded-2xl bg-[#14532d] hover:bg-[#166534] text-white font-extrabold text-xs sm:text-sm shadow-md border border-amber-400 transition-colors">
+            <span class="text-base sm:text-lg">🛒</span>
+            <span class="hidden sm:inline">Cesto</span>
+            <span id="badge-cesto-kg" class="px-1.5 py-0.5 rounded-full bg-[#d97706] text-white text-[10px] font-black">0 kg</span>
+            <span id="badge-cesto-total" class="hidden lg:inline text-amber-200 font-bold text-[11px]">0 Kzs</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="border-t border-slate-100 -mx-3 sm:-mx-6 px-3 sm:px-6">
+        <div class="flex items-center justify-between gap-3 min-h-11">
+          <nav aria-label="Navegação principal" class="flex items-center gap-1.5 sm:gap-5 overflow-x-auto whitespace-nowrap py-2 text-[11px] sm:text-xs font-bold text-slate-700">
+            <a href="#catalogo" class="px-2 py-1.5 rounded-lg hover:bg-emerald-50 hover:text-[#14532d]">Catálogo</a>
+            <a href="#cabazes" class="px-2 py-1.5 rounded-lg hover:bg-emerald-50 hover:text-[#14532d]">Cabazes</a>
+            <a href="#sacos-eventos" class="px-2 py-1.5 rounded-lg hover:bg-emerald-50 hover:text-[#14532d]">Sacos & Eventos</a>
+            <a href="#pagamentos" class="px-2 py-1.5 rounded-lg hover:bg-emerald-50 hover:text-[#14532d]">Pagamentos</a>
+            <a href="#perguntas" class="px-2 py-1.5 rounded-lg hover:bg-emerald-50 hover:text-[#14532d]">Dúvidas</a>
+            <a href="#operacao-equipa" class="px-2 py-1.5 rounded-lg hover:bg-emerald-50 hover:text-[#14532d]">Expedição</a>
+          </nav>
+          <div class="hidden md:flex items-center gap-2 shrink-0 pb-1">
+            <button type="button" onclick="abrirModalDiagnostico()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-slate-800 font-bold text-[10px] border border-amber-200">🖼️ Galeria</button>
+            <button type="button" onclick="abrirHistoricoModal()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-[#14532d] font-bold text-[10px] border border-emerald-200">🕒 Histórico <span id="badge-historico-qtd" class="px-1.5 py-0.5 rounded-full bg-[#14532d] text-white text-[9px] font-black">0</span></button>
+          </div>
+        </div>
       </div>
     </div>
   </header>
