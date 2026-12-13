@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14532d">
+  <title>Painel de Encomendas | Audenia</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:Inter,system-ui,sans-serif;background:#faf7f2;color:#1e293b}
+    :focus-visible{outline:3px solid #d97706;outline-offset:2px}
+  </style>
+</head>
+<body class="min-h-screen">
+  <header class="bg-[#14532d] text-white border-b-4 border-[#d97706]">
+    <div class="max-w-6xl mx-auto px-4 py-5 flex items-center justify-between gap-3">
+      <div><p class="text-xs uppercase tracking-widest text-amber-200 font-bold">Audenia • Produtos de Excelência</p><h1 class="text-2xl font-black">Gestão de Encomendas</h1><p class="text-sm text-emerald-100">Painel privado de administração</p></div>
+      <a href="./" class="text-sm font-bold underline text-amber-200">Ver loja</a>
+    </div>
+  </header>
+  <main class="max-w-6xl mx-auto p-4 sm:p-6 space-y-5">
+    <section id="login-box" class="max-w-md mx-auto bg-white rounded-2xl border border-amber-200 shadow p-5 sm:p-7">
+      <h2 class="text-xl font-black text-[#14532d]">Acesso do administrador</h2>
+      <p class="text-sm text-slate-600 mt-1 mb-5">Entre com a conta autorizada no Supabase.</p>
+      <form id="login-form" class="space-y-3">
+        <label class="block text-sm font-bold">E-mail<input id="email" type="email" required autocomplete="username" class="mt-1 w-full border border-slate-300 rounded-xl p-3"></label>
+        <label class="block text-sm font-bold">Palavra-passe<input id="password" type="password" required autocomplete="current-password" class="mt-1 w-full border border-slate-300 rounded-xl p-3"></label>
+        <button class="w-full rounded-xl bg-[#14532d] hover:bg-green-800 text-white font-black p-3">Entrar no painel</button>
+      </form>
+      <p id="login-msg" role="status" class="text-sm mt-3 text-red-700"></p>
+      <p class="text-xs text-slate-500 mt-4">Apenas contas registadas como administradoras podem consultar e alterar encomendas.</p>
+    </section>
+
+    <section id="dashboard" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-amber-200 p-4 flex flex-wrap justify-between items-center gap-3">
+        <div><p class="text-xs text-slate-500">Sessão iniciada</p><p id="admin-email" class="font-bold text-[#14532d]"></p></div>
+        <div class="flex gap-2"><button id="refresh-btn" class="rounded-lg bg-amber-100 text-amber-950 px-4 py-2 text-sm font-bold">Actualizar</button><button id="logout-btn" class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-bold">Sair</button></div>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="bg-white rounded-xl border border-amber-200 p-3"><p class="text-xs text-slate-500">Total carregado</p><p id="count-total" class="text-2xl font-black text-[#14532d]">0</p></div>
+        <div class="bg-white rounded-xl border border-amber-200 p-3"><p class="text-xs text-slate-500">Recebidas</p><p id="count-new" class="text-2xl font-black">0</p></div>
+        <div class="bg-white rounded-xl border border-amber-200 p-3"><p class="text-xs text-slate-500">Em preparação</p><p id="count-prep" class="text-2xl font-black">0</p></div>
+        <div class="bg-white rounded-xl border border-amber-200 p-3"><p class="text-xs text-slate-500">Em entrega</p><p id="count-delivery" class="text-2xl font-black">0</p></div>
+      </div>
+      <p id="dashboard-msg" role="status" class="text-sm text-slate-600"></p>
+      <div id="orders" class="space-y-3"></div>
+    </section>
+  </main>
+<script>
+const SUPABASE_URL = "https://ugdovbneolooyuyghcex.supabase.co";
+const SUPABASE_KEY = "sb_publishable_yYnDFKg59Z3H7kmhdNuynw_CJa895al";
+const FUNCTION_URL = SUPABASE_URL + "/functions/v1/audenia-encomendas";
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const estados = ["recebida","em_confirmacao","confirmada","em_preparacao","em_entrega","concluida","cancelada"];
+const nomesEstados = {recebida:"Recebida",em_confirmacao:"Em confirmação",confirmada:"Confirmada",em_preparacao:"Em preparação",em_entrega:"Em entrega",concluida:"Concluída",cancelada:"Cancelada"};
+const el = id => document.getElementById(id);
+async function chamarApi(payload) {
+  const {data:{session}} = await supabase.auth.getSession();
+  const headers = {"Content-Type":"application/json","apikey":SUPABASE_KEY};
+  if(session?.access_token) headers.Authorization = "Bearer " + session.access_token;
+  const response = await fetch(FUNCTION_URL,{method:"POST",headers,body:JSON.stringify(payload)});
+  const result = await response.json().catch(()=>({}));
+  if(!response.ok) throw new Error(result.error || "Não foi possível concluir a operação.");
+  return result;
+}
+function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function money(value){return Number(value||0).toLocaleString("pt-PT")+" Kz";}
+async function carregarEncomendas(){
+  el("dashboard-msg").textContent="A carregar encomendas...";
+  try{
+    const result=await chamarApi({action:"admin_listar",limite:150});
+    const rows=result.encomendas||[];
+    el("count-total").textContent=rows.length;
+    el("count-new").textContent=rows.filter(x=>x.estado==="recebida").length;
+    el("count-prep").textContent=rows.filter(x=>x.estado==="em_preparacao").length;
+    el("count-delivery").textContent=rows.filter(x=>x.estado==="em_entrega").length;
+    el("orders").innerHTML=rows.length?rows.map(row=>{
+      const items=Array.isArray(row.itens)?row.itens:[];
+      return `<article class="bg-white rounded-2xl border border-amber-200 p-4 sm:p-5 shadow-sm space-y-3">
+        <div class="flex flex-wrap justify-between gap-2"><div><p class="font-black text-[#14532d] text-lg">${escapeHtml(row.referencia)}</p><p class="text-xs text-slate-500">${new Date(row.criado_em).toLocaleString("pt-AO")}</p></div><span class="rounded-full bg-amber-100 text-amber-950 px-3 py-1 text-xs font-black">${escapeHtml(nomesEstados[row.estado]||row.estado)}</span></div>
+        <div class="grid sm:grid-cols-2 gap-2 text-sm"><p><b>Cliente:</b> ${escapeHtml(row.nome_cliente)}</p><p><b>Telefone:</b> ${escapeHtml(row.telefone_cliente)}</p><p><b>Entrega:</b> ${escapeHtml(row.endereco_entrega||"A combinar")}</p><p><b>Zona:</b> ${escapeHtml(row.zona_entrega||"Não indicada")}</p></div>
+        <div class="bg-[#faf7f2] rounded-xl p-3 text-sm"><b>Produtos</b><ul class="list-disc pl-5 mt-1">${items.map(i=>`<li>${escapeHtml(i.nome)} — ${escapeHtml(i.kg)} kg · ${money(i.total_kz)}</li>`).join("")}</ul></div>
+        <div class="flex flex-wrap gap-x-5 gap-y-1 text-sm"><span>Subtotal: <b>${money(row.subtotal_kz)}</b></span><span>Entrega: <b>${money(row.taxa_entrega_kz)}</b></span><span class="text-[#14532d]">Total: <b>${money(row.total_kz)}</b></span></div>
+        <p class="text-xs text-slate-600">Pagamento: ${escapeHtml(row.metodo_pagamento||"A combinar")} ${row.observacoes?"· Nota: "+escapeHtml(row.observacoes):""}</p>
+        <div class="border-t border-slate-100 pt-3 grid sm:grid-cols-[1fr_2fr_auto] gap-2">
+          <select id="state-${row.id}" class="border border-slate-300 rounded-lg p-2 text-sm">${estados.map(s=>`<option value="${s}" ${s===row.estado?"selected":""}>${nomesEstados[s]}</option>`).join("")}</select>
+          <input id="note-${row.id}" class="border border-slate-300 rounded-lg p-2 text-sm" placeholder="Nota interna (opcional)">
+          <button onclick="guardarEstado('${row.id}')" class="bg-[#14532d] text-white rounded-lg px-4 py-2 text-sm font-bold">Guardar estado</button>
+        </div>
+      </article>`;
+    }).join(""):'<div class="bg-white border border-amber-200 rounded-xl p-8 text-center text-slate-500">Ainda não existem encomendas online.</div>';
+    el("dashboard-msg").textContent="Dados actualizados. "+rows.length+" encomenda(s) carregada(s).";
+  }catch(error){el("dashboard-msg").textContent=error.message;}
+}
+window.guardarEstado=async function(id){
+  const estado=el("state-"+id).value, nota=el("note-"+id).value;
+  try{await chamarApi({action:"admin_estado",encomenda_id:id,estado,nota});el("dashboard-msg").textContent="Estado actualizado com sucesso.";await carregarEncomendas();}
+  catch(error){el("dashboard-msg").textContent=error.message;}
+};
+async function abrirPainel(user){
+  el("login-box").classList.add("hidden");el("dashboard").classList.remove("hidden");el("admin-email").textContent=user.email||"Administrador";await carregarEncomendas();
+}
+el("login-form").addEventListener("submit",async event=>{
+  event.preventDefault();el("login-msg").textContent="A validar acesso...";
+  const {data,error}=await supabase.auth.signInWithPassword({email:el("email").value.trim(),password:el("password").value});
+  if(error){el("login-msg").textContent="Não foi possível entrar. Confirme o e-mail e a palavra-passe.";return;}
+  await abrirPainel(data.user);
+});
+el("refresh-btn").addEventListener("click",carregarEncomendas);
+el("logout-btn").addEventListener("click",async()=>{await supabase.auth.signOut();el("dashboard").classList.add("hidden");el("login-box").classList.remove("hidden");});
+(async()=>{const {data:{session}}=await supabase.auth.getSession();if(session?.user)await abrirPainel(session.user);})();
+</script>
+</body>
+</html>
