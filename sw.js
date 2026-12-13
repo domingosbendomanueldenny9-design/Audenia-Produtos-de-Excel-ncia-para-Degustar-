@@ -1,4 +1,4 @@
-const CACHE_NAME = 'audenia-produtos-v1';
+const CACHE_NAME = 'audenia-produtos-v2';
 const APP_SHELL = [
   './',
   './index.html',
