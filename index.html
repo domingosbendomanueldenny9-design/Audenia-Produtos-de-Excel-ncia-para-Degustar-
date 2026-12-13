@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Audenia — Produtos de Excelência para Degustar. Arroz, feijões, ginguba, milho, farinhas e cabazes. Encomendas para domicílio, eventos e revenda em Angola pelo WhatsApp." />
-  <meta name="theme-color" content="#14532d" />
+  <meta name="theme-color" content="#1E5A2A" />
   <meta name="color-scheme" content="light" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="pt_AO" />
@@ -29,12 +29,12 @@
           },
           colors: {
             audenia: {
-              verdeEscuro: '#14532d',
-              verde: '#166534',
-              ambar: '#d97706',
-              ambarClaro: '#f59e0b',
-              marfim: '#faf7f2',
-              carvao: '#1e293b',
+              verdeEscuro: '#287A36',
+              verde: '#226B31',
+              ambar: '#D9A441',
+              ambarClaro: '#A8C83F',
+              marfim: '#FFF9E9',
+              carvao: '#26332D',
             },
           },
         },
@@ -44,16 +44,16 @@
   <style>
     body {
       font-family: 'Inter', sans-serif;
-      background-color: #faf7f2;
-      color: #1e293b;
+      background-color: #FFF9E9;
+      color: #26332D;
     }
     .produto-card {
       transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
     .produto-card:hover {
       transform: translateY(-3px);
-      box-shadow: 0 18px 34px -14px rgba(20, 83, 45, 0.2);
-      border-color: #d97706;
+      box-shadow: 0 18px 34px -14px rgba(40, 122, 54, 0.22);
+      border-color: #A8C83F;
     }
     /* Botões: disposição vertical, espaçamento compacto e cores distintas */
     .audenia-actions-vertical {
@@ -70,15 +70,15 @@
       justify-content: center;
       text-align: center;
     }
-    .audenia-actions-vertical > :nth-child(6n + 1) { --audenia-action-bg: #14532d; }
-    .audenia-actions-vertical > :nth-child(6n + 2) { --audenia-action-bg: #d97706; }
+    .audenia-actions-vertical > :nth-child(6n + 1) { --audenia-action-bg: #287A36; }
+    .audenia-actions-vertical > :nth-child(6n + 2) { --audenia-action-bg: #D9A441; }
     .audenia-actions-vertical > :nth-child(6n + 3) { --audenia-action-bg: #1d4ed8; }
     .audenia-actions-vertical > :nth-child(6n + 4) { --audenia-action-bg: #7c3aed; }
     .audenia-actions-vertical > :nth-child(6n + 5) { --audenia-action-bg: #0f766e; }
     .audenia-actions-vertical > :nth-child(6n + 6) { --audenia-action-bg: #be123c; }
     .audenia-actions-vertical > button,
     .audenia-actions-vertical > a {
-      background-color: var(--audenia-action-bg, #14532d) !important;
+      background-color: var(--audenia-action-bg, #287A36) !important;
       color: #fff !important;
       border-color: rgba(255,255,255,.35) !important;
     }
@@ -103,14 +103,14 @@
     }
     body button:not(header button):focus-visible,
     body a[class*="rounded"]:not(header a):focus-visible {
-      outline: 3px solid #f59e0b;
+      outline: 3px solid #A8C83F;
       outline-offset: 3px;
     }
     /* Cabeçalho: todas as teclas com a mesma cor e efeito de pressão */
     header button,
     header nav a,
     header nav button {
-      background: #14532d !important;
+      background: #287A36 !important;
       color: #fff !important;
       border: 1px solid rgba(255,255,255,.35) !important;
       border-bottom: 4px solid rgba(0,0,0,.28) !important;
@@ -131,7 +131,7 @@
     header button:focus-visible,
     header nav a:focus-visible,
     header nav button:focus-visible {
-      outline: 3px solid #f59e0b;
+      outline: 3px solid #A8C83F;
       outline-offset: 3px;
     }
     .audenia-nav-scroll { scrollbar-width: none; -ms-overflow-style: none; }
@@ -143,7 +143,7 @@
     html { scroll-padding-top: 5.5rem; }
     a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
     :focus-visible {
-      outline: 3px solid #d97706;
+      outline: 3px solid #D9A441;
       outline-offset: 3px;
     }
     button, a { touch-action: manipulation; }
@@ -163,16 +163,16 @@
     }
   </style>
 </head>
-<body class="bg-[#faf7f2] text-[#1e293b] antialiased selection:bg-amber-200 selection:text-slate-900">
+<body class="bg-[#FFF9E9] text-[#26332D] antialiased selection:bg-[#E9D89B] selection:text-slate-900">
 
   <!-- Cabeçalho responsivo: telemóveis, tablets e computadores -->
-  <header class="sticky top-0 z-40 bg-[#fffdf9] shadow-lg shadow-emerald-950/10">
-    <div class="bg-[#103f25] text-emerald-50 border-b border-amber-500/60">
+  <header class="sticky top-0 z-40 bg-[#FFFDF5] shadow-lg shadow-[#10351B]/10">
+    <div class="bg-[#1E5A2A] text-[#EFF7E8] border-b border-[#FFF9E9]0/60">
       <div class="max-w-7xl mx-auto px-3 sm:px-6 min-h-7 flex items-center justify-between gap-2 text-[9px] sm:text-[10px] font-semibold tracking-wide">
-        <span class="hidden sm:inline truncate">QUALIDADE <span class="text-amber-300">•</span> SABOR <span class="text-amber-300">•</span> TRADIÇÃO</span>
-        <span class="sm:hidden text-amber-100">QUALIDADE • TRADIÇÃO</span>
-        <a href="https://wa.me/244951096474" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1.5 hover:text-amber-300">
-          <span>WhatsApp</span><strong class="text-white">951 096 474</strong><span class="text-amber-300">↗</span>
+        <span class="hidden sm:inline truncate">QUALIDADE <span class="text-[#D9A441]">•</span> SABOR <span class="text-[#D9A441]">•</span> TRADIÇÃO</span>
+        <span class="sm:hidden text-[#F4E9C8]">QUALIDADE • TRADIÇÃO</span>
+        <a href="https://wa.me/244951096474" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1.5 hover:text-[#D9A441]">
+          <span>WhatsApp</span><strong class="text-white">951 096 474</strong><span class="text-[#D9A441]">↗</span>
         </a>
       </div>
     </div>
@@ -180,11 +180,11 @@
     <div class="max-w-7xl mx-auto px-2.5 sm:px-6">
       <div class="min-h-[68px] sm:min-h-[88px] lg:min-h-[98px] flex items-center justify-between gap-1.5 sm:gap-4 py-2">
         <a href="#topo" aria-label="Audenia Produtos — página inicial" class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
-          <span class="w-10 h-10 sm:w-14 sm:h-14 lg:w-[68px] lg:h-[68px] rounded-xl sm:rounded-2xl overflow-hidden shrink-0 ring-2 ring-amber-400 shadow-md bg-white p-0.5">
+          <span class="w-10 h-10 sm:w-14 sm:h-14 lg:w-[68px] lg:h-[68px] rounded-xl sm:rounded-2xl overflow-hidden shrink-0 ring-2 ring-[#D9A441] shadow-md bg-white p-0.5">
             <img src="assets/audenia-logo.jpg" alt="Logótipo oficial Audenia Produtos" class="w-full h-full object-contain rounded-[inherit]" width="136" height="136" decoding="async" />
           </span>
           <span class="min-w-0 block">
-            <span class="block text-[14px] sm:text-xl lg:text-2xl font-black text-[#14532d] tracking-[.04em] leading-none">AUDENIA</span>
+            <span class="block text-[14px] sm:text-xl lg:text-2xl font-black text-[#287A36] tracking-[.04em] leading-none">AUDENIA</span>
             <span class="block mt-1 text-[8px] sm:text-[11px] lg:text-xs font-black uppercase tracking-[.04em] text-slate-800 leading-tight">Produtos de Excelência</span>
             <span class="block mt-0.5 text-[8px] sm:text-[10px] text-slate-500 font-medium">Para Degustar</span>
           </span>
@@ -192,49 +192,49 @@
 
         <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
           <button type="button" onclick="abrirContaModal()" aria-label="Abrir a minha conta Audenia"
-            class="inline-flex items-center justify-center gap-1 sm:gap-2 px-1.5 sm:px-3 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl bg-gradient-to-r from-[#14532d] to-[#166534] hover:from-[#166534] hover:to-[#15803d] text-white border-2 border-amber-400 font-black text-[9px] sm:text-xs lg:text-sm shadow-md shadow-emerald-900/15 transition-all duration-200 hover:-translate-y-0.5">
-            <span class="inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white border-2 border-amber-300 p-0.5 shadow-sm overflow-hidden">
+            class="inline-flex items-center justify-center gap-1 sm:gap-2 px-1.5 sm:px-3 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl bg-gradient-to-r from-[#287A36] to-[#226B31] hover:from-[#226B31] hover:to-[#15803d] text-white border-2 border-[#D9A441] font-black text-[9px] sm:text-xs lg:text-sm shadow-md shadow-[#174522]/15 transition-all duration-200 hover:-translate-y-0.5">
+            <span class="inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white border-2 border-[#D9A441] p-0.5 shadow-sm overflow-hidden">
               <img src="assets/audenia-logo.jpg" alt="" class="w-full h-full object-contain rounded-full" width="32" height="32" loading="eager" decoding="async" />
             </span>
             <span id="conta-botao-texto" class="whitespace-nowrap">A minha conta</span>
           </button>
           <button type="button" onclick="abrirGavetaCesto()" aria-label="Abrir cesto de compras"
-            class="inline-flex items-center justify-center gap-1 sm:gap-2 px-2 sm:px-3 py-2 sm:py-2.5 rounded-xl sm:rounded-2xl bg-[#14532d] hover:bg-[#166534] text-white font-extrabold text-[10px] sm:text-xs lg:text-sm shadow-md border border-amber-400 transition-colors">
+            class="inline-flex items-center justify-center gap-1 sm:gap-2 px-2 sm:px-3 py-2 sm:py-2.5 rounded-xl sm:rounded-2xl bg-[#287A36] hover:bg-[#226B31] text-white font-extrabold text-[10px] sm:text-xs lg:text-sm shadow-md border border-[#D9A441] transition-colors">
             <span class="text-base sm:text-lg">🛒</span>
             <span class="hidden sm:inline">Cesto</span>
-            <span id="badge-cesto-kg" class="px-1.5 py-0.5 rounded-full bg-[#d97706] text-white text-[9px] sm:text-[10px] font-black">0 kg</span>
-            <span id="badge-cesto-total" class="hidden lg:inline text-amber-200 font-bold text-[11px]">0 Kzs</span>
+            <span id="badge-cesto-kg" class="px-1.5 py-0.5 rounded-full bg-[#D9A441] text-white text-[9px] sm:text-[10px] font-black">0 kg</span>
+            <span id="badge-cesto-total" class="hidden lg:inline text-[#E9D89B] font-bold text-[11px]">0 Kzs</span>
           </button>
         </div>
       </div>
     </div>
 
-    <div class="bg-[#14532d] border-y border-amber-500/70">
+    <div class="bg-[#287A36] border-y border-[#FFF9E9]0/70">
       <div class="max-w-7xl mx-auto px-1.5 sm:px-5">
         <nav aria-label="Navegação principal" class="audenia-nav-scroll flex items-center gap-1 sm:gap-2 overflow-x-auto whitespace-nowrap py-1.5 text-[10px] sm:text-xs font-extrabold text-white">
-          <a href="#topo" class="shrink-0 px-2.5 sm:px-3 py-2 rounded-lg hover:bg-white/10 hover:text-amber-200 transition-colors">Início</a>
-          <a href="#catalogo" class="shrink-0 px-2.5 sm:px-3 py-2 rounded-lg hover:bg-white/10 hover:text-amber-200 transition-colors">Catálogo</a>
-          <a href="#cabazes" class="shrink-0 px-2.5 sm:px-3 py-2 rounded-lg hover:bg-white/10 hover:text-amber-200 transition-colors">Cabazes</a>
-          <a href="#sacos-eventos" class="shrink-0 px-2.5 sm:px-3 py-2 rounded-lg hover:bg-white/10 hover:text-amber-200 transition-colors">Sacos & Eventos</a>
-          <a href="#pagamentos" class="shrink-0 px-2.5 sm:px-3 py-2 rounded-lg hover:bg-white/10 hover:text-amber-200 transition-colors">Pagamentos</a>
-          <a href="#perguntas" class="shrink-0 px-2.5 sm:px-3 py-2 rounded-lg hover:bg-white/10 hover:text-amber-200 transition-colors">Dúvidas</a>
-          <a href="#operacao-equipa" class="shrink-0 px-2.5 sm:px-3 py-2 rounded-lg hover:bg-white/10 hover:text-amber-200 transition-colors">Expedição</a>
+          <a href="#topo" class="shrink-0 px-2.5 sm:px-3 py-2 rounded-lg hover:bg-white/10 hover:text-[#E9D89B] transition-colors">Início</a>
+          <a href="#catalogo" class="shrink-0 px-2.5 sm:px-3 py-2 rounded-lg hover:bg-white/10 hover:text-[#E9D89B] transition-colors">Catálogo</a>
+          <a href="#cabazes" class="shrink-0 px-2.5 sm:px-3 py-2 rounded-lg hover:bg-white/10 hover:text-[#E9D89B] transition-colors">Cabazes</a>
+          <a href="#sacos-eventos" class="shrink-0 px-2.5 sm:px-3 py-2 rounded-lg hover:bg-white/10 hover:text-[#E9D89B] transition-colors">Sacos & Eventos</a>
+          <a href="#pagamentos" class="shrink-0 px-2.5 sm:px-3 py-2 rounded-lg hover:bg-white/10 hover:text-[#E9D89B] transition-colors">Pagamentos</a>
+          <a href="#perguntas" class="shrink-0 px-2.5 sm:px-3 py-2 rounded-lg hover:bg-white/10 hover:text-[#E9D89B] transition-colors">Dúvidas</a>
+          <a href="#operacao-equipa" class="shrink-0 px-2.5 sm:px-3 py-2 rounded-lg hover:bg-white/10 hover:text-[#E9D89B] transition-colors">Expedição</a>
           <span class="shrink-0 w-px h-6 bg-white/25 mx-1"></span>
-          <a href="#catalogo" class="shrink-0 px-3 py-2 rounded-lg bg-[#d97706] hover:bg-amber-500 text-white font-black border border-amber-300/60 shadow-sm transition-colors">Começar a Comprar</a>
-          <a href="#cabazes" class="shrink-0 px-3 py-2 rounded-lg bg-[#d97706] hover:bg-amber-500 text-white font-black border border-amber-300/60 shadow-sm transition-colors">Ver cabazes</a>
-          <a href="acompanhar.html" class="shrink-0 px-3 py-2 rounded-lg bg-[#d97706] hover:bg-amber-500 text-white font-black border border-amber-300/60 shadow-sm transition-colors">Rastrear a tua compra</a>
+          <a href="#catalogo" class="shrink-0 px-3 py-2 rounded-lg bg-[#D9A441] hover:bg-[#FFF9E9]0 text-white font-black border border-[#D9A441]/60 shadow-sm transition-colors">Começar a Comprar</a>
+          <a href="#cabazes" class="shrink-0 px-3 py-2 rounded-lg bg-[#D9A441] hover:bg-[#FFF9E9]0 text-white font-black border border-[#D9A441]/60 shadow-sm transition-colors">Ver cabazes</a>
+          <a href="acompanhar.html" class="shrink-0 px-3 py-2 rounded-lg bg-[#D9A441] hover:bg-[#FFF9E9]0 text-white font-black border border-[#D9A441]/60 shadow-sm transition-colors">Rastrear a tua compra</a>
             <a
               href="https://www.facebook.com/search/top?q=Audenia%20Produtos%20de%20Excel%C3%AAncia%20para%20degustar"
               target="_blank"
               rel="noopener noreferrer"
-              class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-emerald-50 font-bold text-xs sm:text-sm border border-white/20"
+              class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-[#EFF7E8] font-bold text-xs sm:text-sm border border-white/20"
             >
               Facebook Oficial
             </a>
             <button
               type="button"
               onclick="repetirUltimoPedidoRapido()"
-              class="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-slate-950 font-extrabold text-xs cursor-pointer"
+              class="px-3 py-2 rounded-xl bg-[#F4E9C8] hover:bg-[#E9D89B] text-slate-950 font-extrabold text-xs cursor-pointer"
             >
               ⚡ Repetir Último
             </button>
@@ -243,18 +243,18 @@
 
         <!-- Apresentação institucional da Audenia -->
         <div class="lg:col-span-5">
-          <div class="h-full bg-[#faf7f2] text-slate-900 rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
+          <div class="h-full bg-[#FFF9E9] text-slate-900 rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
             <div class="flex items-center justify-between gap-2">
-              <span class="px-3 py-1 rounded-full bg-amber-100 text-[#d97706] border border-amber-300 text-xs font-black">
+              <span class="px-3 py-1 rounded-full bg-[#F4E9C8] text-[#D9A441] border border-[#D9A441] text-xs font-black">
                 Conheça a Audenia
               </span>
-              <span class="text-xs font-extrabold text-[#14532d]">Qualidade • Sabor • Tradição</span>
+              <span class="text-xs font-extrabold text-[#287A36]">Qualidade • Sabor • Tradição</span>
             </div>
 
             <img
               src="assets/audenia-logo.jpg"
               alt="Logótipo oficial Audenia, com uma senhora a transportar produtos numa cesta à cabeça"
-              class="w-full h-56 sm:h-64 object-contain rounded-2xl bg-white border border-amber-200 p-2"
+              class="w-full h-56 sm:h-64 object-contain rounded-2xl bg-white border border-[#E9D89B] p-2"
               width="640"
               height="640"
               loading="eager"
@@ -262,7 +262,7 @@
             />
 
             <div class="space-y-2">
-              <h2 class="font-black text-xl sm:text-2xl text-[#14532d]">
+              <h2 class="font-black text-xl sm:text-2xl text-[#287A36]">
                 Bem-vindo à Audenia — Produtos de Excelência para Degustar
               </h2>
               <p class="text-sm text-slate-700 leading-relaxed">
@@ -274,20 +274,20 @@
             </div>
 
             <div class="grid grid-cols-2 gap-2 text-xs font-bold">
-              <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-[#14532d]">🌾 Produtos seleccionados</div>
-              <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-slate-800">🛒 Encomenda fácil</div>
-              <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-slate-800">📦 Cabazes e grandes volumes</div>
-              <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-[#14532d]">🏠 Entrega ao domicílio</div>
+              <div class="rounded-xl bg-[#EFF7E8] border border-[#C9E0B8] p-3 text-[#287A36]">🌾 Produtos seleccionados</div>
+              <div class="rounded-xl bg-[#FFF9E9] border border-[#E9D89B] p-3 text-slate-800">🛒 Encomenda fácil</div>
+              <div class="rounded-xl bg-[#FFF9E9] border border-[#E9D89B] p-3 text-slate-800">📦 Cabazes e grandes volumes</div>
+              <div class="rounded-xl bg-[#EFF7E8] border border-[#C9E0B8] p-3 text-[#287A36]">🏠 Entrega ao domicílio</div>
             </div>
 
             <a
               href="#catalogo"
-              class="block w-full text-center py-3 px-4 rounded-xl bg-[#14532d] hover:bg-emerald-800 text-white font-extrabold text-sm shadow cursor-pointer"
+              class="block w-full text-center py-3 px-4 rounded-xl bg-[#287A36] hover:bg-[#1E5A2A] text-white font-extrabold text-sm shadow cursor-pointer"
             >
               Explorar os nossos produtos →
             </a>
             <p class="text-center text-xs text-slate-600">
-              Encomendas e informações: <strong class="text-[#14532d]">WhatsApp 951 096 474</strong>
+              Encomendas e informações: <strong class="text-[#287A36]">WhatsApp 951 096 474</strong>
             </p>
           </div>
         </div>
@@ -298,31 +298,31 @@
     <!-- Compromisso de confiança e transparência -->
     <section id="compromisso" class="space-y-6">
       <div class="max-w-3xl space-y-2">
-        <span class="text-xs font-black uppercase tracking-wider text-[#d97706]">O nosso compromisso</span>
-        <h2 class="text-2xl sm:text-3xl font-black text-[#14532d]">Comprar na Audenia deve ser simples e transparente</h2>
+        <span class="text-xs font-black uppercase tracking-wider text-[#D9A441]">O nosso compromisso</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-[#287A36]">Comprar na Audenia deve ser simples e transparente</h2>
         <p class="text-sm sm:text-base text-slate-600 leading-relaxed">Queremos que saiba o que está a encomendar, quanto vai pagar e como receberá os seus produtos. Por isso, apresentamos os preços e explicamos as condições antes da confirmação.</p>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <article class="rounded-2xl bg-white border border-emerald-200 p-5 shadow-sm space-y-2"><div class="text-2xl">📋</div><h3 class="font-black text-[#14532d]">Informação clara</h3><p class="text-sm text-slate-600">Veja os produtos, descrições e preços por kg antes de fazer o pedido.</p></article>
-        <article class="rounded-2xl bg-white border border-emerald-200 p-5 shadow-sm space-y-2"><div class="text-2xl">💬</div><h3 class="font-black text-[#14532d]">Atendimento directo</h3><p class="text-sm text-slate-600">Fale connosco pelo WhatsApp para esclarecer dúvidas e confirmar disponibilidade.</p></article>
-        <article class="rounded-2xl bg-white border border-emerald-200 p-5 shadow-sm space-y-2"><div class="text-2xl">🧾</div><h3 class="font-black text-[#14532d]">Confirmação do pedido</h3><p class="text-sm text-slate-600">Confirmamos produtos, quantidades, valor e condições antes de concluir a encomenda.</p></article>
-        <article class="rounded-2xl bg-white border border-emerald-200 p-5 shadow-sm space-y-2"><div class="text-2xl">🏠</div><h3 class="font-black text-[#14532d]">Entrega explicada</h3><p class="text-sm text-slate-600">O mínimo e as taxas de deslocação estão indicados nesta página, sem surpresas escondidas.</p></article>
+        <article class="rounded-2xl bg-white border border-[#C9E0B8] p-5 shadow-sm space-y-2"><div class="text-2xl">📋</div><h3 class="font-black text-[#287A36]">Informação clara</h3><p class="text-sm text-slate-600">Veja os produtos, descrições e preços por kg antes de fazer o pedido.</p></article>
+        <article class="rounded-2xl bg-white border border-[#C9E0B8] p-5 shadow-sm space-y-2"><div class="text-2xl">💬</div><h3 class="font-black text-[#287A36]">Atendimento directo</h3><p class="text-sm text-slate-600">Fale connosco pelo WhatsApp para esclarecer dúvidas e confirmar disponibilidade.</p></article>
+        <article class="rounded-2xl bg-white border border-[#C9E0B8] p-5 shadow-sm space-y-2"><div class="text-2xl">🧾</div><h3 class="font-black text-[#287A36]">Confirmação do pedido</h3><p class="text-sm text-slate-600">Confirmamos produtos, quantidades, valor e condições antes de concluir a encomenda.</p></article>
+        <article class="rounded-2xl bg-white border border-[#C9E0B8] p-5 shadow-sm space-y-2"><div class="text-2xl">🏠</div><h3 class="font-black text-[#287A36]">Entrega explicada</h3><p class="text-sm text-slate-600">O mínimo e as taxas de deslocação estão indicados nesta página, sem surpresas escondidas.</p></article>
       </div>
-      <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4 sm:p-5 text-sm text-slate-700"><strong class="text-[#14532d]">Como funciona:</strong> escolha os produtos → envie o pedido pelo WhatsApp → confirme quantidades, total e entrega com a nossa equipa → receba a confirmação da encomenda.</div>
+      <div class="rounded-2xl bg-[#FFF9E9] border border-[#E9D89B] p-4 sm:p-5 text-sm text-slate-700"><strong class="text-[#287A36]">Como funciona:</strong> escolha os produtos → envie o pedido pelo WhatsApp → confirme quantidades, total e entrega com a nossa equipa → receba a confirmação da encomenda.</div>
     </section>
 
     <!-- Catálogo Completo (11 Produtos) -->
     <section id="catalogo" class="space-y-6">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div>
-          <span class="text-xs font-black uppercase tracking-wider text-[#d97706]">
+          <span class="text-xs font-black uppercase tracking-wider text-[#D9A441]">
             Catálogo Completo • 11 Produtos em Kwanzas (Kzs)
           </span>
-          <h2 class="text-2xl sm:text-4xl font-black text-[#14532d] mt-1">
+          <h2 class="text-2xl sm:text-4xl font-black text-[#287A36] mt-1">
             Produtos por Quilo
           </h2>
           <p class="text-slate-600 text-sm sm:text-base mt-1">
-            Arroz a <strong class="text-[#14532d]">750 Kzs/kg</strong>, 5 variedades de feijão, ginguba, milhos e farinhas. Escolha o peso e adicione ao cesto.
+            Arroz a <strong class="text-[#287A36]">750 Kzs/kg</strong>, 5 variedades de feijão, ginguba, milhos e farinhas. Escolha o peso e adicione ao cesto.
           </p>
         </div>
 
@@ -332,20 +332,20 @@
             type="search"
             oninput="renderizarCatalogo()"
             placeholder="Pesquisar (ex.: arroz, pinto, malanje)..."
-            class="rounded-xl border-2 border-amber-200 bg-white px-3.5 py-1.5 text-xs sm:text-sm font-medium text-slate-800 focus:border-[#14532d] focus:outline-none sm:w-56"
+            class="rounded-xl border-2 border-[#E9D89B] bg-white px-3.5 py-1.5 text-xs sm:text-sm font-medium text-slate-800 focus:border-[#287A36] focus:outline-none sm:w-56"
           />
 
           <div id="filtros-categoria" class="flex flex-wrap gap-1.5">
-            <button type="button" data-cat="todos" onclick="filtrarCategoria('todos')" class="filtro-btn px-2.5 py-1.5 rounded-lg bg-[#14532d] text-white font-bold text-xs cursor-pointer">
+            <button type="button" data-cat="todos" onclick="filtrarCategoria('todos')" class="filtro-btn px-2.5 py-1.5 rounded-lg bg-[#287A36] text-white font-bold text-xs cursor-pointer">
               Todos (11)
             </button>
-            <button type="button" data-cat="feijoes" onclick="filtrarCategoria('feijoes')" class="filtro-btn px-2.5 py-1.5 rounded-lg bg-white hover:bg-amber-50 text-slate-800 font-semibold text-xs border border-amber-200 cursor-pointer">
+            <button type="button" data-cat="feijoes" onclick="filtrarCategoria('feijoes')" class="filtro-btn px-2.5 py-1.5 rounded-lg bg-white hover:bg-[#FFF9E9] text-slate-800 font-semibold text-xs border border-[#E9D89B] cursor-pointer">
               Feijões (5)
             </button>
-            <button type="button" data-cat="graos-arroz" onclick="filtrarCategoria('graos-arroz')" class="filtro-btn px-2.5 py-1.5 rounded-lg bg-white hover:bg-amber-50 text-slate-800 font-semibold text-xs border border-amber-200 cursor-pointer">
+            <button type="button" data-cat="graos-arroz" onclick="filtrarCategoria('graos-arroz')" class="filtro-btn px-2.5 py-1.5 rounded-lg bg-white hover:bg-[#FFF9E9] text-slate-800 font-semibold text-xs border border-[#E9D89B] cursor-pointer">
               Arroz, Ginguba & Milhos (4)
             </button>
-            <button type="button" data-cat="farinhas" onclick="filtrarCategoria('farinhas')" class="filtro-btn px-2.5 py-1.5 rounded-lg bg-white hover:bg-amber-50 text-slate-800 font-semibold text-xs border border-amber-200 cursor-pointer">
+            <button type="button" data-cat="farinhas" onclick="filtrarCategoria('farinhas')" class="filtro-btn px-2.5 py-1.5 rounded-lg bg-white hover:bg-[#FFF9E9] text-slate-800 font-semibold text-xs border border-[#E9D89B] cursor-pointer">
               Farinhas (2)
             </button>
           </div>
@@ -358,10 +358,10 @@
     <!-- Cabazes Prontos Acima de 5.000 Kzs -->
     <section id="cabazes" class="space-y-6">
       <div>
-        <span class="text-xs font-black uppercase tracking-wider text-[#d97706]">
+        <span class="text-xs font-black uppercase tracking-wider text-[#D9A441]">
           Combinações Prontas • Acima de 5.000 Kzs
         </span>
-        <h2 class="text-2xl sm:text-4xl font-black text-[#14532d] mt-1">
+        <h2 class="text-2xl sm:text-4xl font-black text-[#287A36] mt-1">
           Cabazes da Audenia
         </h2>
         <p class="text-slate-600 text-sm sm:text-base mt-1">
@@ -374,12 +374,12 @@
 
     <!-- Sacos de 25 kg / 50 kg e Orçamento de Eventos / Revenda -->
     <section id="sacos-eventos" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      <div class="lg:col-span-5 bg-white rounded-3xl border border-amber-200 p-6 shadow-2xs space-y-5">
+      <div class="lg:col-span-5 bg-white rounded-3xl border border-[#E9D89B] p-6 shadow-2xs space-y-5">
         <div>
-          <span class="px-3 py-1 rounded-full bg-amber-100 text-[#d97706] border border-amber-300 text-xs font-black">
+          <span class="px-3 py-1 rounded-full bg-[#F4E9C8] text-[#D9A441] border border-[#D9A441] text-xs font-black">
             Sacos de 25 kg e 50 kg
           </span>
-          <h2 class="text-2xl font-black text-[#14532d] mt-2">
+          <h2 class="text-2xl font-black text-[#287A36] mt-2">
             Sacos e Grandes Volumes
           </h2>
           <p class="text-sm text-slate-600 mt-1">
@@ -390,18 +390,18 @@
         <div id="lista-sacos" class="space-y-3"></div>
       </div>
 
-      <div class="lg:col-span-7 bg-white rounded-3xl border-2 border-[#14532d]/25 p-6 sm:p-7 shadow-2xs space-y-5">
+      <div class="lg:col-span-7 bg-white rounded-3xl border-2 border-[#287A36]/25 p-6 sm:p-7 shadow-2xs space-y-5">
         <div class="space-y-2">
-          <span class="px-3 py-1 rounded-full bg-emerald-100 text-[#14532d] border border-emerald-200 text-xs font-black">
+          <span class="px-3 py-1 rounded-full bg-[#E1EED7] text-[#287A36] border border-[#C9E0B8] text-xs font-black">
             Casamentos • Aniversários • Noivados • Revenda
           </span>
-          <h2 class="text-2xl sm:text-3xl font-black text-[#14532d]">
+          <h2 class="text-2xl sm:text-3xl font-black text-[#287A36]">
             Orçamento para Eventos e Revenda
           </h2>
           <p class="text-sm text-slate-700 leading-relaxed">
             Envie o seu pedido de orçamento ou encomenda em massa diretamente para o WhatsApp <strong>951 096 474</strong>.
           </p>
-          <div class="rounded-2xl bg-amber-50 border-2 border-[#d97706]/50 p-3.5 text-xs sm:text-sm text-slate-900 font-semibold">
+          <div class="rounded-2xl bg-[#FFF9E9] border-2 border-[#D9A441]/50 p-3.5 text-xs sm:text-sm text-slate-900 font-semibold">
             ⚠️ <strong>Confirmação / Sinal Prévio:</strong> Para eventos (casamentos, aniversários, pedidos de noivado) e revenda/encomendas em massa, a reserva definitiva requer confirmação ou sinal prévio via <strong>Multicaixa Express (929 389 415)</strong> ou <strong>IBAN (000600008644279130188)</strong>.
           </div>
         </div>
@@ -412,7 +412,7 @@
               <label for="ev-tipo" class="block text-xs font-black uppercase text-slate-700 mb-1">
                 Finalidade *
               </label>
-              <select id="ev-tipo" class="w-full rounded-xl border-2 border-amber-200 bg-white px-3.5 py-2.5 text-sm font-bold text-slate-800 focus:border-[#14532d] focus:outline-none">
+              <select id="ev-tipo" class="w-full rounded-xl border-2 border-[#E9D89B] bg-white px-3.5 py-2.5 text-sm font-bold text-slate-800 focus:border-[#287A36] focus:outline-none">
                 <option value="Casamento">Casamento</option>
                 <option value="Aniversário">Aniversário</option>
                 <option value="Pedido de Noivado">Pedido de Noivado</option>
@@ -423,7 +423,7 @@
               <label for="ev-data" class="block text-xs font-black uppercase text-slate-700 mb-1">
                 Data Prevista ou Janela
               </label>
-              <input id="ev-data" type="text" placeholder="Ex.: Próximo fim de semana" class="w-full rounded-xl border-2 border-amber-200 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-[#14532d] focus:outline-none" />
+              <input id="ev-data" type="text" placeholder="Ex.: Próximo fim de semana" class="w-full rounded-xl border-2 border-[#E9D89B] bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-[#287A36] focus:outline-none" />
             </div>
           </div>
 
@@ -432,13 +432,13 @@
               <label for="ev-nome" class="block text-xs font-black uppercase text-slate-700 mb-1">
                 Seu Nome *
               </label>
-              <input id="ev-nome" type="text" placeholder="Ex.: Helena Domingos" class="w-full rounded-xl border-2 border-amber-200 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-[#14532d] focus:outline-none" />
+              <input id="ev-nome" type="text" placeholder="Ex.: Helena Domingos" class="w-full rounded-xl border-2 border-[#E9D89B] bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-[#287A36] focus:outline-none" />
             </div>
             <div>
               <label for="ev-telefone" class="block text-xs font-black uppercase text-slate-700 mb-1">
                 Telefone / WhatsApp *
               </label>
-              <input id="ev-telefone" type="tel" placeholder="Ex.: 923 500 600" class="w-full rounded-xl border-2 border-amber-200 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-[#14532d] focus:outline-none" />
+              <input id="ev-telefone" type="tel" placeholder="Ex.: 923 500 600" class="w-full rounded-xl border-2 border-[#E9D89B] bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-[#287A36] focus:outline-none" />
             </div>
           </div>
 
@@ -446,12 +446,12 @@
             <label for="ev-itens" class="block text-xs font-black uppercase text-slate-700 mb-1">
               Produtos, Quantidades e Local / Ponto de Referência *
             </label>
-            <textarea id="ev-itens" rows="3" placeholder="Ex.: 2 sacos de 50 kg de Arroz (750 Kzs/kg), 20 kg de Feijão Catarina, 10 kg de Ginguba..." class="w-full rounded-xl border-2 border-amber-200 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-[#14532d] focus:outline-none"></textarea>
+            <textarea id="ev-itens" rows="3" placeholder="Ex.: 2 sacos de 50 kg de Arroz (750 Kzs/kg), 20 kg de Feijão Catarina, 10 kg de Ginguba..." class="w-full rounded-xl border-2 border-[#E9D89B] bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-[#287A36] focus:outline-none"></textarea>
           </div>
 
           <div id="erro-evento" class="hidden rounded-2xl bg-red-50 border border-red-300 p-3.5 text-sm font-bold text-red-800"></div>
 
-          <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-[#d97706] hover:bg-amber-500 text-white font-extrabold text-xs sm:text-sm shadow-2xs cursor-pointer">
+          <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-[#D9A441] hover:bg-[#FFF9E9]0 text-white font-extrabold text-xs sm:text-sm shadow-2xs cursor-pointer">
             📲 Enviar Orçamento para WhatsApp (951 096 474)
           </button>
         </form>
@@ -459,67 +459,67 @@
     </section>
 
     <!-- Pagamentos, Regras de Entrega e Canais Oficiais -->
-    <section id="pagamentos" class="bg-[#14532d] text-white rounded-3xl p-6 sm:p-10 space-y-8 shadow-xl border-2 border-[#d97706]/50">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-emerald-800 pb-6">
+    <section id="pagamentos" class="bg-[#287A36] text-white rounded-3xl p-6 sm:p-10 space-y-8 shadow-xl border-2 border-[#D9A441]/50">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#1E5A2A] pb-6">
         <div>
-          <span class="text-xs font-black uppercase tracking-wider text-amber-300">
+          <span class="text-xs font-black uppercase tracking-wider text-[#D9A441]">
             Pagamentos & Condições de Entrega
           </span>
           <h2 class="text-2xl sm:text-4xl font-black mt-1 text-white">
             Formas de Pagamento e Contactos
           </h2>
-          <p class="text-emerald-50 text-sm sm:text-base mt-1">
-            Pedido mínimo: <strong class="text-amber-300">5.000 Kzs</strong> • Deslocamento base: <strong class="text-amber-300">1.000 Kzs + distância</strong>.
+          <p class="text-[#EFF7E8] text-sm sm:text-base mt-1">
+            Pedido mínimo: <strong class="text-[#D9A441]">5.000 Kzs</strong> • Deslocamento base: <strong class="text-[#D9A441]">1.000 Kzs + distância</strong>.
           </p>
         </div>
 
         <div class="flex flex-wrap gap-2">
-          <a href="https://wa.me/244951096474" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-[#d97706] hover:bg-amber-500 text-white font-extrabold text-xs">
+          <a href="https://wa.me/244951096474" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-[#D9A441] hover:bg-[#FFF9E9]0 text-white font-extrabold text-xs">
             WhatsApp: 951 096 474
           </a>
-          <a href="https://www.facebook.com/search/top?q=Audenia%20Produtos%20de%20Excel%C3%AAncia%20para%20degustar" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-white/12 hover:bg-white/20 text-white font-bold text-xs border border-amber-200/30">
+          <a href="https://www.facebook.com/search/top?q=Audenia%20Produtos%20de%20Excel%C3%AAncia%20para%20degustar" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-white/12 hover:bg-white/20 text-white font-bold text-xs border border-[#E9D89B]/30">
             Facebook: Audenia Produtos de Excelência para degustar
           </a>
         </div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-slate-900">
-        <div class="bg-[#faf7f2] rounded-2xl p-5 border border-amber-200 space-y-2">
-          <p class="text-xs font-black uppercase text-[#14532d]">Pagamento em Casa</p>
+        <div class="bg-[#FFF9E9] rounded-2xl p-5 border border-[#E9D89B] space-y-2">
+          <p class="text-xs font-black uppercase text-[#287A36]">Pagamento em Casa</p>
           <h3 class="text-xl font-black text-slate-900">Na Entrega ao Domicílio</h3>
           <p class="text-sm text-slate-600 leading-relaxed">
             Pague no momento da entrega (pedido mínimo de 5.000 Kzs com ponto de referência obrigatório).
           </p>
         </div>
 
-        <div class="bg-[#faf7f2] rounded-2xl p-5 border-2 border-[#d97706] space-y-3">
-          <p class="text-xs font-black uppercase text-[#d97706]">Multicaixa Express</p>
+        <div class="bg-[#FFF9E9] rounded-2xl p-5 border-2 border-[#D9A441] space-y-3">
+          <p class="text-xs font-black uppercase text-[#D9A441]">Multicaixa Express</p>
           <p class="text-2xl font-black text-slate-900 tracking-wide">929 389 415</p>
           <p class="text-xs text-slate-600">Partilhe a confirmação no WhatsApp 951 096 474.</p>
-          <button type="button" onclick="copiarTexto('929389415', 'Multicaixa Express 929 389 415 copiado!')" class="w-full py-2 px-3 rounded-lg bg-[#d97706] hover:bg-amber-500 text-white font-extrabold text-xs cursor-pointer">
+          <button type="button" onclick="copiarTexto('929389415', 'Multicaixa Express 929 389 415 copiado!')" class="w-full py-2 px-3 rounded-lg bg-[#D9A441] hover:bg-[#FFF9E9]0 text-white font-extrabold text-xs cursor-pointer">
             Copiar Express (929 389 415)
           </button>
         </div>
 
-        <div class="bg-[#faf7f2] rounded-2xl p-5 border border-amber-200 space-y-3">
-          <p class="text-xs font-black uppercase text-[#14532d]">Transferência Bancária (IBAN)</p>
+        <div class="bg-[#FFF9E9] rounded-2xl p-5 border border-[#E9D89B] space-y-3">
+          <p class="text-xs font-black uppercase text-[#287A36]">Transferência Bancária (IBAN)</p>
           <p class="text-sm sm:text-base font-black text-slate-900 break-all">000600008644279130188</p>
           <p class="text-xs text-slate-600">Ideal para eventos, revenda e encomendas maiores.</p>
-          <button type="button" onclick="copiarTexto('000600008644279130188', 'IBAN 000600008644279130188 copiado!')" class="w-full py-2 px-3 rounded-lg bg-[#14532d] hover:bg-[#166534] text-white font-extrabold text-xs cursor-pointer">
+          <button type="button" onclick="copiarTexto('000600008644279130188', 'IBAN 000600008644279130188 copiado!')" class="w-full py-2 px-3 rounded-lg bg-[#287A36] hover:bg-[#226B31] text-white font-extrabold text-xs cursor-pointer">
             Copiar IBAN
           </button>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2 text-sm text-emerald-50">
-        <div class="bg-emerald-950/70 rounded-2xl p-5 border border-amber-300/25 space-y-1.5">
-          <h3 class="text-base font-black text-amber-300">Faixas de Deslocamento (Base 1.000 Kzs + Distância)</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2 text-sm text-[#EFF7E8]">
+        <div class="bg-[#10351B]/70 rounded-2xl p-5 border border-[#D9A441]/25 space-y-1.5">
+          <h3 class="text-base font-black text-[#D9A441]">Faixas de Deslocamento (Base 1.000 Kzs + Distância)</h3>
           <p>• <strong>Curta distância:</strong> +500 Kzs (Total 1.500 Kzs)</p>
           <p>• <strong>Distância média:</strong> +1.200 Kzs (Total 2.200 Kzs)</p>
           <p>• <strong>Distância longa:</strong> +2.500 Kzs (Total 3.500 Kzs)</p>
         </div>
-        <div class="bg-emerald-950/70 rounded-2xl p-5 border border-amber-300/25 space-y-1.5">
-          <h3 class="text-base font-black text-amber-300">Janelas Horárias & Atendimento</h3>
+        <div class="bg-[#10351B]/70 rounded-2xl p-5 border border-[#D9A441]/25 space-y-1.5">
+          <h3 class="text-base font-black text-[#D9A441]">Janelas Horárias & Atendimento</h3>
           <p>• <strong>Manhã (08:00–12:00)</strong>, <strong>Tarde (13:00–17:30)</strong> ou <strong>A combinar / Rota do dia</strong></p>
           <p>• <strong>WhatsApp:</strong> 951 096 474</p>
           <p>• <strong>Facebook:</strong> Audenia Produtos de Excelência para degustar</p>
@@ -530,58 +530,58 @@
     <!-- Perguntas frequentes e opinião dos clientes -->
     <section id="perguntas" class="space-y-8">
       <div class="max-w-3xl space-y-2">
-        <span class="text-xs font-black uppercase tracking-wider text-[#d97706]">Apoio ao cliente</span>
-        <h2 class="text-2xl sm:text-3xl font-black text-[#14532d]">Perguntas frequentes</h2>
+        <span class="text-xs font-black uppercase tracking-wider text-[#D9A441]">Apoio ao cliente</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-[#287A36]">Perguntas frequentes</h2>
         <p class="text-sm sm:text-base text-slate-600">Reunimos respostas às dúvidas mais comuns para que possa encomendar com mais segurança.</p>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <details class="group rounded-2xl bg-white border border-amber-200 p-4 shadow-sm">
-          <summary class="cursor-pointer list-none flex items-center justify-between gap-3 font-black text-slate-900">Qual é o valor mínimo para entrega ao domicílio?<span class="text-[#d97706] text-xl">＋</span></summary>
+        <details class="group rounded-2xl bg-white border border-[#E9D89B] p-4 shadow-sm">
+          <summary class="cursor-pointer list-none flex items-center justify-between gap-3 font-black text-slate-900">Qual é o valor mínimo para entrega ao domicílio?<span class="text-[#D9A441] text-xl">＋</span></summary>
           <p class="pt-3 text-sm text-slate-600 leading-relaxed">O pedido mínimo para entrega ao domicílio é de 5.000 Kzs. É necessário indicar um ponto de referência para confirmar a entrega.</p>
         </details>
-        <details class="group rounded-2xl bg-white border border-amber-200 p-4 shadow-sm">
-          <summary class="cursor-pointer list-none flex items-center justify-between gap-3 font-black text-slate-900">Quanto custa a entrega?<span class="text-[#d97706] text-xl">＋</span></summary>
+        <details class="group rounded-2xl bg-white border border-[#E9D89B] p-4 shadow-sm">
+          <summary class="cursor-pointer list-none flex items-center justify-between gap-3 font-black text-slate-900">Quanto custa a entrega?<span class="text-[#D9A441] text-xl">＋</span></summary>
           <p class="pt-3 text-sm text-slate-600 leading-relaxed">A taxa tem uma base de 1.000 Kzs, acrescida da distância: curta distância +500 Kzs; média +1.200 Kzs; longa +2.500 Kzs. Confirme o valor com a equipa antes de concluir o pedido.</p>
         </details>
-        <details class="group rounded-2xl bg-white border border-amber-200 p-4 shadow-sm">
-          <summary class="cursor-pointer list-none flex items-center justify-between gap-3 font-black text-slate-900">Como faço uma encomenda?<span class="text-[#d97706] text-xl">＋</span></summary>
+        <details class="group rounded-2xl bg-white border border-[#E9D89B] p-4 shadow-sm">
+          <summary class="cursor-pointer list-none flex items-center justify-between gap-3 font-black text-slate-900">Como faço uma encomenda?<span class="text-[#D9A441] text-xl">＋</span></summary>
           <p class="pt-3 text-sm text-slate-600 leading-relaxed">Escolha os produtos e as quantidades no catálogo, adicione ao cesto e envie o pedido pelo WhatsApp. A nossa equipa ajuda a confirmar os detalhes.</p>
         </details>
-        <details class="group rounded-2xl bg-white border border-amber-200 p-4 shadow-sm">
-          <summary class="cursor-pointer list-none flex items-center justify-between gap-3 font-black text-slate-900">Posso pagar quando receber?<span class="text-[#d97706] text-xl">＋</span></summary>
+        <details class="group rounded-2xl bg-white border border-[#E9D89B] p-4 shadow-sm">
+          <summary class="cursor-pointer list-none flex items-center justify-between gap-3 font-black text-slate-900">Posso pagar quando receber?<span class="text-[#D9A441] text-xl">＋</span></summary>
           <p class="pt-3 text-sm text-slate-600 leading-relaxed">Sim. Para entregas ao domicílio, o site prevê pagamento no momento da entrega, respeitando o pedido mínimo e a confirmação prévia.</p>
         </details>
-        <details class="group rounded-2xl bg-white border border-amber-200 p-4 shadow-sm">
-          <summary class="cursor-pointer list-none flex items-center justify-between gap-3 font-black text-slate-900">Fazem encomendas para eventos e revenda?<span class="text-[#d97706] text-xl">＋</span></summary>
+        <details class="group rounded-2xl bg-white border border-[#E9D89B] p-4 shadow-sm">
+          <summary class="cursor-pointer list-none flex items-center justify-between gap-3 font-black text-slate-900">Fazem encomendas para eventos e revenda?<span class="text-[#D9A441] text-xl">＋</span></summary>
           <p class="pt-3 text-sm text-slate-600 leading-relaxed">Sim. Pode solicitar sacos de 25 kg ou 50 kg e orçamento para eventos ou revenda através do formulário próprio ou pelo WhatsApp. A reserva fica sujeita à confirmação da equipa.</p>
         </details>
-        <details class="group rounded-2xl bg-white border border-amber-200 p-4 shadow-sm">
-          <summary class="cursor-pointer list-none flex items-center justify-between gap-3 font-black text-slate-900">Como confirmo a disponibilidade dos produtos?<span class="text-[#d97706] text-xl">＋</span></summary>
+        <details class="group rounded-2xl bg-white border border-[#E9D89B] p-4 shadow-sm">
+          <summary class="cursor-pointer list-none flex items-center justify-between gap-3 font-black text-slate-900">Como confirmo a disponibilidade dos produtos?<span class="text-[#D9A441] text-xl">＋</span></summary>
           <p class="pt-3 text-sm text-slate-600 leading-relaxed">Envie a sua lista pelo WhatsApp 951 096 474. A equipa confirma a disponibilidade, as quantidades e o valor antes de finalizar a encomenda.</p>
         </details>
       </div>
-      <div class="rounded-3xl bg-[#14532d] text-white p-6 sm:p-8 border-2 border-[#d97706]/50 grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+      <div class="rounded-3xl bg-[#287A36] text-white p-6 sm:p-8 border-2 border-[#D9A441]/50 grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
         <div class="md:col-span-8 space-y-2">
-          <span class="text-xs font-black uppercase tracking-wider text-amber-300">A sua opinião é importante</span>
+          <span class="text-xs font-black uppercase tracking-wider text-[#D9A441]">A sua opinião é importante</span>
           <h3 class="text-xl sm:text-2xl font-black">Já comprou na Audenia?</h3>
-          <p class="text-sm text-emerald-50 leading-relaxed">Conte-nos como foi a sua experiência. Queremos ouvir sugestões e melhorar o nosso atendimento. As opiniões só serão publicadas com autorização do cliente.</p>
-          <p class="text-xs text-emerald-100">Ainda não apresentamos avaliações públicas nesta página para não divulgar testemunhos sem confirmação.</p>
+          <p class="text-sm text-[#EFF7E8] leading-relaxed">Conte-nos como foi a sua experiência. Queremos ouvir sugestões e melhorar o nosso atendimento. As opiniões só serão publicadas com autorização do cliente.</p>
+          <p class="text-xs text-[#E1EED7]">Ainda não apresentamos avaliações públicas nesta página para não divulgar testemunhos sem confirmação.</p>
         </div>
         <div class="md:col-span-4">
-          <a href="https://wa.me/244951096474?text=Ol%C3%A1%20Audenia!%20Quero%20partilhar%20a%20minha%20opini%C3%A3o%20sobre%20a%20minha%20experi%C3%AAncia%20de%20compra." target="_blank" rel="noopener noreferrer" class="block text-center rounded-xl bg-[#d97706] hover:bg-amber-500 px-4 py-3 text-sm font-black text-white shadow">💬 Enviar a minha opinião</a>
-          <p class="text-center text-xs text-emerald-100 mt-2">WhatsApp: 951 096 474</p>
+          <a href="https://wa.me/244951096474?text=Ol%C3%A1%20Audenia!%20Quero%20partilhar%20a%20minha%20opini%C3%A3o%20sobre%20a%20minha%20experi%C3%AAncia%20de%20compra." target="_blank" rel="noopener noreferrer" class="block text-center rounded-xl bg-[#D9A441] hover:bg-[#FFF9E9]0 px-4 py-3 text-sm font-black text-white shadow">💬 Enviar a minha opinião</a>
+          <p class="text-center text-xs text-[#E1EED7] mt-2">WhatsApp: 951 096 474</p>
         </div>
       </div>
     </section>
 
     <!-- Checklist & Resumo de Expedição para a Equipa Audenia -->
-    <section id="operacao-equipa" class="bg-white rounded-3xl border-2 border-amber-200 p-6 sm:p-8 shadow-2xs space-y-6">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-amber-100 pb-5">
+    <section id="operacao-equipa" class="bg-white rounded-3xl border-2 border-[#E9D89B] p-6 sm:p-8 shadow-2xs space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#F4E9C8] pb-5">
         <div>
-          <span class="px-3 py-1 rounded-full bg-amber-100 text-[#d97706] border border-amber-300 text-xs font-black">
+          <span class="px-3 py-1 rounded-full bg-[#F4E9C8] text-[#D9A441] border border-[#D9A441] text-xs font-black">
             Operação & Conferência
           </span>
-          <h2 class="text-2xl sm:text-3xl font-black text-[#14532d] mt-2">
+          <h2 class="text-2xl sm:text-3xl font-black text-[#287A36] mt-2">
             Checklist & Resumo de Expedição — Equipa Audenia
           </h2>
           <p class="text-sm text-slate-600 mt-1">
@@ -593,14 +593,14 @@
           <button
             type="button"
             onclick="copiarResumoExpedicao()"
-            class="px-3 py-1.5 rounded-lg bg-[#14532d] hover:bg-[#166534] text-white font-bold text-xs cursor-pointer"
+            class="px-3 py-1.5 rounded-lg bg-[#287A36] hover:bg-[#226B31] text-white font-bold text-xs cursor-pointer"
           >
             📋 Copiar Resumo
           </button>
           <button
             type="button"
             onclick="resetarChecklistEquipa()"
-            class="px-3 py-1.5 rounded-lg bg-[#faf7f2] hover:bg-amber-50 text-slate-800 font-semibold text-xs border border-amber-200 cursor-pointer"
+            class="px-3 py-1.5 rounded-lg bg-[#FFF9E9] hover:bg-[#FFF9E9] text-slate-800 font-semibold text-xs border border-[#E9D89B] cursor-pointer"
           >
             Reiniciar Checklist
           </button>
@@ -610,11 +610,11 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div id="lista-checklist-equipa" class="lg:col-span-7 space-y-2.5"></div>
 
-        <div class="lg:col-span-5 rounded-2xl bg-[#faf7f2] border border-amber-300 p-5 space-y-3">
-          <h3 class="text-base font-black text-[#14532d]">
+        <div class="lg:col-span-5 rounded-2xl bg-[#FFF9E9] border border-[#D9A441] p-5 space-y-3">
+          <h3 class="text-base font-black text-[#287A36]">
             Resumo de Expedição em Tempo Real
           </h3>
-          <pre id="nota-expedicao-resumo" class="whitespace-pre-wrap text-xs text-slate-800 bg-white rounded-xl p-3.5 border border-amber-200 font-sans leading-relaxed"></pre>
+          <pre id="nota-expedicao-resumo" class="whitespace-pre-wrap text-xs text-slate-800 bg-white rounded-xl p-3.5 border border-[#E9D89B] font-sans leading-relaxed"></pre>
         </div>
       </div>
     </section>
@@ -622,49 +622,49 @@
 
   <!-- Gaveta Lateral do Cesto -->
   <div id="overlay-cesto" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-2xs flex justify-end">
-    <aside class="w-full max-w-xl bg-white h-full overflow-y-auto p-5 sm:p-7 flex flex-col justify-between gap-6 shadow-2xl border-l border-amber-200">
+    <aside class="w-full max-w-xl bg-white h-full overflow-y-auto p-5 sm:p-7 flex flex-col justify-between gap-6 shadow-2xl border-l border-[#E9D89B]">
       <div class="space-y-5">
-        <div class="flex items-center justify-between border-b border-amber-100 pb-4">
+        <div class="flex items-center justify-between border-b border-[#F4E9C8] pb-4">
           <div>
-            <h2 class="text-2xl font-black text-[#14532d]">🛒 Cesto de Compras</h2>
+            <h2 class="text-2xl font-black text-[#287A36]">🛒 Cesto de Compras</h2>
             <p class="text-xs text-slate-600">Mínimo: <strong>5.000 Kzs</strong> • Envio para <strong>951 096 474</strong></p>
           </div>
-          <button type="button" onclick="fecharGavetaCesto()" class="px-2.5 py-1.5 rounded-lg bg-[#faf7f2] hover:bg-amber-50 text-slate-800 font-bold text-xs border border-amber-200 cursor-pointer">
+          <button type="button" onclick="fecharGavetaCesto()" class="px-2.5 py-1.5 rounded-lg bg-[#FFF9E9] hover:bg-[#FFF9E9] text-slate-800 font-bold text-xs border border-[#E9D89B] cursor-pointer">
             ✕ Fechar
           </button>
         </div>
 
         <!-- Progresso do Pedido Mínimo de 5.000 Kzs -->
-        <div class="rounded-2xl bg-[#faf7f2] border-2 border-[#d97706]/50 p-4 space-y-2">
+        <div class="rounded-2xl bg-[#FFF9E9] border-2 border-[#D9A441]/50 p-4 space-y-2">
           <div class="flex items-center justify-between text-xs sm:text-sm font-black text-slate-900">
             <span id="cesto-minimo-texto">Faltam 5.000 Kzs para o mínimo de 5.000 Kzs</span>
-            <span id="cesto-minimo-pct" class="text-[#d97706]">0%</span>
+            <span id="cesto-minimo-pct" class="text-[#D9A441]">0%</span>
           </div>
-          <div class="w-full h-3.5 rounded-full bg-amber-200/80 overflow-hidden">
-            <div id="cesto-minimo-barra" class="h-full bg-[#14532d] transition-all duration-300" style="width: 0%;"></div>
+          <div class="w-full h-3.5 rounded-full bg-[#E9D89B]/80 overflow-hidden">
+            <div id="cesto-minimo-barra" class="h-full bg-[#287A36] transition-all duration-300" style="width: 0%;"></div>
           </div>
         </div>
 
         <!-- Indicador inteligente: percurso completo da encomenda -->
-        <section class="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 space-y-2" aria-live="polite">
+        <section class="rounded-xl border border-[#C9E0B8] bg-[#EFF7E8]/70 p-3 space-y-2" aria-live="polite">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <p class="text-sm font-black text-[#14532d]">Acompanhe a sua encomenda</p>
+              <p class="text-sm font-black text-[#287A36]">Acompanhe a sua encomenda</p>
               <p id="pedido-progresso-mensagem" class="text-xs text-slate-600">Comece por escolher os seus produtos.</p>
             </div>
-            <span id="pedido-progresso-percentagem" class="text-sm font-black text-[#14532d]">0%</span>
+            <span id="pedido-progresso-percentagem" class="text-sm font-black text-[#287A36]">0%</span>
           </div>
-          <div class="h-2.5 w-full overflow-hidden rounded-full bg-emerald-100">
+          <div class="h-2.5 w-full overflow-hidden rounded-full bg-[#E1EED7]">
             <div id="pedido-progresso-barra" class="h-full rounded-full bg-[#16a085] transition-all duration-300" style="width:0%"></div>
           </div>
           <ol class="grid grid-cols-5 gap-1 text-center">
-            <li id="pedido-etapa-1" class="rounded-lg bg-white border border-emerald-300 p-1.5 text-[9px] font-bold text-[#14532d]"><span class="block text-sm">🛍️</span>Produtos</li>
+            <li id="pedido-etapa-1" class="rounded-lg bg-white border border-[#A8C83F] p-1.5 text-[9px] font-bold text-[#287A36]"><span class="block text-sm">🛍️</span>Produtos</li>
             <li id="pedido-etapa-2" class="rounded-lg bg-white border border-slate-200 p-1.5 text-[9px] font-bold text-slate-400"><span class="block text-sm">🛒</span>Cesto</li>
             <li id="pedido-etapa-3" class="rounded-lg bg-white border border-slate-200 p-1.5 text-[9px] font-bold text-slate-400"><span class="block text-sm">👤</span>Cliente</li>
             <li id="pedido-etapa-4" class="rounded-lg bg-white border border-slate-200 p-1.5 text-[9px] font-bold text-slate-400"><span class="block text-sm">🚚</span>Entrega</li>
             <li id="pedido-etapa-5" class="rounded-lg bg-white border border-slate-200 p-1.5 text-[9px] font-bold text-slate-400"><span class="block text-sm">✅</span>Finalizar</li>
           </ol>
-          <p id="pedido-progresso-ajuda" class="text-xs font-semibold text-[#14532d]">Adicione produtos ao cesto para começar.</p>
+          <p id="pedido-progresso-ajuda" class="text-xs font-semibold text-[#287A36]">Adicione produtos ao cesto para começar.</p>
         </section>
 
         <!-- Itens no Cesto -->
@@ -676,7 +676,7 @@
             <label for="cesto-distancia" class="block text-xs font-black uppercase text-slate-700 mb-1">
               Deslocamento (1.000 Kzs +)
             </label>
-            <select id="cesto-distancia" onchange="atualizarTudo()" class="w-full rounded-xl border-2 border-amber-200 bg-white px-3 py-2.5 text-sm font-bold text-slate-800 focus:border-[#14532d] focus:outline-none">
+            <select id="cesto-distancia" onchange="atualizarTudo()" class="w-full rounded-xl border-2 border-[#E9D89B] bg-white px-3 py-2.5 text-sm font-bold text-slate-800 focus:border-[#287A36] focus:outline-none">
               <option value="500">Curta distância (+500 Kzs)</option>
               <option value="1200">Distância média (+1.200 Kzs)</option>
               <option value="2500">Distância longa (+2.500 Kzs)</option>
@@ -688,7 +688,7 @@
             <label for="cesto-horario" class="block text-xs font-black uppercase text-slate-700 mb-1">
               Janela de Horário
             </label>
-            <select id="cesto-horario" onchange="atualizarTudo()" class="w-full rounded-xl border-2 border-amber-200 bg-white px-3 py-2.5 text-sm font-bold text-slate-800 focus:border-[#14532d] focus:outline-none">
+            <select id="cesto-horario" onchange="atualizarTudo()" class="w-full rounded-xl border-2 border-[#E9D89B] bg-white px-3 py-2.5 text-sm font-bold text-slate-800 focus:border-[#287A36] focus:outline-none">
               <option value="Manhã (08:00–12:00)">Manhã (08:00–12:00)</option>
               <option value="Tarde (13:00–17:30)">Tarde (13:00–17:30)</option>
               <option value="A combinar / Rota do dia">A combinar / Rota do dia</option>
@@ -701,18 +701,18 @@
           <label for="cesto-pagamento" class="block text-xs font-black uppercase text-slate-700">
             Forma de Pagamento
           </label>
-          <select id="cesto-pagamento" onchange="atualizarTudo()" class="w-full rounded-xl border-2 border-amber-200 bg-white px-3 py-2.5 text-sm font-bold text-slate-800 focus:border-[#14532d] focus:outline-none">
+          <select id="cesto-pagamento" onchange="atualizarTudo()" class="w-full rounded-xl border-2 border-[#E9D89B] bg-white px-3 py-2.5 text-sm font-bold text-slate-800 focus:border-[#287A36] focus:outline-none">
             <option value="Pagamento em Casa">Pagamento em Casa</option>
             <option value="Multicaixa Express (929 389 415)">Multicaixa Express (929 389 415)</option>
             <option value="IBAN (000600008644279130188)">IBAN (000600008644279130188)</option>
           </select>
-          <div class="flex flex-wrap items-center justify-between gap-2 bg-[#faf7f2] rounded-xl p-2.5 border border-amber-200">
-            <span id="cesto-pagamento-info" class="text-xs font-bold text-[#14532d]"></span>
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-[#FFF9E9] rounded-xl p-2.5 border border-[#E9D89B]">
+            <span id="cesto-pagamento-info" class="text-xs font-bold text-[#287A36]"></span>
             <div class="flex gap-1.5">
-              <button type="button" onclick="copiarTexto('929389415', 'Express 929 389 415 copiado!')" class="px-2.5 py-1 rounded-lg bg-[#d97706] hover:bg-amber-500 text-white font-black text-[11px] cursor-pointer">
+              <button type="button" onclick="copiarTexto('929389415', 'Express 929 389 415 copiado!')" class="px-2.5 py-1 rounded-lg bg-[#D9A441] hover:bg-[#FFF9E9]0 text-white font-black text-[11px] cursor-pointer">
                 Copiar Express
               </button>
-              <button type="button" onclick="copiarTexto('000600008644279130188', 'IBAN copiado!')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-50 text-slate-900 font-black text-[11px] border border-amber-300 cursor-pointer">
+              <button type="button" onclick="copiarTexto('000600008644279130188', 'IBAN copiado!')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-[#FFF9E9] text-slate-900 font-black text-[11px] border border-[#D9A441] cursor-pointer">
                 Copiar IBAN
               </button>
             </div>
@@ -730,13 +730,13 @@
               <label for="cesto-nome" class="block text-xs font-extrabold text-slate-700 mb-1">
                 Nome Completo *
               </label>
-              <input id="cesto-nome" type="text" oninput="atualizarIndicadoresEncomenda()" placeholder="Ex.: Paulo Mateus" class="w-full rounded-xl border-2 border-amber-200 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-[#14532d] focus:outline-none" />
+              <input id="cesto-nome" type="text" oninput="atualizarIndicadoresEncomenda()" placeholder="Ex.: Paulo Mateus" class="w-full rounded-xl border-2 border-[#E9D89B] bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-[#287A36] focus:outline-none" />
             </div>
             <div>
               <label for="cesto-telefone" class="block text-xs font-extrabold text-slate-700 mb-1">
                 Telefone / WhatsApp *
               </label>
-              <input id="cesto-telefone" type="tel" oninput="atualizarIndicadoresEncomenda()" placeholder="Ex.: 923 700 800" class="w-full rounded-xl border-2 border-amber-200 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-[#14532d] focus:outline-none" />
+              <input id="cesto-telefone" type="tel" oninput="atualizarIndicadoresEncomenda()" placeholder="Ex.: 923 700 800" class="w-full rounded-xl border-2 border-[#E9D89B] bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-[#287A36] focus:outline-none" />
             </div>
           </div>
 
@@ -744,31 +744,31 @@
             <label for="cesto-referencia" class="block text-xs font-extrabold text-slate-700 mb-1">
               Bairro / Rua e Ponto de Referência Obrigatório *
             </label>
-            <input id="cesto-referencia" type="text" oninput="atualizarIndicadoresEncomenda()" placeholder="Ex.: Morro Bento / Próximo à bomba de combustível / Igreja" class="w-full rounded-xl border-2 border-amber-200 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-[#14532d] focus:outline-none" />
+            <input id="cesto-referencia" type="text" oninput="atualizarIndicadoresEncomenda()" placeholder="Ex.: Morro Bento / Próximo à bomba de combustível / Igreja" class="w-full rounded-xl border-2 border-[#E9D89B] bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-[#287A36] focus:outline-none" />
           </div>
 
-          <div class="flex flex-wrap items-center justify-between gap-2 bg-[#faf7f2] rounded-2xl p-3 border border-amber-200">
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-[#FFF9E9] rounded-2xl p-3 border border-[#E9D89B]">
             <div class="text-xs text-slate-700 min-w-0">
               <p class="font-extrabold text-slate-900">Localização GPS (Opcional)</p>
               <p id="gps-status" class="truncate text-slate-600">Sem coordenadas GPS capturadas</p>
             </div>
-            <button type="button" onclick="capturarGPS()" class="px-2.5 py-1.5 rounded-lg bg-[#d97706] hover:bg-amber-500 text-white font-extrabold text-[11px] cursor-pointer shrink-0">
+            <button type="button" onclick="capturarGPS()" class="px-2.5 py-1.5 rounded-lg bg-[#D9A441] hover:bg-[#FFF9E9]0 text-white font-extrabold text-[11px] cursor-pointer shrink-0">
               📍 Capturar GPS
             </button>
           </div>
         </div>
 
         <!-- Totais -->
-        <div class="rounded-2xl bg-[#14532d] text-white p-4 space-y-2 text-sm border border-[#d97706]/40">
+        <div class="rounded-2xl bg-[#287A36] text-white p-4 space-y-2 text-sm border border-[#D9A441]/40">
           <div class="flex justify-between">
-            <span class="text-emerald-100">Subtotal produtos:</span>
+            <span class="text-[#E1EED7]">Subtotal produtos:</span>
             <strong id="cesto-subtotal">0 Kzs</strong>
           </div>
           <div class="flex justify-between">
-            <span class="text-emerald-100">Taxa de entrega (1.000 Kzs + distância):</span>
+            <span class="text-[#E1EED7]">Taxa de entrega (1.000 Kzs + distância):</span>
             <strong id="cesto-taxa">1.500 Kzs</strong>
           </div>
-          <div class="flex justify-between text-lg font-black text-amber-300 pt-2 border-t border-emerald-800">
+          <div class="flex justify-between text-lg font-black text-[#D9A441] pt-2 border-t border-[#1E5A2A]">
             <span>Total Estimado:</span>
             <span id="cesto-total">1.500 Kzs</span>
           </div>
@@ -779,8 +779,8 @@
       </div>
 
       <!-- Ações do Cesto -->
-      <div class="space-y-2 pt-2 border-t border-amber-100">
-        <button type="button" onclick="finalizarCompraWhatsApp()" class="w-full py-4 px-4 rounded-xl bg-[#d97706] hover:bg-amber-500 text-white font-black text-sm sm:text-base uppercase tracking-wide shadow-lg cursor-pointer border-2 border-amber-300">
+      <div class="space-y-2 pt-2 border-t border-[#F4E9C8]">
+        <button type="button" onclick="finalizarCompraWhatsApp()" class="w-full py-4 px-4 rounded-xl bg-[#D9A441] hover:bg-[#FFF9E9]0 text-white font-black text-sm sm:text-base uppercase tracking-wide shadow-lg cursor-pointer border-2 border-[#D9A441]">
           ✅ FINALIZAR A COMPRA
         </button>
         <p class="text-center text-[11px] text-slate-500">Ao tocar, os dados da encomenda serão preparados para enviar pelo WhatsApp.</p>
@@ -788,7 +788,7 @@
           <button type="button" onclick="limparCesto()" class="text-red-700 font-bold hover:underline cursor-pointer">
             Limpar Cesto
           </button>
-          <button type="button" onclick="abrirHistoricoModal()" class="text-[#14532d] font-bold hover:underline cursor-pointer">
+          <button type="button" onclick="abrirHistoricoModal()" class="text-[#287A36] font-bold hover:underline cursor-pointer">
             Ver Histórico / Repetir
           </button>
         </div>
@@ -798,24 +798,24 @@
 
   <!-- Modal de Ampliação de Produto -->
   <div id="modal-produto" class="fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-2xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4 border border-amber-200">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4 border border-[#E9D89B]">
       <div class="flex items-center justify-between">
-        <span id="modal-prod-cat" class="px-3 py-1 rounded-full bg-amber-100 text-[#d97706] border border-amber-300 text-xs font-black"></span>
-        <button type="button" onclick="fecharModalProduto()" class="px-2.5 py-1 rounded-lg bg-[#faf7f2] hover:bg-amber-50 text-slate-800 font-bold text-xs border border-amber-200 cursor-pointer">
+        <span id="modal-prod-cat" class="px-3 py-1 rounded-full bg-[#F4E9C8] text-[#D9A441] border border-[#D9A441] text-xs font-black"></span>
+        <button type="button" onclick="fecharModalProduto()" class="px-2.5 py-1 rounded-lg bg-[#FFF9E9] hover:bg-[#FFF9E9] text-slate-800 font-bold text-xs border border-[#E9D89B] cursor-pointer">
           ✕
         </button>
       </div>
       <div id="modal-prod-svg"></div>
       <div>
         <h3 id="modal-prod-nome" class="text-2xl font-black text-slate-900"></h3>
-        <p id="modal-prod-preco" class="text-xl font-black text-[#14532d] mt-1"></p>
+        <p id="modal-prod-preco" class="text-xl font-black text-[#287A36] mt-1"></p>
         <p id="modal-prod-desc" class="text-sm text-slate-600 mt-2 leading-relaxed"></p>
       </div>
       <div class="grid grid-cols-2 gap-2 pt-2">
-        <button id="modal-btn-1kg" type="button" class="py-2 px-3 rounded-xl bg-[#14532d] hover:bg-[#166534] text-white font-bold text-xs sm:text-sm cursor-pointer">
+        <button id="modal-btn-1kg" type="button" class="py-2 px-3 rounded-xl bg-[#287A36] hover:bg-[#226B31] text-white font-bold text-xs sm:text-sm cursor-pointer">
           + 1 Kg
         </button>
-        <button id="modal-btn-5kg" type="button" class="py-2 px-3 rounded-xl bg-[#d97706] hover:bg-amber-500 text-white font-extrabold text-xs sm:text-sm cursor-pointer">
+        <button id="modal-btn-5kg" type="button" class="py-2 px-3 rounded-xl bg-[#D9A441] hover:bg-[#FFF9E9]0 text-white font-extrabold text-xs sm:text-sm cursor-pointer">
           + 5 Kg
         </button>
       </div>
@@ -824,17 +824,17 @@
 
   <!-- Modal de Confirmação e Resumo do Pedido -->
   <div id="modal-confirmacao" class="fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-2xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl space-y-4 border-2 border-[#14532d]">
-      <div class="flex items-center justify-between border-b border-amber-100 pb-3">
+    <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl space-y-4 border-2 border-[#287A36]">
+      <div class="flex items-center justify-between border-b border-[#F4E9C8] pb-3">
         <div>
-          <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#14532d] border border-emerald-200 text-xs font-black">
+          <span class="px-2.5 py-0.5 rounded-full bg-[#E1EED7] text-[#287A36] border border-[#C9E0B8] text-xs font-black">
             ✓ Pedido Preparado para WhatsApp
           </span>
           <h3 id="confirmacao-titulo" class="text-xl font-black text-slate-900 mt-1">
             Notificação Gerada — 951 096 474
           </h3>
         </div>
-        <button type="button" onclick="fecharModalConfirmacao()" class="px-2.5 py-1 rounded-lg bg-[#faf7f2] hover:bg-amber-50 text-slate-800 font-bold text-xs border border-amber-200 cursor-pointer">
+        <button type="button" onclick="fecharModalConfirmacao()" class="px-2.5 py-1 rounded-lg bg-[#FFF9E9] hover:bg-[#FFF9E9] text-slate-800 font-bold text-xs border border-[#E9D89B] cursor-pointer">
           ✕
         </button>
       </div>
@@ -843,13 +843,13 @@
         O WhatsApp foi aberto com os detalhes do pedido. Pode também copiar a mensagem ou abrir a ligação direta abaixo:
       </p>
 
-      <pre id="confirmacao-texto" class="whitespace-pre-wrap text-xs text-slate-800 bg-[#faf7f2] rounded-2xl p-4 border border-amber-200 max-h-60 overflow-y-auto font-sans"></pre>
+      <pre id="confirmacao-texto" class="whitespace-pre-wrap text-xs text-slate-800 bg-[#FFF9E9] rounded-2xl p-4 border border-[#E9D89B] max-h-60 overflow-y-auto font-sans"></pre>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-        <button type="button" onclick="copiarUltimaMensagem()" class="py-2 px-3.5 rounded-xl bg-[#d97706] hover:bg-amber-500 text-white font-extrabold text-xs sm:text-sm cursor-pointer">
+        <button type="button" onclick="copiarUltimaMensagem()" class="py-2 px-3.5 rounded-xl bg-[#D9A441] hover:bg-[#FFF9E9]0 text-white font-extrabold text-xs sm:text-sm cursor-pointer">
           📋 Copiar Notificação
         </button>
-        <a id="confirmacao-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="py-2 px-3.5 rounded-xl bg-[#14532d] hover:bg-[#166534] text-white font-bold text-xs sm:text-sm text-center">
+        <a id="confirmacao-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="py-2 px-3.5 rounded-xl bg-[#287A36] hover:bg-[#226B31] text-white font-bold text-xs sm:text-sm text-center">
           📲 Abrir WhatsApp 951 096 474
         </a>
       </div>
@@ -858,13 +858,13 @@
 
   <!-- Galeria de Produtos Audenia -->
   <div id="modal-diagnostico" class="fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-2xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[88vh] overflow-y-auto p-6 shadow-2xl space-y-5 border border-amber-200">
-      <div class="flex items-center justify-between border-b border-amber-100 pb-3">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[88vh] overflow-y-auto p-6 shadow-2xl space-y-5 border border-[#E9D89B]">
+      <div class="flex items-center justify-between border-b border-[#F4E9C8] pb-3">
         <div>
           <h3 class="text-xl font-black text-slate-900">Galeria de Produtos Audenia</h3>
           <p class="text-xs text-slate-600">Conheça os nossos 11 produtos, consulte as imagens, descrições e preços por quilograma.</p>
         </div>
-        <button type="button" onclick="fecharModalDiagnostico()" class="px-2.5 py-1.5 rounded-lg bg-[#faf7f2] hover:bg-amber-50 text-slate-800 font-bold text-xs border border-amber-200 cursor-pointer">
+        <button type="button" onclick="fecharModalDiagnostico()" class="px-2.5 py-1.5 rounded-lg bg-[#FFF9E9] hover:bg-[#FFF9E9] text-slate-800 font-bold text-xs border border-[#E9D89B] cursor-pointer">
           ✕ Fechar
         </button>
       </div>
@@ -874,13 +874,13 @@
 
   <!-- Modal de Histórico / Repetir Pedido -->
   <div id="modal-historico" class="fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-2xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 shadow-2xl space-y-4 border border-amber-200">
-      <div class="flex items-center justify-between border-b border-amber-100 pb-3">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 shadow-2xl space-y-4 border border-[#E9D89B]">
+      <div class="flex items-center justify-between border-b border-[#F4E9C8] pb-3">
         <div>
           <h3 class="text-xl font-black text-slate-900">Histórico Local de Pedidos</h3>
           <p class="text-xs text-slate-600">Repita pedidos anteriores num clique ou reabra no WhatsApp 951 096 474.</p>
         </div>
-        <button type="button" onclick="fecharHistoricoModal()" class="px-2.5 py-1.5 rounded-lg bg-[#faf7f2] hover:bg-amber-50 text-slate-800 font-bold text-xs border border-amber-200 cursor-pointer">
+        <button type="button" onclick="fecharHistoricoModal()" class="px-2.5 py-1.5 rounded-lg bg-[#FFF9E9] hover:bg-[#FFF9E9] text-slate-800 font-bold text-xs border border-[#E9D89B] cursor-pointer">
           ✕ Fechar
         </button>
       </div>
@@ -889,25 +889,25 @@
   </div>
 
   <!-- Toast de Mensagem -->
-  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-[#14532d] text-white text-xs sm:text-sm font-black shadow-2xl border border-[#d97706]"></div>
+  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-[#287A36] text-white text-xs sm:text-sm font-black shadow-2xl border border-[#D9A441]"></div>
 
   
   <!-- Área de Cliente Audenia Produtos: autenticação e histórico privado -->
   <div id="modal-conta" class="hidden fixed inset-0 z-[90] bg-slate-950/70 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="conta-titulo">
-    <div class="max-w-xl mx-auto my-4 sm:my-10 rounded-3xl bg-white shadow-2xl border-2 border-amber-300 overflow-hidden">
-      <div class="bg-[#14532d] text-white p-5 flex items-start justify-between gap-3">
+    <div class="max-w-xl mx-auto my-4 sm:my-10 rounded-3xl bg-white shadow-2xl border-2 border-[#D9A441] overflow-hidden">
+      <div class="bg-[#287A36] text-white p-5 flex items-start justify-between gap-3">
         <div>
-          <p class="text-[11px] font-black uppercase tracking-wider text-amber-200">Audenia • Área de Cliente</p>
+          <p class="text-[11px] font-black uppercase tracking-wider text-[#E9D89B]">Audenia • Área de Cliente</p>
           <h2 id="conta-titulo" class="text-xl sm:text-2xl font-black mt-1">A sua conta Audenia</h2>
-          <p class="text-xs text-emerald-100 mt-1">Acompanhe as suas compras num espaço pessoal e protegido.</p>
+          <p class="text-xs text-[#E1EED7] mt-1">Acompanhe as suas compras num espaço pessoal e protegido.</p>
         </div>
         <button type="button" onclick="fecharContaModal()" aria-label="Fechar" class="rounded-xl bg-white/15 hover:bg-white/25 px-3 py-2 font-black">✕</button>
       </div>
       <div class="p-5 sm:p-6 space-y-4">
         <div id="conta-auth-area" class="space-y-3">
           <div class="grid grid-cols-2 gap-2">
-            <button id="conta-modo-entrar" type="button" onclick="definirModoConta('entrar')" class="rounded-xl bg-[#14532d] text-white px-3 py-2 text-sm font-black">Entrar</button>
-            <button id="conta-modo-criar" type="button" onclick="definirModoConta('criar')" class="rounded-xl bg-emerald-50 text-[#14532d] border border-emerald-200 px-3 py-2 text-sm font-black">Criar conta</button>
+            <button id="conta-modo-entrar" type="button" onclick="definirModoConta('entrar')" class="rounded-xl bg-[#287A36] text-white px-3 py-2 text-sm font-black">Entrar</button>
+            <button id="conta-modo-criar" type="button" onclick="definirModoConta('criar')" class="rounded-xl bg-[#EFF7E8] text-[#287A36] border border-[#C9E0B8] px-3 py-2 text-sm font-black">Criar conta</button>
           </div>
           <form id="conta-form" onsubmit="submeterConta(event)" class="space-y-3">
             <div id="conta-nome-wrap" class="hidden">
@@ -922,14 +922,14 @@
               <label for="conta-password" class="block text-xs font-bold text-slate-700 mb-1">Palavra-passe</label>
               <input id="conta-password" type="password" required minlength="8" autocomplete="current-password" class="w-full rounded-xl border border-slate-300 px-3 py-3 text-sm" placeholder="Mínimo de 8 caracteres" />
             </div>
-            <button id="conta-submit" type="submit" class="w-full rounded-xl bg-[#d97706] hover:bg-amber-500 text-white px-4 py-3 font-black text-sm">Entrar na minha conta</button>
+            <button id="conta-submit" type="submit" class="w-full rounded-xl bg-[#D9A441] hover:bg-[#FFF9E9]0 text-white px-4 py-3 font-black text-sm">Entrar na minha conta</button>
           </form>
           <p id="conta-mensagem" role="status" aria-live="polite" class="text-xs text-slate-600"></p>
         </div>
         <div id="conta-perfil-area" class="hidden space-y-4">
-          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
-            <p class="text-xs text-emerald-800 font-bold">Sessão iniciada</p>
-            <p id="conta-saudacao" class="text-lg font-black text-[#14532d]"></p>
+          <div class="rounded-2xl bg-[#EFF7E8] border border-[#C9E0B8] p-4">
+            <p class="text-xs text-[#1E5A2A] font-bold">Sessão iniciada</p>
+            <p id="conta-saudacao" class="text-lg font-black text-[#287A36]"></p>
             <p id="conta-email-atual" class="text-xs text-slate-600 break-all"></p>
           </div>
           <form id="conta-perfil-form" onsubmit="guardarPerfilCliente(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -939,12 +939,12 @@
             <div><label class="block text-xs font-bold mb-1" for="perfil-rua">Rua</label><input id="perfil-rua" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" /></div>
             <div><label class="block text-xs font-bold mb-1" for="perfil-referencia">Ponto de referência</label><input id="perfil-referencia" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" /></div>
             <div class="sm:col-span-2 flex flex-wrap gap-2">
-              <button type="submit" class="flex-1 rounded-xl bg-[#14532d] text-white px-4 py-2.5 text-sm font-black">Guardar os meus dados</button>
+              <button type="submit" class="flex-1 rounded-xl bg-[#287A36] text-white px-4 py-2.5 text-sm font-black">Guardar os meus dados</button>
               <button type="button" onclick="sairContaCliente()" class="rounded-xl bg-slate-100 text-slate-700 px-4 py-2.5 text-sm font-bold">Terminar sessão</button>
             </div>
           </form>
           <div class="border-t border-slate-200 pt-4 space-y-2">
-            <div class="flex items-center justify-between gap-2"><h3 class="font-black text-[#14532d]">As minhas encomendas</h3><button type="button" onclick="carregarEncomendasCliente()" class="text-xs font-bold text-amber-700 underline">Actualizar</button></div>
+            <div class="flex items-center justify-between gap-2"><h3 class="font-black text-[#287A36]">As minhas encomendas</h3><button type="button" onclick="carregarEncomendasCliente()" class="text-xs font-bold text-[#287A36] underline">Actualizar</button></div>
             <div id="conta-encomendas" class="space-y-2"><p class="text-xs text-slate-500">A carregar encomendas...</p></div>
           </div>
         </div>
@@ -983,13 +983,13 @@
       document.getElementById('conta-nome').required = criar;
       document.getElementById('conta-password').autocomplete = criar ? 'new-password' : 'current-password';
       document.getElementById('conta-submit').textContent = criar ? 'Criar a minha conta' : 'Entrar na minha conta';
-      document.getElementById('conta-modo-entrar').className = criar ? 'rounded-xl bg-emerald-50 text-[#14532d] border border-emerald-200 px-3 py-2 text-sm font-black' : 'rounded-xl bg-[#14532d] text-white px-3 py-2 text-sm font-black';
-      document.getElementById('conta-modo-criar').className = criar ? 'rounded-xl bg-[#14532d] text-white px-3 py-2 text-sm font-black' : 'rounded-xl bg-emerald-50 text-[#14532d] border border-emerald-200 px-3 py-2 text-sm font-black';
+      document.getElementById('conta-modo-entrar').className = criar ? 'rounded-xl bg-[#EFF7E8] text-[#287A36] border border-[#C9E0B8] px-3 py-2 text-sm font-black' : 'rounded-xl bg-[#287A36] text-white px-3 py-2 text-sm font-black';
+      document.getElementById('conta-modo-criar').className = criar ? 'rounded-xl bg-[#287A36] text-white px-3 py-2 text-sm font-black' : 'rounded-xl bg-[#EFF7E8] text-[#287A36] border border-[#C9E0B8] px-3 py-2 text-sm font-black';
       document.getElementById('conta-mensagem').textContent = '';
     }
     function mensagemConta(texto, erro = false) {
       const el = document.getElementById('conta-mensagem');
-      if (el) { el.textContent = texto; el.className = erro ? 'text-xs text-red-700' : 'text-xs text-emerald-800'; }
+      if (el) { el.textContent = texto; el.className = erro ? 'text-xs text-red-700' : 'text-xs text-[#1E5A2A]'; }
     }
     async function submeterConta(event) {
       event.preventDefault();
@@ -1098,13 +1098,13 @@
         return;
       }
       if (!data?.length) {
-        area.innerHTML = '<p class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-slate-600">Ainda não existem encomendas associadas à sua conta. Quando a loja registar uma encomenda com a sua conta, ela aparecerá aqui.</p>';
+        area.innerHTML = '<p class="rounded-xl bg-[#FFF9E9] border border-[#E9D89B] p-3 text-xs text-slate-600">Ainda não existem encomendas associadas à sua conta. Quando a loja registar uma encomenda com a sua conta, ela aparecerá aqui.</p>';
         return;
       }
       area.innerHTML = data.map(p => {
         const dataPedido = p.criado_em ? new Date(p.criado_em).toLocaleString('pt-AO') : '';
-        return '<article class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-3 space-y-1">' +
-          '<div class="flex justify-between gap-2 text-xs"><strong class="text-[#14532d]">' + escaparHtml(p.codigo || p.id) + '</strong><span class="font-bold text-slate-600">' + escaparHtml(p.estado || 'Em processamento') + '</span></div>' +
+        return '<article class="rounded-xl border border-[#C9E0B8] bg-[#EFF7E8]/60 p-3 space-y-1">' +
+          '<div class="flex justify-between gap-2 text-xs"><strong class="text-[#287A36]">' + escaparHtml(p.codigo || p.id) + '</strong><span class="font-bold text-slate-600">' + escaparHtml(p.estado || 'Em processamento') + '</span></div>' +
           '<p class="text-xs text-slate-600">' + escaparHtml(dataPedido) + '</p><p class="text-sm font-black text-slate-900">Total: ' + formatarKzs(Number(p.total || 0)) + '</p></article>';
       }).join('');
     }
@@ -1443,14 +1443,14 @@
           break;
         }
         default:
-          graos = `<circle cx="190" cy="102" r="20" fill="#f59e0b" />`;
+          graos = `<circle cx="190" cy="102" r="20" fill="#A8C83F" />`;
       }
 
       return `
-        <svg viewBox="0 0 380 185" class="w-full h-40 rounded-2xl bg-[#faf7f2] border border-amber-200/80 cursor-pointer" role="img" aria-label="${titulo}">
+        <svg viewBox="0 0 380 185" class="w-full h-40 rounded-2xl bg-[#FFF9E9] border border-[#E9D89B]/80 cursor-pointer" role="img" aria-label="${titulo}">
           ${graos}
-          <path d="M122 120 C122 160 152 175 190 175 C228 175 258 160 258 120 Z" fill="#14532d" />
-          <line x1="115" y1="119" x2="265" y2="119" stroke="#d97706" stroke-width="7" stroke-linecap="round" />
+          <path d="M122 120 C122 160 152 175 190 175 C228 175 258 160 258 120 Z" fill="#287A36" />
+          <line x1="115" y1="119" x2="265" y2="119" stroke="#D9A441" stroke-width="7" stroke-linecap="round" />
         </svg>
       `;
     }
@@ -1460,8 +1460,8 @@
       document.querySelectorAll('.filtro-btn').forEach(btn => {
         const ativo = btn.getAttribute('data-cat') === cat;
         btn.className = ativo
-          ? 'filtro-btn px-2.5 py-1.5 rounded-lg bg-[#14532d] text-white font-bold text-xs cursor-pointer'
-          : 'filtro-btn px-2.5 py-1.5 rounded-lg bg-white hover:bg-amber-50 text-slate-800 font-semibold text-xs border border-amber-200 cursor-pointer';
+          ? 'filtro-btn px-2.5 py-1.5 rounded-lg bg-[#287A36] text-white font-bold text-xs cursor-pointer'
+          : 'filtro-btn px-2.5 py-1.5 rounded-lg bg-white hover:bg-[#FFF9E9] text-slate-800 font-semibold text-xs border border-[#E9D89B] cursor-pointer';
       });
       renderizarCatalogo();
     }
@@ -1498,65 +1498,65 @@
       });
 
       if (lista.length === 0) {
-        grelha.innerHTML = `<p class="col-span-full text-center text-sm font-bold text-slate-500 py-10 bg-white rounded-3xl border border-amber-200">Nenhum produto encontrado para essa pesquisa.</p>`;
+        grelha.innerHTML = `<p class="col-span-full text-center text-sm font-bold text-slate-500 py-10 bg-white rounded-3xl border border-[#E9D89B]">Nenhum produto encontrado para essa pesquisa.</p>`;
         return;
       }
 
       grelha.innerHTML = lista.map(prod => {
         const kg = cestoKg[prod.id] || 0;
         return `
-          <article class="produto-card bg-white rounded-3xl border border-amber-200 p-5 flex flex-col justify-between gap-4 shadow-2xs">
+          <article class="produto-card bg-white rounded-3xl border border-[#E9D89B] p-5 flex flex-col justify-between gap-4 shadow-2xs">
             <div class="space-y-3">
-              <button type="button" aria-label="Ver detalhes de ${prod.nome}" onclick="abrirModalProduto('${prod.id}')" class="block w-full overflow-hidden rounded-2xl border border-amber-100 bg-[#faf7f2] cursor-zoom-in hover:border-amber-300 focus-visible:outline-amber-600">
+              <button type="button" aria-label="Ver detalhes de ${prod.nome}" onclick="abrirModalProduto('${prod.id}')" class="block w-full overflow-hidden rounded-2xl border border-[#F4E9C8] bg-[#FFF9E9] cursor-zoom-in hover:border-[#D9A441] focus-visible:outline-[#287A36]">
                 ${visualizarProduto(prod)}
-                <span class="block px-3 pb-2 text-[10px] font-bold text-[#14532d]">Toque para ampliar o produto</span>
+                <span class="block px-3 pb-2 text-[10px] font-bold text-[#287A36]">Toque para ampliar o produto</span>
               </button>
               <div class="flex items-center justify-between gap-2 flex-wrap">
-                <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-[#14532d] border border-emerald-200 text-[11px] font-black">
+                <span class="px-2.5 py-0.5 rounded-full bg-[#EFF7E8] text-[#287A36] border border-[#C9E0B8] text-[11px] font-black">
                   ${prod.categoriaLabel}
                 </span>
                 <span class="text-[11px] font-bold text-slate-400">${prod.codigo}</span>
-                ${kg > 0 ? `<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-black" aria-label="No cesto: ${kg} quilogramas">✓ ${kg} kg no cesto</span>` : ''}
+                ${kg > 0 ? `<span class="px-2.5 py-1 rounded-full bg-[#F4E9C8] text-[#174522] border border-[#D9A441] text-[10px] font-black" aria-label="No cesto: ${kg} quilogramas">✓ ${kg} kg no cesto</span>` : ''}
               </div>
               <div>
                 <h3 class="text-lg font-black text-slate-900 leading-snug">${prod.nome}</h3>
                 <p class="text-xs text-slate-600 mt-1">${prod.descricao}</p>
               </div>
-              <p class="text-2xl font-black text-[#14532d]">
-                ${formatarKzs(prod.precoKg)} <span class="text-xs font-bold text-[#d97706]">/ kg</span>
+              <p class="text-2xl font-black text-[#287A36]">
+                ${formatarKzs(prod.precoKg)} <span class="text-xs font-bold text-[#D9A441]">/ kg</span>
               </p>
             </div>
 
-            <div class="space-y-2 pt-2.5 border-t border-amber-100">
+            <div class="space-y-2 pt-2.5 border-t border-[#F4E9C8]">
               <div class="flex items-center gap-1.5">
-                <select id="peso-sel-${prod.id}" aria-label="Selecionar peso de ${prod.nome}" class="rounded-lg border border-amber-300 bg-[#faf7f2] px-2 py-1.5 text-xs font-bold text-slate-900 focus:border-[#14532d] focus:outline-none">
+                <select id="peso-sel-${prod.id}" aria-label="Selecionar peso de ${prod.nome}" class="rounded-lg border border-[#D9A441] bg-[#FFF9E9] px-2 py-1.5 text-xs font-bold text-slate-900 focus:border-[#287A36] focus:outline-none">
                   <option value="1">1 kg (${formatarKzs(prod.precoKg)})</option>
                   <option value="2">2 kg (${formatarKzs(prod.precoKg * 2)})</option>
                   <option value="5">5 kg (${formatarKzs(prod.precoKg * 5)})</option>
                   <option value="10">10 kg (${formatarKzs(prod.precoKg * 10)})</option>
                 </select>
-                <button type="button" onclick="adicionarPesoSelecionado('${prod.id}')" class="flex-1 py-1.5 px-2.5 rounded-lg bg-[#14532d] hover:bg-[#166534] text-white font-bold text-xs cursor-pointer truncate">
+                <button type="button" onclick="adicionarPesoSelecionado('${prod.id}')" class="flex-1 py-1.5 px-2.5 rounded-lg bg-[#287A36] hover:bg-[#226B31] text-white font-bold text-xs cursor-pointer truncate">
                   + Adicionar
                 </button>
               </div>
 
               <div class="grid grid-cols-2 gap-1.5">
-                <button type="button" onclick="alterarKg('${prod.id}', 1)" class="py-1.5 px-2 rounded-lg bg-amber-100 hover:bg-amber-200 text-slate-900 font-extrabold text-[11px] border border-amber-300 cursor-pointer">
+                <button type="button" onclick="alterarKg('${prod.id}', 1)" class="py-1.5 px-2 rounded-lg bg-[#F4E9C8] hover:bg-[#E9D89B] text-slate-900 font-extrabold text-[11px] border border-[#D9A441] cursor-pointer">
                   + 1 Kg Rápido
                 </button>
-                <button type="button" onclick="abrirModalProduto('${prod.id}')" class="py-1.5 px-2 rounded-lg bg-[#faf7f2] hover:bg-amber-50 text-[#14532d] font-bold text-[11px] border border-amber-200 cursor-pointer">
+                <button type="button" onclick="abrirModalProduto('${prod.id}')" class="py-1.5 px-2 rounded-lg bg-[#FFF9E9] hover:bg-[#FFF9E9] text-[#287A36] font-bold text-[11px] border border-[#E9D89B] cursor-pointer">
                   🔍 Ampliar
                 </button>
               </div>
 
               ${kg > 0 ? `
-                <div class="flex items-center justify-between bg-[#faf7f2] rounded-lg px-2.5 py-1.5 border border-[#d97706]/50">
+                <div class="flex items-center justify-between bg-[#FFF9E9] rounded-lg px-2.5 py-1.5 border border-[#D9A441]/50">
                   <span class="text-[11px] font-bold text-slate-900">
                     No cesto: ${kg} kg (${formatarKzs(kg * prod.precoKg)})
                   </span>
                   <div class="flex items-center gap-1">
-                    <button type="button" onclick="alterarKg('${prod.id}', -1)" class="w-6 h-6 rounded-md bg-white border border-amber-300 font-bold text-xs cursor-pointer">-</button>
-                    <button type="button" onclick="alterarKg('${prod.id}', 1)" class="w-6 h-6 rounded-md bg-[#14532d] text-white font-bold text-xs cursor-pointer">+</button>
+                    <button type="button" onclick="alterarKg('${prod.id}', -1)" class="w-6 h-6 rounded-md bg-white border border-[#D9A441] font-bold text-xs cursor-pointer">-</button>
+                    <button type="button" onclick="alterarKg('${prod.id}', 1)" class="w-6 h-6 rounded-md bg-[#287A36] text-white font-bold text-xs cursor-pointer">+</button>
                   </div>
                 </div>
               ` : ''}
@@ -1571,21 +1571,21 @@
       if (!grelha) return;
 
       grelha.innerHTML = CABAZES.map(cabaz => `
-        <article class="produto-card bg-white rounded-3xl border-2 border-amber-200 p-6 flex flex-col justify-between gap-5 shadow-2xs">
+        <article class="produto-card bg-white rounded-3xl border-2 border-[#E9D89B] p-6 flex flex-col justify-between gap-5 shadow-2xs">
           <div class="space-y-2.5">
             <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full bg-amber-100 text-[#d97706] border border-amber-300 text-xs font-black">
+              <span class="px-3 py-1 rounded-full bg-[#F4E9C8] text-[#D9A441] border border-[#D9A441] text-xs font-black">
                 Acima de 5.000 Kzs
               </span>
-              <span class="text-xs font-extrabold text-[#14532d]">Cabaz Pronto</span>
+              <span class="text-xs font-extrabold text-[#287A36]">Cabaz Pronto</span>
             </div>
             <h3 class="text-xl font-black text-slate-900">${cabaz.nome}</h3>
             <p class="text-sm text-slate-600 leading-relaxed">${cabaz.resumo}</p>
           </div>
 
-          <div class="pt-4 border-t border-amber-100 space-y-2.5">
-            <p class="text-2xl font-black text-[#14532d]">${formatarKzs(cabaz.precoTotal)}</p>
-            <button type="button" onclick="adicionarCabaz('${cabaz.id}')" class="w-full py-2 px-3.5 rounded-xl bg-[#14532d] hover:bg-[#166534] text-white font-bold text-xs sm:text-sm cursor-pointer">
+          <div class="pt-4 border-t border-[#F4E9C8] space-y-2.5">
+            <p class="text-2xl font-black text-[#287A36]">${formatarKzs(cabaz.precoTotal)}</p>
+            <button type="button" onclick="adicionarCabaz('${cabaz.id}')" class="w-full py-2 px-3.5 rounded-xl bg-[#287A36] hover:bg-[#226B31] text-white font-bold text-xs sm:text-sm cursor-pointer">
               + Adicionar Cabaz ao Cesto
             </button>
           </div>
@@ -1602,12 +1602,12 @@
         if (!prod) return '';
         const precoSaco = prod.precoKg * saco.peso;
         return `
-          <div class="flex items-center justify-between gap-3 bg-[#faf7f2] rounded-2xl p-3.5 border border-amber-200">
+          <div class="flex items-center justify-between gap-3 bg-[#FFF9E9] rounded-2xl p-3.5 border border-[#E9D89B]">
             <div class="min-w-0">
               <p class="text-sm font-black text-slate-900 truncate">${saco.nome}</p>
-              <p class="text-xs text-slate-600">${formatarKzs(prod.precoKg)}/kg • <strong class="text-[#14532d]">${formatarKzs(precoSaco)}</strong></p>
+              <p class="text-xs text-slate-600">${formatarKzs(prod.precoKg)}/kg • <strong class="text-[#287A36]">${formatarKzs(precoSaco)}</strong></p>
             </div>
-            <button type="button" onclick="alterarKg('${prod.id}', ${saco.peso})" class="px-2.5 py-1.5 rounded-lg bg-[#d97706] hover:bg-amber-500 text-white font-extrabold text-[11px] shrink-0 cursor-pointer">
+            <button type="button" onclick="alterarKg('${prod.id}', ${saco.peso})" class="px-2.5 py-1.5 rounded-lg bg-[#D9A441] hover:bg-[#FFF9E9]0 text-white font-extrabold text-[11px] shrink-0 cursor-pointer">
               + ${saco.peso} kg
             </button>
           </div>
@@ -1631,12 +1631,12 @@
       container.innerHTML = CHECKLIST_ITENS.map(item => {
         const marcado = Boolean(estadoChecklist[item.id]);
         return `
-          <label class="flex items-start gap-3 p-3.5 rounded-2xl border ${marcado ? 'bg-emerald-50 border-emerald-300' : 'bg-[#faf7f2] border-amber-200'} cursor-pointer">
+          <label class="flex items-start gap-3 p-3.5 rounded-2xl border ${marcado ? 'bg-[#EFF7E8] border-[#A8C83F]' : 'bg-[#FFF9E9] border-[#E9D89B]'} cursor-pointer">
             <input
               type="checkbox"
               ${marcado ? 'checked' : ''}
               onchange="alternarItemChecklist('${item.id}', this.checked)"
-              class="mt-0.5 w-4 h-4 accent-[#14532d] cursor-pointer"
+              class="mt-0.5 w-4 h-4 accent-[#287A36] cursor-pointer"
             />
             <span class="text-xs sm:text-sm font-semibold ${marcado ? 'line-through text-slate-400' : 'text-slate-800'}">
               ${item.texto}
@@ -1798,7 +1798,7 @@
       etapas.forEach((concluida, indice) => {
         const el = document.getElementById('pedido-etapa-' + (indice + 1));
         if (!el) return;
-        el.className = 'rounded-xl border p-2 text-[10px] font-bold ' + (concluida ? 'bg-emerald-100 border-emerald-400 text-[#14532d]' : 'bg-white border-slate-200 text-slate-400');
+        el.className = 'rounded-xl border p-2 text-[10px] font-bold ' + (concluida ? 'bg-[#E1EED7] border-[#79A93A] text-[#287A36]' : 'bg-white border-slate-200 text-slate-400');
       });
     }
 
@@ -1815,15 +1815,15 @@
           subtotal += itemSubtotal;
           totalKg += kg;
           itensHtml.push(`
-            <div class="flex items-center justify-between gap-2 bg-[#faf7f2] rounded-2xl p-3 border border-amber-200">
+            <div class="flex items-center justify-between gap-2 bg-[#FFF9E9] rounded-2xl p-3 border border-[#E9D89B]">
               <div class="min-w-0">
                 <p class="text-sm font-black text-slate-900 truncate">${prod.nome}</p>
-                <p class="text-xs text-slate-600">${kg} kg × ${formatarKzs(prod.precoKg)} = <strong class="text-[#14532d]">${formatarKzs(itemSubtotal)}</strong></p>
+                <p class="text-xs text-slate-600">${kg} kg × ${formatarKzs(prod.precoKg)} = <strong class="text-[#287A36]">${formatarKzs(itemSubtotal)}</strong></p>
               </div>
               <div class="flex items-center gap-1 shrink-0">
-                <button type="button" onclick="alterarKg('${prod.id}', -1)" class="w-6 h-6 rounded-md bg-white border border-amber-300 font-bold text-xs cursor-pointer">-</button>
+                <button type="button" onclick="alterarKg('${prod.id}', -1)" class="w-6 h-6 rounded-md bg-white border border-[#D9A441] font-bold text-xs cursor-pointer">-</button>
                 <span class="text-xs font-bold w-9 text-center">${kg} kg</span>
-                <button type="button" onclick="alterarKg('${prod.id}', 1)" class="w-6 h-6 rounded-md bg-[#14532d] text-white font-bold text-xs cursor-pointer">+</button>
+                <button type="button" onclick="alterarKg('${prod.id}', 1)" class="w-6 h-6 rounded-md bg-[#287A36] text-white font-bold text-xs cursor-pointer">+</button>
               </div>
             </div>
           `);
@@ -1841,7 +1841,7 @@
       if (listaCesto) {
         listaCesto.innerHTML = itensHtml.length > 0
           ? itensHtml.join('')
-          : `<p class="text-center text-sm font-semibold text-slate-500 py-6 bg-[#faf7f2] rounded-2xl border border-dashed border-amber-300">O cesto está vazio. Adicione produtos, cabazes ou sacos.</p>`;
+          : `<p class="text-center text-sm font-semibold text-slate-500 py-6 bg-[#FFF9E9] rounded-2xl border border-dashed border-[#D9A441]">O cesto está vazio. Adicione produtos, cabazes ou sacos.</p>`;
       }
 
       const falta = Math.max(0, PEDIDO_MINIMO - subtotal);
@@ -2090,10 +2090,10 @@
       const grelha = document.getElementById('grelha-diagnostico');
       if (grelha) {
         grelha.innerHTML = PRODUTOS.map(prod => `
-          <div class="rounded-2xl border border-amber-200 p-3 bg-[#faf7f2] space-y-2">
+          <div class="rounded-2xl border border-[#E9D89B] p-3 bg-[#FFF9E9] space-y-2">
             ${visualizarProduto(prod)}
             <p class="text-sm font-black text-slate-900">${prod.nome}</p>
-            <p class="text-xs font-bold text-[#14532d]">${formatarKzs(prod.precoKg)}/kg • ${prod.codigo}</p>
+            <p class="text-xs font-bold text-[#287A36]">${formatarKzs(prod.precoKg)}/kg • ${prod.codigo}</p>
           </div>
         `).join('');
       }
@@ -2142,24 +2142,24 @@
 
       if (lista) {
         if (registos.length === 0) {
-          lista.innerHTML = `<p class="text-sm text-slate-500 py-6 text-center bg-[#faf7f2] rounded-2xl border border-amber-200">Ainda não existem pedidos guardados neste dispositivo.</p>`;
+          lista.innerHTML = `<p class="text-sm text-slate-500 py-6 text-center bg-[#FFF9E9] rounded-2xl border border-[#E9D89B]">Ainda não existem pedidos guardados neste dispositivo.</p>`;
         } else {
           lista.innerHTML = registos.map((reg, idx) => {
             const linkSeguro = validarUrlWhatsApp(reg.waUrl);
             return `
-              <div class="rounded-2xl border border-amber-200 bg-[#faf7f2] p-4 space-y-2">
+              <div class="rounded-2xl border border-[#E9D89B] bg-[#FFF9E9] p-4 space-y-2">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <span class="text-sm font-black text-slate-900">${escaparHtml(reg.id)} • ${escaparHtml(reg.cliente)}</span>
                   <span class="text-xs font-bold text-slate-500">${escaparHtml(reg.data)}</span>
                 </div>
-                <p class="text-sm font-black text-[#14532d]">Total: ${formatarKzs(reg.total)}</p>
+                <p class="text-sm font-black text-[#287A36]">Total: ${formatarKzs(reg.total)}</p>
                 <p class="text-xs text-slate-600">Estado neste dispositivo: ${escaparHtml(reg.estadoLocal || 'Registo guardado localmente')}</p>
                 <div class="flex flex-wrap gap-2 pt-1">
-                  <button type="button" onclick="repetirPedido(${idx})" class="px-2.5 py-1.5 rounded-lg bg-[#d97706] hover:bg-amber-500 text-white font-extrabold text-[11px] cursor-pointer">
+                  <button type="button" onclick="repetirPedido(${idx})" class="px-2.5 py-1.5 rounded-lg bg-[#D9A441] hover:bg-[#FFF9E9]0 text-white font-extrabold text-[11px] cursor-pointer">
                     Repetir no Cesto
                   </button>
-                  <a href="https://wa.me/244951096474?text=${encodeURIComponent('Olá Audenia! Gostaria de consultar o estado do meu pedido ' + reg.id + '. Nome: ' + (reg.cliente || '') + '.')}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-emerald-700 text-white font-bold text-[11px]">Consultar estado</a>
-                  ${linkSeguro ? `<a href="${escaparHtml(linkSeguro)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-[#14532d] text-white font-bold text-[11px]">Ver mensagem do pedido</a>` : ''}
+                  <a href="https://wa.me/244951096474?text=${encodeURIComponent('Olá Audenia! Gostaria de consultar o estado do meu pedido ' + reg.id + '. Nome: ' + (reg.cliente || '') + '.')}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-[#287A36] text-white font-bold text-[11px]">Consultar estado</a>
+                  ${linkSeguro ? `<a href="${escaparHtml(linkSeguro)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-[#287A36] text-white font-bold text-[11px]">Ver mensagem do pedido</a>` : ''}
                 </div>
               </div>
             `;
