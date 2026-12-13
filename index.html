@@ -2327,18 +2327,15 @@
     const audeniaButtonsObserver = new MutationObserver(() => organizarBotoesAudenia());
     audeniaButtonsObserver.observe(document.body, { childList: true, subtree: true });
 
-    // Navegação por janelas: apenas a apresentação aparece ao entrar no site.
+    // Navegação exclusiva: uma secção de cada vez.
     function mostrarSecaoAudenia(destino = 'inicio') {
-      const secoes = Array.from(document.querySelectorAll('#topo > section'));
-      if (!secoes.length) return;
-      secoes.forEach(secao => secao.classList.add('hidden'));
+      const idsSecoes = ['compromisso', 'catalogo', 'cabazes', 'sacos-eventos', 'pagamentos', 'perguntas', 'operacao-equipa'];
+      idsSecoes.forEach(id => document.getElementById(id)?.classList.add('hidden'));
 
-      if (destino === 'inicio' || destino === 'topo') {
-        secoes[0]?.classList.remove('hidden');
+      if (destino === 'inicio' || destino === 'topo' || !destino) {
         document.getElementById('compromisso')?.classList.remove('hidden');
-      } else {
-        const alvo = document.getElementById(destino);
-        if (alvo && alvo.parentElement?.id === 'topo') alvo.classList.remove('hidden');
+      } else if (idsSecoes.includes(destino)) {
+        document.getElementById(destino)?.classList.remove('hidden');
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -2347,13 +2344,13 @@
       const link = event.target.closest('a[href^="#"]');
       if (!link) return;
       const destino = decodeURIComponent(link.getAttribute('href').slice(1));
-      if (destino === 'topo' || document.getElementById(destino)?.parentElement?.id === 'topo') {
+      if (destino === 'topo' || ['catalogo','cabazes','sacos-eventos','pagamentos','perguntas','operacao-equipa'].includes(destino)) {
         event.preventDefault();
         mostrarSecaoAudenia(destino || 'inicio');
       }
     });
 
-    // Garantir que nenhuma janela secundária fica aberta ao carregar a página.
+    // Ao abrir o site, manter apenas a apresentação e o compromisso inicial.
     fecharTodasJanelasAudenia();
     mostrarSecaoAudenia('inicio');
 </script>
