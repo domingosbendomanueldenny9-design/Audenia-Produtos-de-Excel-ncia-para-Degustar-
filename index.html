@@ -260,6 +260,29 @@
       background: #E6B94F !important;
       color: #26332D !important;
     }
+    /* Animação física suave dos botões ao tocar. */
+    body button,
+    body a[class*="rounded"],
+    header nav a,
+    header nav button,
+    .audenia-menu-title {
+      transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease !important;
+      transform: translateY(0);
+      -webkit-tap-highlight-color: transparent;
+    }
+    body button:active,
+    body a[class*="rounded"]:active,
+    header nav a:active,
+    header nav button:active,
+    .audenia-menu-title:active {
+      transform: translateY(3px) scale(0.98) !important;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,.20) !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body button, body a[class*="rounded"], header nav a, header nav button, .audenia-menu-title {
+        transition: none !important;
+      }
+    }
     body button:active,
     body a[class*="rounded"]:active,
     header button:active,
@@ -487,7 +510,7 @@
     <div class="bg-[#287A36] border-y border-[#FFF9E9]0/70">
       <div class="max-w-7xl mx-auto px-1.5 sm:px-5">
         <!-- Apresentação institucional da Audenia -->
-        <div class="lg:col-span-5">
+        <div id="audenia-presentation-window" class="lg:col-span-5">
           <div class="audenia-presentation h-full bg-[#FFF9E9] text-slate-900 rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
             <div class="flex items-center justify-between gap-2">
               <span class="px-3 py-1 rounded-full bg-[#F4E9C8] text-[#D9A441] border border-[#D9A441] text-xs font-black">
@@ -2572,16 +2595,22 @@
     const audeniaButtonsObserver = new MutationObserver(() => organizarBotoesAudenia());
     audeniaButtonsObserver.observe(document.body, { childList: true, subtree: true });
 
-    // Navegação exclusiva: uma secção de cada vez.
+    // Navegação exclusiva: apresentação ou uma única secção de cada vez.
     function mostrarSecaoAudenia(destino = 'inicio') {
       const idsSecoes = ['compromisso', 'catalogo', 'cabazes', 'sacos-eventos', 'pagamentos', 'perguntas', 'operacao-equipa'];
+      const presentation = document.getElementById('audenia-presentation-window');
+
+      fecharTodasJanelasAudenia();
       idsSecoes.forEach(id => document.getElementById(id)?.classList.add('hidden'));
+      presentation?.classList.add('hidden');
 
       if (destino === 'inicio' || destino === 'topo' || !destino) {
-        document.getElementById('compromisso')?.classList.remove('hidden');
+        presentation?.classList.remove('hidden');
       } else if (idsSecoes.includes(destino)) {
         document.getElementById(destino)?.classList.remove('hidden');
       }
+
+      document.querySelector('.audenia-menu-dropdown')?.removeAttribute('open');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -2595,7 +2624,7 @@
       }
     });
 
-    // Ao abrir o site, manter apenas a apresentação e o compromisso inicial.
+    // Ao abrir o site, mostrar exclusivamente a apresentação.
     fecharTodasJanelasAudenia();
     mostrarSecaoAudenia('inicio');
 </script>
