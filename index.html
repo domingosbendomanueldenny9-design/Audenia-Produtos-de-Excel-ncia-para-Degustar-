@@ -6,6 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Audenia — Produtos de Excelência para Degustar. Arroz, feijões, ginguba, milho, farinhas e cabazes. Encomendas para domicílio, eventos e revenda em Angola pelo WhatsApp." />
   <meta name="theme-color" content="#1E5A2A" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="assets/audenia-logo.jpg" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Audenia" />
   <meta name="color-scheme" content="light" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="pt_AO" />
@@ -2637,6 +2642,37 @@
     // Ao abrir o site, mostrar exclusivamente a apresentação.
     fecharTodasJanelasAudenia();
     mostrarSecaoAudenia('inicio');
+</script>
+<script>
+  // Instalação PWA: permite adicionar a Audenia ao ecrã inicial.
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(error => {
+        console.warn('Não foi possível activar o modo de aplicação:', error);
+      });
+    });
+  }
+  let audeniaInstallPrompt = null;
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    audeniaInstallPrompt = event;
+    const installButton = document.getElementById('instalar-audenia-app');
+    if (installButton) installButton.classList.remove('hidden');
+  });
+  window.addEventListener('appinstalled', () => {
+    const installButton = document.getElementById('instalar-audenia-app');
+    if (installButton) installButton.classList.add('hidden');
+    audeniaInstallPrompt = null;
+  });
+  async function instalarAudeniaApp() {
+    if (!audeniaInstallPrompt) {
+      mostrarToast('No iPhone: toque em Partilhar no Safari e escolha Adicionar ao Ecrã Principal.');
+      return;
+    }
+    audeniaInstallPrompt.prompt();
+    await audeniaInstallPrompt.userChoice;
+    audeniaInstallPrompt = null;
+  }
 </script>
 </body>
 </html>
