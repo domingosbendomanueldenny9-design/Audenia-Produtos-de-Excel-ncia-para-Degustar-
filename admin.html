@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#14532d">
   <title>Painel de Encomendas | Audenia</title>
+  <script>
+    window.__audeniaLoginReady = false;
+    window.addEventListener("submit", function(event) {
+      if (event.target && event.target.id === "login-form" && !window.__audeniaLoginReady) {
+        event.preventDefault();
+        const message = document.getElementById("login-msg");
+        if (message) message.textContent = window.supabase && window.supabase.createClient
+          ? "O painel não conseguiu inicializar correctamente. Actualize a página e tente novamente."
+          : "A biblioteca de autenticação não carregou. Verifique a ligação à internet e actualize a página.";
+      }
+    }, true);
+  </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -160,6 +172,7 @@ el("login-form").addEventListener("submit",async event=>{
     if(button){button.disabled=false;button.textContent="Entrar no painel";}
   }
 });
+  window.__audeniaLoginReady = true;
 // A recuperação é tratada pelo controlador independente acima, sem depender do SDK.
 supabase.auth.onAuthStateChange(async(event,session)=>{
   if(event==="PASSWORD_RECOVERY" && session?.user){
