@@ -961,14 +961,12 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
             <label for="cesto-distancia" class="block text-xs font-black uppercase text-slate-700 mb-1">
-              Deslocamento (1.000 Kzs +)
+              Entrega — taxa base provisória
             </label>
             <select id="cesto-distancia" onchange="atualizarTudo()" class="w-full rounded-xl border-2 border-[#E9D89B] bg-white px-3 py-2.5 text-sm font-bold text-slate-800 focus:border-[#287A36] focus:outline-none">
-              <option value="500">Curta distância (+500 Kzs)</option>
-              <option value="1200">Distância média (+1.200 Kzs)</option>
-              <option value="2500">Distância longa (+2.500 Kzs)</option>
-              <option value="0">A combinar / Rota (+0 Kzs extra)</option>
+              <option value="0">Rota a confirmar pela equipa Audenia</option>
             </select>
+            <p class="mt-1 text-[11px] leading-relaxed text-slate-500">Origem: Mercado Papá Simão. A taxa final da rota será confirmada pela equipa antes da entrega.</p>
           </div>
 
           <div>
@@ -1052,12 +1050,12 @@
             <strong id="cesto-subtotal">0 Kzs</strong>
           </div>
           <div class="flex justify-between">
-            <span class="text-[#E1EED7]">Taxa de entrega (1.000 Kzs + distância):</span>
-            <strong id="cesto-taxa">1.500 Kzs</strong>
+            <span class="text-[#E1EED7]">Taxa base provisória (rota a confirmar):</span>
+            <strong id="cesto-taxa">1.000 Kzs</strong>
           </div>
           <div class="flex justify-between text-lg font-black text-[#D9A441] pt-2 border-t border-[#1E5A2A]">
             <span>Total Estimado:</span>
-            <span id="cesto-total">1.500 Kzs</span>
+            <span id="cesto-total">1.000 Kzs</span>
           </div>
         </div>
 
@@ -1413,6 +1411,8 @@
     const FACEBOOK_NOME = 'Audenia Produtos de Excelência para degustar';
     const PEDIDO_MINIMO = 5000;
     const TAXA_BASE = 1000;
+    const TAXA_POR_KM = 200;
+    const ORIGEM_ENTREGAS = 'Mercado Papá Simão, primeira Rua do Seis, Mulenvos, Luanda';
     const STORAGE_HISTORICO = 'audenia_historico_pedidos_v3';
     const STORAGE_CHECKLIST = 'audenia_checklist_equipa_v2';
     const STORAGE_CESTO = 'audenia_cesto_v1';
@@ -2231,7 +2231,7 @@
 
       const distSelect = document.getElementById('cesto-distancia');
       const extraDist = Number(distSelect?.value || 0);
-      const distLabel = distSelect?.options[distSelect.selectedIndex]?.text || 'Distância';
+      const distLabel = distSelect?.options[distSelect.selectedIndex]?.text || 'Rota a confirmar';
       const taxa = TAXA_BASE + extraDist;
       const horario = document.getElementById('cesto-horario')?.value || 'Manhã (08:00–12:00)';
       const pagamento = document.getElementById('cesto-pagamento')?.value || 'Pagamento em Casa';
@@ -2259,8 +2259,11 @@
           ...linhasProdutos,
           '',
           `*Subtotal Produtos:* ${formatarKzs(subtotal)}`,
-          `*Deslocamento (${distLabel}):* ${formatarKzs(taxa)}`,
-          `*TOTAL ESTIMADO:* ${formatarKzs(totalGeral)}`,
+          `*Taxa base provisória:* ${formatarKzs(TAXA_BASE)}`,
+          `*Percurso:* ${ORIGEM_ENTREGAS} → destino do cliente (a confirmar pela equipa)`,
+          `*Regra de entrega:* ${formatarKzs(TAXA_BASE)} + ${formatarKzs(TAXA_POR_KM)} por km de rota rodoviária confirmada`,
+          `*Valor de entrega incluído neste cálculo:* ${formatarKzs(taxa)} (apenas taxa base; percurso ainda não calculado)`,
+          `*TOTAL PROVISÓRIO:* ${formatarKzs(totalGeral)}`,
           `*Janela de Horário:* ${horario}`,
           `*Forma de Pagamento:* ${pagamento}`,
           '',
