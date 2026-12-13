@@ -1002,8 +1002,8 @@
           });
           if (error) throw error;
           if (!data.session) {
-            mensagemConta('Conta criada! Confirme o endereço no email recebido e depois volte aqui para entrar.');
             definirModoConta('entrar');
+            mensagemConta('Conta criada! Confirme o endereço no email recebido e depois volte aqui para entrar.');
           } else {
             utilizadorAudenia = data.user;
             await carregarOuCriarPerfilCliente(nome);
