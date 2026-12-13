@@ -145,17 +145,17 @@
   </header>
 
   <!-- Atalho flutuante do carrinho: permanece acessível durante a navegação -->
-  <div id="cesto-flutuante" class="fixed bottom-3 left-3 right-3 sm:left-auto sm:right-5 sm:bottom-5 z-40">
+  <div id="cesto-flutuante" class="fixed bottom-2 left-2 right-2 sm:left-auto sm:right-4 sm:bottom-4 z-40">
     <button type="button" onclick="abrirGavetaCesto()" aria-label="Abrir carrinho e finalizar a compra"
-      class="w-full sm:w-auto flex items-center justify-between gap-4 rounded-2xl bg-[#14532d] hover:bg-[#166534] text-white px-4 py-3 shadow-2xl border-2 border-[#d97706] cursor-pointer">
+      class="w-full sm:w-auto flex items-center justify-between gap-3 rounded-xl bg-[#14532d] hover:bg-[#166534] text-white px-3 py-2 shadow-xl border border-[#d97706] cursor-pointer">
       <span class="flex items-center gap-2 min-w-0">
-        <span class="text-2xl">🛒</span>
+        <span class="text-lg">🛒</span>
         <span class="text-left min-w-0">
-          <span class="block text-xs font-black uppercase tracking-wide">O seu carrinho</span>
-          <span class="block text-[11px] text-emerald-100"><span id="cesto-flutuante-qtd">0 kg</span> · <span id="cesto-flutuante-total">0 Kzs</span></span>
+          <span class="block text-[10px] font-black uppercase tracking-wide">O seu carrinho</span>
+          <span class="block text-[10px] text-emerald-100"><span id="cesto-flutuante-qtd">0 kg</span> · <span id="cesto-flutuante-total">0 Kzs</span></span>
         </span>
       </span>
-      <span class="shrink-0 rounded-xl bg-[#d97706] px-4 py-2.5 text-xs sm:text-sm font-black uppercase shadow">Ver cesto</span>
+      <span class="shrink-0 rounded-lg bg-[#d97706] px-3 py-2 text-[10px] sm:text-xs font-black uppercase shadow">Ver cesto</span>
     </button>
   </div>
 
@@ -644,23 +644,23 @@
         </div>
 
         <!-- Indicador inteligente: percurso completo da encomenda -->
-        <section class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 space-y-3" aria-live="polite">
+        <section class="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 space-y-2" aria-live="polite">
           <div class="flex items-center justify-between gap-2">
             <div>
               <p class="text-sm font-black text-[#14532d]">Acompanhe a sua encomenda</p>
               <p id="pedido-progresso-mensagem" class="text-xs text-slate-600">Comece por escolher os seus produtos.</p>
             </div>
-            <span id="pedido-progresso-percentagem" class="text-lg font-black text-[#14532d]">0%</span>
+            <span id="pedido-progresso-percentagem" class="text-sm font-black text-[#14532d]">0%</span>
           </div>
           <div class="h-2.5 w-full overflow-hidden rounded-full bg-emerald-100">
             <div id="pedido-progresso-barra" class="h-full rounded-full bg-[#16a085] transition-all duration-300" style="width:0%"></div>
           </div>
           <ol class="grid grid-cols-5 gap-1 text-center">
-            <li id="pedido-etapa-1" class="rounded-xl bg-white border border-emerald-300 p-2 text-[10px] font-bold text-[#14532d]"><span class="block text-base">🛍️</span>Produtos</li>
-            <li id="pedido-etapa-2" class="rounded-xl bg-white border border-slate-200 p-2 text-[10px] font-bold text-slate-400"><span class="block text-base">🛒</span>Cesto</li>
-            <li id="pedido-etapa-3" class="rounded-xl bg-white border border-slate-200 p-2 text-[10px] font-bold text-slate-400"><span class="block text-base">👤</span>Cliente</li>
-            <li id="pedido-etapa-4" class="rounded-xl bg-white border border-slate-200 p-2 text-[10px] font-bold text-slate-400"><span class="block text-base">🚚</span>Entrega</li>
-            <li id="pedido-etapa-5" class="rounded-xl bg-white border border-slate-200 p-2 text-[10px] font-bold text-slate-400"><span class="block text-base">✅</span>Finalizar</li>
+            <li id="pedido-etapa-1" class="rounded-lg bg-white border border-emerald-300 p-1.5 text-[9px] font-bold text-[#14532d]"><span class="block text-sm">🛍️</span>Produtos</li>
+            <li id="pedido-etapa-2" class="rounded-lg bg-white border border-slate-200 p-1.5 text-[9px] font-bold text-slate-400"><span class="block text-sm">🛒</span>Cesto</li>
+            <li id="pedido-etapa-3" class="rounded-lg bg-white border border-slate-200 p-1.5 text-[9px] font-bold text-slate-400"><span class="block text-sm">👤</span>Cliente</li>
+            <li id="pedido-etapa-4" class="rounded-lg bg-white border border-slate-200 p-1.5 text-[9px] font-bold text-slate-400"><span class="block text-sm">🚚</span>Entrega</li>
+            <li id="pedido-etapa-5" class="rounded-lg bg-white border border-slate-200 p-1.5 text-[9px] font-bold text-slate-400"><span class="block text-sm">✅</span>Finalizar</li>
           </ol>
           <p id="pedido-progresso-ajuda" class="text-xs font-semibold text-[#14532d]">Adicione produtos ao cesto para começar.</p>
         </section>
