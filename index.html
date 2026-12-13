@@ -822,6 +822,7 @@
     const TAXA_BASE = 1000;
     const STORAGE_HISTORICO = 'audenia_historico_pedidos_v3';
     const STORAGE_CHECKLIST = 'audenia_checklist_equipa_v2';
+    const STORAGE_CESTO = 'audenia_cesto_v1';
 
     const CHECKLIST_ITENS = [
       { id: 'chk-1', texto: 'Conferir peso exato em kg/sacos de cada grão e farinha antes de embalar.' },
@@ -994,6 +995,30 @@
     let gpsCoords = null;
     let ultimaMensagem = '';
     let estadoChecklist = {};
+
+    // Recupera apenas quantidades válidas de produtos conhecidos neste dispositivo.
+    function carregarCestoGuardado() {
+      try {
+        const guardado = JSON.parse(localStorage.getItem(STORAGE_CESTO) || '{}');
+        if (!guardado || typeof guardado !== 'object' || Array.isArray(guardado)) return;
+        const recuperado = {};
+        PRODUTOS.forEach(prod => {
+          const kg = Number(guardado[prod.id]);
+          if (Number.isInteger(kg) && kg > 0 && kg <= 10000) recuperado[prod.id] = kg;
+        });
+        cestoKg = recuperado;
+      } catch (e) {
+        cestoKg = {};
+      }
+    }
+
+    function guardarCesto() {
+      try {
+        localStorage.setItem(STORAGE_CESTO, JSON.stringify(cestoKg));
+      } catch (e) {
+        // O cesto continua funcional mesmo se o navegador bloquear o armazenamento.
+      }
+    }
 
     function formatarKzs(valor) {
       return Number(valor || 0).toLocaleString('pt-PT') + ' Kzs';
@@ -1414,6 +1439,7 @@
     }
 
     function atualizarTudo() {
+      guardarCesto();
       let subtotal = 0;
       let totalKg = 0;
       const itensHtml = [];
@@ -1836,6 +1862,7 @@
     }
 
     // Inicialização
+    carregarCestoGuardado();
     renderizarCatalogo();
     renderizarCabazes();
     renderizarSacos();
