@@ -16,6 +16,7 @@
   <meta name="twitter:card" content="summary" />
   <title>Audenia — Produtos de Excelência para Degustar</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -129,6 +130,10 @@
         >
           <span>🕒 Histórico</span>
           <span id="badge-historico-qtd" class="px-1.5 py-0.5 rounded-full bg-[#14532d] text-white text-[10px] font-black">0</span>
+        </button>
+
+        <button type="button" onclick="abrirContaModal()" class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-[#14532d] border border-amber-300 font-black text-[11px] cursor-pointer">
+          👤 <span id="conta-botao-texto">A minha conta</span>
         </button>
 
         <button
@@ -889,7 +894,227 @@
   <!-- Toast de Mensagem -->
   <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-[#14532d] text-white text-xs sm:text-sm font-black shadow-2xl border border-[#d97706]"></div>
 
-  <script>
+  
+  <!-- Área de Cliente Audenia Produtos: autenticação e histórico privado -->
+  <div id="modal-conta" class="hidden fixed inset-0 z-[90] bg-slate-950/70 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="conta-titulo">
+    <div class="max-w-xl mx-auto my-4 sm:my-10 rounded-3xl bg-white shadow-2xl border-2 border-amber-300 overflow-hidden">
+      <div class="bg-[#14532d] text-white p-5 flex items-start justify-between gap-3">
+        <div>
+          <p class="text-[11px] font-black uppercase tracking-wider text-amber-200">Audenia • Área de Cliente</p>
+          <h2 id="conta-titulo" class="text-xl sm:text-2xl font-black mt-1">A sua conta Audenia</h2>
+          <p class="text-xs text-emerald-100 mt-1">Acompanhe as suas compras num espaço pessoal e protegido.</p>
+        </div>
+        <button type="button" onclick="fecharContaModal()" aria-label="Fechar" class="rounded-xl bg-white/15 hover:bg-white/25 px-3 py-2 font-black">✕</button>
+      </div>
+      <div class="p-5 sm:p-6 space-y-4">
+        <div id="conta-auth-area" class="space-y-3">
+          <div class="grid grid-cols-2 gap-2">
+            <button id="conta-modo-entrar" type="button" onclick="definirModoConta('entrar')" class="rounded-xl bg-[#14532d] text-white px-3 py-2 text-sm font-black">Entrar</button>
+            <button id="conta-modo-criar" type="button" onclick="definirModoConta('criar')" class="rounded-xl bg-emerald-50 text-[#14532d] border border-emerald-200 px-3 py-2 text-sm font-black">Criar conta</button>
+          </div>
+          <form id="conta-form" onsubmit="submeterConta(event)" class="space-y-3">
+            <div id="conta-nome-wrap" class="hidden">
+              <label for="conta-nome" class="block text-xs font-bold text-slate-700 mb-1">Nome completo</label>
+              <input id="conta-nome" type="text" autocomplete="name" class="w-full rounded-xl border border-slate-300 px-3 py-3 text-sm" placeholder="O seu nome completo" />
+            </div>
+            <div>
+              <label for="conta-email" class="block text-xs font-bold text-slate-700 mb-1">Email</label>
+              <input id="conta-email" type="email" required autocomplete="email" class="w-full rounded-xl border border-slate-300 px-3 py-3 text-sm" placeholder="exemplo@email.com" />
+            </div>
+            <div>
+              <label for="conta-password" class="block text-xs font-bold text-slate-700 mb-1">Palavra-passe</label>
+              <input id="conta-password" type="password" required minlength="8" autocomplete="current-password" class="w-full rounded-xl border border-slate-300 px-3 py-3 text-sm" placeholder="Mínimo de 8 caracteres" />
+            </div>
+            <button id="conta-submit" type="submit" class="w-full rounded-xl bg-[#d97706] hover:bg-amber-500 text-white px-4 py-3 font-black text-sm">Entrar na minha conta</button>
+          </form>
+          <p id="conta-mensagem" role="status" aria-live="polite" class="text-xs text-slate-600"></p>
+        </div>
+        <div id="conta-perfil-area" class="hidden space-y-4">
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
+            <p class="text-xs text-emerald-800 font-bold">Sessão iniciada</p>
+            <p id="conta-saudacao" class="text-lg font-black text-[#14532d]"></p>
+            <p id="conta-email-atual" class="text-xs text-slate-600 break-all"></p>
+          </div>
+          <form id="conta-perfil-form" onsubmit="guardarPerfilCliente(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="sm:col-span-2"><label class="block text-xs font-bold mb-1" for="perfil-nome">Nome completo</label><input id="perfil-nome" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1" for="perfil-telefone">Telefone</label><input id="perfil-telefone" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1" for="perfil-bairro">Bairro</label><input id="perfil-bairro" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1" for="perfil-rua">Rua</label><input id="perfil-rua" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1" for="perfil-referencia">Ponto de referência</label><input id="perfil-referencia" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" /></div>
+            <div class="sm:col-span-2 flex flex-wrap gap-2">
+              <button type="submit" class="flex-1 rounded-xl bg-[#14532d] text-white px-4 py-2.5 text-sm font-black">Guardar os meus dados</button>
+              <button type="button" onclick="sairContaCliente()" class="rounded-xl bg-slate-100 text-slate-700 px-4 py-2.5 text-sm font-bold">Terminar sessão</button>
+            </div>
+          </form>
+          <div class="border-t border-slate-200 pt-4 space-y-2">
+            <div class="flex items-center justify-between gap-2"><h3 class="font-black text-[#14532d]">As minhas encomendas</h3><button type="button" onclick="carregarEncomendasCliente()" class="text-xs font-bold text-amber-700 underline">Actualizar</button></div>
+            <div id="conta-encomendas" class="space-y-2"><p class="text-xs text-slate-500">A carregar encomendas...</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+
+    // Área de Cliente — Supabase Auth e dados isolados no esquema audenia_produtos.
+    const AUDENIA_SUPABASE_URL = 'https://ykseorzdpqvivnlgydeh.supabase.co';
+    const AUDENIA_SUPABASE_KEY = 'sb_publishable_aaPVs8U1e8gKTrCM1oYYiA_mm_ZV9xF';
+    const audeniaSupabase = window.supabase.createClient(AUDENIA_SUPABASE_URL, AUDENIA_SUPABASE_KEY);
+    const audeniaLojaDB = audeniaSupabase.schema('audenia_produtos');
+    let modoContaAudenia = 'entrar';
+    let utilizadorAudenia = null;
+
+    function abrirContaModal() {
+      document.getElementById('modal-conta')?.classList.remove('hidden');
+      verificarSessaoConta();
+    }
+    function fecharContaModal() {
+      document.getElementById('modal-conta')?.classList.add('hidden');
+    }
+    function definirModoConta(modo) {
+      modoContaAudenia = modo;
+      const criar = modo === 'criar';
+      document.getElementById('conta-nome-wrap')?.classList.toggle('hidden', !criar);
+      document.getElementById('conta-nome').required = criar;
+      document.getElementById('conta-password').autocomplete = criar ? 'new-password' : 'current-password';
+      document.getElementById('conta-submit').textContent = criar ? 'Criar a minha conta' : 'Entrar na minha conta';
+      document.getElementById('conta-modo-entrar').className = criar ? 'rounded-xl bg-emerald-50 text-[#14532d] border border-emerald-200 px-3 py-2 text-sm font-black' : 'rounded-xl bg-[#14532d] text-white px-3 py-2 text-sm font-black';
+      document.getElementById('conta-modo-criar').className = criar ? 'rounded-xl bg-[#14532d] text-white px-3 py-2 text-sm font-black' : 'rounded-xl bg-emerald-50 text-[#14532d] border border-emerald-200 px-3 py-2 text-sm font-black';
+      document.getElementById('conta-mensagem').textContent = '';
+    }
+    function mensagemConta(texto, erro = false) {
+      const el = document.getElementById('conta-mensagem');
+      if (el) { el.textContent = texto; el.className = erro ? 'text-xs text-red-700' : 'text-xs text-emerald-800'; }
+    }
+    async function submeterConta(event) {
+      event.preventDefault();
+      const email = document.getElementById('conta-email').value.trim().toLowerCase();
+      const password = document.getElementById('conta-password').value;
+      const nome = document.getElementById('conta-nome').value.trim();
+      const botao = document.getElementById('conta-submit');
+      botao.disabled = true; botao.textContent = 'A processar...';
+      try {
+        if (modoContaAudenia === 'criar') {
+          if (!nome) throw new Error('Indique o seu nome completo.');
+          const { data, error } = await audeniaSupabase.auth.signUp({
+            email, password, options: { data: { nome, audenia_app: 'produtos' } }
+          });
+          if (error) throw error;
+          if (!data.session) {
+            mensagemConta('Conta criada! Confirme o endereço no email recebido e depois volte aqui para entrar.');
+            definirModoConta('entrar');
+          } else {
+            utilizadorAudenia = data.user;
+            await carregarOuCriarPerfilCliente(nome);
+            await mostrarAreaConta();
+          }
+        } else {
+          const { data, error } = await audeniaSupabase.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          utilizadorAudenia = data.user;
+          await carregarOuCriarPerfilCliente(data.user.user_metadata?.nome || '');
+          await mostrarAreaConta();
+        }
+      } catch (error) {
+        mensagemConta(error.message || 'Não foi possível concluir. Tente novamente.', true);
+      } finally {
+        botao.disabled = false;
+        botao.textContent = modoContaAudenia === 'criar' ? 'Criar a minha conta' : 'Entrar na minha conta';
+      }
+    }
+    async function verificarSessaoConta() {
+      try {
+        const { data: { user } } = await audeniaSupabase.auth.getUser();
+        if (user) {
+          utilizadorAudenia = user;
+          await carregarOuCriarPerfilCliente(user.user_metadata?.nome || '');
+          await mostrarAreaConta();
+        }
+      } catch (e) { console.warn('Não foi possível verificar a sessão da loja.', e); }
+    }
+    async function carregarOuCriarPerfilCliente(nomeInicial) {
+      if (!utilizadorAudenia) return;
+      const { data, error } = await audeniaLojaDB.from('clientes')
+        .select('user_id,nome,email,telefone,bairro,rua,referencia')
+        .eq('user_id', utilizadorAudenia.id).maybeSingle();
+      if (error) throw error;
+      if (!data) {
+        const novoPerfil = {
+          user_id: utilizadorAudenia.id,
+          nome: nomeInicial || utilizadorAudenia.user_metadata?.nome || 'Cliente Audenia',
+          email: utilizadorAudenia.email || ''
+        };
+        const { error: insertError } = await audeniaLojaDB.from('clientes').insert(novoPerfil);
+        if (insertError) throw insertError;
+      }
+    }
+    async function mostrarAreaConta() {
+      document.getElementById('conta-auth-area').classList.add('hidden');
+      document.getElementById('conta-perfil-area').classList.remove('hidden');
+      document.getElementById('conta-saudacao').textContent = 'Bem-vindo(a), ' + (utilizadorAudenia.user_metadata?.nome || utilizadorAudenia.email || 'Cliente') + '!';
+      document.getElementById('conta-email-atual').textContent = utilizadorAudenia.email || '';
+      const { data, error } = await audeniaLojaDB.from('clientes')
+        .select('nome,telefone,bairro,rua,referencia').eq('user_id', utilizadorAudenia.id).single();
+      if (error) throw error;
+      document.getElementById('perfil-nome').value = data.nome || '';
+      document.getElementById('perfil-telefone').value = data.telefone || '';
+      document.getElementById('perfil-bairro').value = data.bairro || '';
+      document.getElementById('perfil-rua').value = data.rua || '';
+      document.getElementById('perfil-referencia').value = data.referencia || '';
+      await carregarEncomendasCliente();
+      const label = document.getElementById('conta-botao-texto');
+      if (label) label.textContent = 'A minha conta';
+    }
+    async function guardarPerfilCliente(event) {
+      event.preventDefault();
+      if (!utilizadorAudenia) return;
+      const actualizacao = {
+        nome: document.getElementById('perfil-nome').value.trim(),
+        telefone: document.getElementById('perfil-telefone').value.trim(),
+        bairro: document.getElementById('perfil-bairro').value.trim(),
+        rua: document.getElementById('perfil-rua').value.trim(),
+        referencia: document.getElementById('perfil-referencia').value.trim(),
+        atualizado_em: new Date().toISOString()
+      };
+      const { error } = await audeniaLojaDB.from('clientes').update(actualizacao).eq('user_id', utilizadorAudenia.id);
+      if (error) { mostrarToast('Não foi possível guardar os dados: ' + error.message); return; }
+      mostrarToast('Os seus dados foram guardados com segurança.');
+    }
+    async function carregarEncomendasCliente() {
+      const area = document.getElementById('conta-encomendas');
+      if (!area || !utilizadorAudenia) return;
+      area.innerHTML = '<p class="text-xs text-slate-500">A consultar as suas encomendas...</p>';
+      const { data, error } = await audeniaLojaDB.from('encomendas')
+        .select('id,codigo,estado,subtotal,custo_entrega,total,criado_em')
+        .eq('cliente_id', utilizadorAudenia.id).order('criado_em', { ascending: false }).limit(30);
+      if (error) {
+        area.innerHTML = '<p class="text-xs text-red-700">Não foi possível consultar as encomendas neste momento.</p>';
+        console.warn('Erro ao carregar encomendas da conta:', error);
+        return;
+      }
+      if (!data?.length) {
+        area.innerHTML = '<p class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-slate-600">Ainda não existem encomendas associadas à sua conta. Quando a loja registar uma encomenda com a sua conta, ela aparecerá aqui.</p>';
+        return;
+      }
+      area.innerHTML = data.map(p => {
+        const dataPedido = p.criado_em ? new Date(p.criado_em).toLocaleString('pt-AO') : '';
+        return '<article class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-3 space-y-1">' +
+          '<div class="flex justify-between gap-2 text-xs"><strong class="text-[#14532d]">' + escaparHtml(p.codigo || p.id) + '</strong><span class="font-bold text-slate-600">' + escaparHtml(p.estado || 'Em processamento') + '</span></div>' +
+          '<p class="text-xs text-slate-600">' + escaparHtml(dataPedido) + '</p><p class="text-sm font-black text-slate-900">Total: ' + formatarKzs(Number(p.total || 0)) + '</p></article>';
+      }).join('');
+    }
+    async function sairContaCliente() {
+      const { error } = await audeniaSupabase.auth.signOut();
+      if (error) { mostrarToast('Não foi possível terminar a sessão.'); return; }
+      utilizadorAudenia = null;
+      document.getElementById('conta-perfil-area').classList.add('hidden');
+      document.getElementById('conta-auth-area').classList.remove('hidden');
+      document.getElementById('conta-form').reset();
+      definirModoConta('entrar');
+      mostrarToast('Sessão terminada com sucesso.');
+    }
+
     // Constantes e Regras Oficiais da Audenia — Produtos de Excelência para Degustar
     const WHATSAPP_NUM = '244951096474';
     const EXPRESS_NUM = '929389415';
