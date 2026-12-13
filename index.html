@@ -106,6 +106,34 @@
       outline: 3px solid #f59e0b;
       outline-offset: 3px;
     }
+    /* Cabeçalho: todas as teclas com a mesma cor e efeito de pressão */
+    header button,
+    header nav a,
+    header nav button {
+      background: #14532d !important;
+      color: #fff !important;
+      border: 1px solid rgba(255,255,255,.35) !important;
+      border-bottom: 4px solid rgba(0,0,0,.28) !important;
+      border-radius: 11px !important;
+      box-shadow: 0 3px 0 rgba(15,23,42,.16), 0 5px 10px rgba(15,23,42,.12) !important;
+      text-shadow: 0 1px 1px rgba(0,0,0,.12);
+      transform: translateY(0);
+      transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+    }
+    header button:active,
+    header nav a:active,
+    header nav button:active {
+      transform: translateY(3px);
+      border-bottom-width: 1px !important;
+      box-shadow: 0 1px 0 rgba(15,23,42,.16) !important;
+      filter: brightness(.94);
+    }
+    header button:focus-visible,
+    header nav a:focus-visible,
+    header nav button:focus-visible {
+      outline: 3px solid #f59e0b;
+      outline-offset: 3px;
+    }
     .audenia-nav-scroll { scrollbar-width: none; -ms-overflow-style: none; }
     .audenia-nav-scroll::-webkit-scrollbar { display: none; }
     @media (min-width: 640px) {
