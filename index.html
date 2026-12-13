@@ -1954,6 +1954,7 @@
         const categorias = await catResponse.json();
         const produtos = await productResponse.json();
         if (!Array.isArray(produtos)) throw new Error('A resposta do catálogo é inválida.');
+        if (produtos.length === 0) throw new Error('Ainda não existem produtos activos na nova base de dados. A manter o catálogo de reserva.');
         let imagens = [];
         if (produtos.length) {
           const ids = produtos.map(p => p.id).join(',');
