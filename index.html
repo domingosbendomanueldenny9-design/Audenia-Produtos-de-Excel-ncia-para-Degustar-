@@ -1162,19 +1162,16 @@
       </div>
 
       <p class="text-sm sm:text-base text-slate-600">
-        A sua encomenda foi registada. Escolha como pretende encaminhá-la para a Audenia: pode abrir directamente o WhatsApp com os dados ou preparar o comprovativo PDF para partilhar como ficheiro.
+        A sua encomenda foi registada. Use o botão abaixo para preparar o comprovativo PDF e partilhar o documento com os dados da encomenda pelo WhatsApp da Audenia.
       </p>
 
       <pre id="confirmacao-texto" class="hidden" aria-hidden="true"></pre>
 
       <div class="grid grid-cols-1 gap-3 pt-2">
-        <button id="confirmacao-whatsapp-btn" type="button" onclick="enviarEncomendaWhatsApp()" class="hidden w-full py-4 px-4 rounded-xl bg-[#287A36] hover:bg-[#21652d] text-white font-black text-sm sm:text-base">
-          💬 Opção 1 — Abrir WhatsApp com os dados
-        </button>
         <button id="confirmacao-pdf-btn" type="button" onclick="gerarPDFEEnviarWhatsApp()" class="hidden w-full py-4 px-4 rounded-xl bg-[#D9A441] hover:bg-[#c99531] text-[#17451F] font-black text-sm sm:text-base">
-          📄 Opção 2 — Gerar e partilhar PDF
+          📲 Gerar PDF e partilhar com Audenia no WhatsApp
         </button>
-        <p class="text-xs text-slate-500 text-center">Na opção 2, toque uma vez para preparar o PDF e novamente para abrir a partilha do iPhone. No WhatsApp, confirme o envio.</p>
+        <p class="text-xs text-slate-500 text-center">Toque uma vez para gerar o PDF e novamente no mesmo botão para abrir a partilha do iPhone. Escolha WhatsApp e confirme o envio para 951 096 474.</p>
       </div>
     </div>
   </div>
@@ -2719,9 +2716,7 @@
       document.getElementById('confirmacao-texto').textContent = mensagem;
       const temEncomenda = !!ultimaEncomendaPDFCliente;
       const botaoPDF = document.getElementById('confirmacao-pdf-btn');
-      const botaoWhatsApp = document.getElementById('confirmacao-whatsapp-btn');
       if (botaoPDF) botaoPDF.classList.toggle('hidden', !temEncomenda);
-      if (botaoWhatsApp) botaoWhatsApp.classList.toggle('hidden', !temEncomenda);
       document.getElementById('modal-confirmacao')?.classList.remove('hidden');
     }
 
