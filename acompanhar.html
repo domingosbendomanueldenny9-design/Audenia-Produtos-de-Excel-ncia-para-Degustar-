@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14532d">
 <title>Acompanhar Encomenda | Audenia</title><script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>body{font-family:Inter,system-ui,sans-serif;background:#faf7f2;color:#1e293b}:focus-visible{outline:3px solid #d97706;outline-offset:2px}</style>
 </head>
 <body class="min-h-screen">
@@ -11,26 +12,46 @@
 <section class="bg-white rounded-2xl border border-amber-200 shadow-sm p-5 sm:p-7">
 <form id="track-form" class="space-y-4">
 <label class="block text-sm font-bold">Referência da encomenda<input id="ref" required placeholder="AUD-XXXXXXXXXX" class="mt-1 w-full border border-slate-300 rounded-xl p-3 font-mono uppercase"></label>
-<label class="block text-sm font-bold">Código privado de acompanhamento<input id="token" required placeholder="Código recebido no WhatsApp" class="mt-1 w-full border border-slate-300 rounded-xl p-3 font-mono"></label>
-<button id="submit" disabled class="w-full bg-slate-400 text-white font-black rounded-xl p-3 cursor-not-allowed">Acompanhamento em preparação</button>
+<label class="block text-sm font-bold">Código privado de acompanhamento<input id="token" required placeholder="Código privado recebido com a referência" class="mt-1 w-full border border-slate-300 rounded-xl p-3 font-mono"></label>
+<button id="submit" class="w-full bg-[#14532d] text-white font-black rounded-xl p-3">Consultar estado</button>
 </form>
-<div class="mt-5 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950" role="status">
-<strong>Acompanhamento online em preparação.</strong>
-<p class="mt-2">Estamos a ligar esta página ao sistema seguro de encomendas da Audenia. Para confirmar o estado de um pedido, fale connosco pelo WhatsApp. Não introduza nem partilhe aqui códigos privados enquanto a ligação não estiver activa.</p>
-</div>
+<div id="result" class="hidden mt-5 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm" aria-live="polite"></div>
 <p id="error" class="text-sm text-red-700 mt-3" role="status"></p>
+<p class="text-xs text-slate-500 mt-4">A consulta utiliza a referência e o código privado. Guarde estes dados e não os partilhe com terceiros.</p>
 <p class="text-sm text-center mt-4">Se não tiver o código ou não conseguir consultar, <a class="font-bold text-[#14532d] underline" href="https://wa.me/244951096474?text=Ol%C3%A1%20Audenia!%20Preciso%20de%20ajuda%20para%20acompanhar%20a%20minha%20encomenda." target="_blank" rel="noopener noreferrer">fale com a Audenia pelo WhatsApp</a>.</p>
 </section>
 <p class="text-center text-sm mt-5"><a href="./" class="font-bold text-[#14532d] underline">Voltar à loja Audenia</a></p>
 </main>
 <script>
-const form=document.getElementById("track-form");
+const SUPABASE_URL='https://ykseorzdpqvivnlgydeh.supabase.co';
+const SUPABASE_KEY='sb_publishable_aaPVs8U1e8gKTrCM1oYYiA_mm_ZV9xF';
+const client=window.supabase?.createClient?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
+const db=client?client.schema('audenia_produtos'):null;
+const form=document.getElementById('track-form');
 const params=new URLSearchParams(location.search);
-document.getElementById("ref").value=(params.get("ref")||"").toUpperCase();
-// A consulta permanece desactivada até existir um endpoint seguro neste projecto.
-// Não enviar referências ou tokens para o antigo projecto Supabase.
-form.addEventListener("submit",e=>{
- e.preventDefault();
- document.getElementById("error").textContent="O acompanhamento online ainda não está activo. Contacte a Audenia pelo WhatsApp.";
+const refInput=document.getElementById('ref');
+const tokenInput=document.getElementById('token');
+const button=document.getElementById('submit');
+const errorEl=document.getElementById('error');
+const resultEl=document.getElementById('result');
+refInput.value=(params.get('ref')||'').toUpperCase();
+tokenInput.value=params.get('token')||'';
+const estados={pendente:'Pendente de confirmação',confirmada:'Confirmada',em_preparacao:'Em preparação',enviada:'Enviada para entrega',em_entrega:'Em entrega',entregue:'Entregue',cancelada:'Cancelada'};
+form.addEventListener('submit',async e=>{
+ e.preventDefault(); errorEl.textContent=''; resultEl.classList.add('hidden');
+ const codigo=refInput.value.trim().toUpperCase(); const token=tokenInput.value.trim();
+ if(!db){errorEl.textContent='Não foi possível ligar ao serviço. Tente novamente mais tarde.';return;}
+ if(!codigo||!token){errorEl.textContent='Introduza a referência e o código privado.';return;}
+ button.disabled=true;button.textContent='A consultar...';
+ try{
+  const {data,error}=await db.rpc('consultar_estado_publico',{p_codigo:codigo,p_token:token});
+  if(error)throw error;
+  const pedido=Array.isArray(data)?data[0]:data;
+  if(!pedido){errorEl.textContent='Não foi encontrada uma encomenda com estes dados. Confirme a referência e o código privado.';return;}
+  const estado=estados[pedido.estado]||pedido.estado;
+  resultEl.innerHTML='<p class="font-bold text-[#14532d]">Encomenda '+String(pedido.codigo).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))+'</p><p class="mt-2">Estado actual: <strong>'+estado+'</strong></p><p class="mt-1 text-xs text-slate-600">Última actualização: '+new Date(pedido.atualizado_em).toLocaleString('pt-AO')+'</p>';
+  resultEl.classList.remove('hidden');
+ }catch(err){errorEl.textContent='Não foi possível consultar agora. Tente novamente.';console.error(err);}
+ finally{button.disabled=false;button.textContent='Consultar estado';}
 });
-</script></body></html>
+</script></body></html></body></html>
