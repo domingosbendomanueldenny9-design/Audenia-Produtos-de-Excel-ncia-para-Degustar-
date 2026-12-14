@@ -1146,22 +1146,19 @@
         </button>
       </div>
 
-      <p class="text-xs sm:text-sm text-slate-600">
-        O WhatsApp foi aberto com os detalhes do pedido. Pode também copiar a mensagem ou abrir a ligação direta abaixo:
+      <p class="text-sm sm:text-base text-slate-600">
+        A sua encomenda foi registada. Escolha uma das duas opções abaixo:
       </p>
 
-      <pre id="confirmacao-texto" class="whitespace-pre-wrap text-xs text-slate-800 bg-[#FFF9E9] rounded-2xl p-4 border border-[#E9D89B] max-h-60 overflow-y-auto font-sans"></pre>
+      <pre id="confirmacao-texto" class="hidden" aria-hidden="true"></pre>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-        <button type="button" onclick="copiarUltimaMensagem()" class="py-2 px-3.5 rounded-xl bg-[#D9A441] hover:bg-[#FFF9E9] hover:text-[#17451F] text-white font-extrabold text-xs sm:text-sm cursor-pointer">
-          📋 Copiar Notificação
-        </button>
-        <a id="confirmacao-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="py-2 px-3.5 rounded-xl bg-[#287A36] hover:bg-[#226B31] text-white font-bold text-xs sm:text-sm text-center">
-          📲 Abrir WhatsApp 951 096 474
-        </a>
-        <button id="confirmacao-pdf-btn" type="button" onclick="gerarPDFEncomendaCliente()" class="hidden py-2 px-3.5 rounded-xl bg-[#D9A441] text-[#17451F] font-black text-xs sm:text-sm">
+      <div class="grid grid-cols-1 gap-3 pt-2">
+        <button id="confirmacao-pdf-btn" type="button" onclick="gerarPDFEncomendaCliente()" class="hidden w-full py-4 px-4 rounded-xl bg-[#D9A441] hover:bg-[#c99531] text-[#17451F] font-black text-sm sm:text-base">
           📄 Gerar PDF da Encomenda
         </button>
+        <a id="confirmacao-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-4 px-4 rounded-xl bg-[#287A36] hover:bg-[#226B31] text-white font-black text-sm sm:text-base text-center">
+          📲 Enviar encomenda para o WhatsApp da Audenia
+        </a>
       </div>
     </div>
   </div>
@@ -2463,7 +2460,7 @@
           itens:{...cestoKg},mensagem,waUrl,trackingUrl:trackingUrl.toString()
         });
         abrirModalConfirmacao(mensagem,waUrl,'Encomenda registada — '+data.codigo);
-        mostrarToast('Encomenda registada online. Pode gerar o PDF ou enviar os dados pelo WhatsApp.');
+        mostrarToast('Encomenda registada. Escolha Gerar PDF ou Enviar para o WhatsApp da Audenia.');
       } catch(erro) {
         mostrarErroCesto(erro.message||'Falha ao registar a encomenda. Tente novamente.');
       } finally {
