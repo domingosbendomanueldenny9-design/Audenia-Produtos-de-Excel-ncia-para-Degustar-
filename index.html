@@ -1147,18 +1147,15 @@
       </div>
 
       <p class="text-sm sm:text-base text-slate-600">
-        A sua encomenda foi registada. Escolha uma das duas opções abaixo:
+        A sua encomenda foi registada. Toque abaixo para gerar o comprovativo em PDF e partilhá-lo com a Audenia pelo WhatsApp.
       </p>
 
       <pre id="confirmacao-texto" class="hidden" aria-hidden="true"></pre>
 
       <div class="grid grid-cols-1 gap-3 pt-2">
         <button id="confirmacao-pdf-btn" type="button" onclick="gerarPDFEncomendaCliente()" class="hidden w-full py-4 px-4 rounded-xl bg-[#D9A441] hover:bg-[#c99531] text-[#17451F] font-black text-sm sm:text-base">
-          📄 Gerar PDF da Encomenda
+          📄📲 Gerar PDF e enviar para o WhatsApp da Audenia
         </button>
-        <a id="confirmacao-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-4 px-4 rounded-xl bg-[#287A36] hover:bg-[#226B31] text-white font-black text-sm sm:text-base text-center">
-          📲 Enviar encomenda para o WhatsApp da Audenia
-        </a>
       </div>
     </div>
   </div>
@@ -2510,8 +2507,6 @@
       fecharTodasJanelasAudenia('modal-confirmacao');
       document.getElementById('confirmacao-titulo').textContent = titulo;
       document.getElementById('confirmacao-texto').textContent = mensagem;
-      const linkEl = document.getElementById('confirmacao-wa-link');
-      if (linkEl) linkEl.href = waUrl;
       const botaoPDF = document.getElementById('confirmacao-pdf-btn');
       if (botaoPDF) botaoPDF.classList.toggle('hidden', !ultimaEncomendaPDFCliente);
       document.getElementById('modal-confirmacao')?.classList.remove('hidden');
