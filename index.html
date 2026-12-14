@@ -896,7 +896,62 @@
           <pre id="nota-expedicao-resumo" class="whitespace-pre-wrap text-xs text-slate-800 bg-white rounded-xl p-3.5 border border-[#E9D89B] font-sans leading-relaxed"></pre>
         </div>
       </div>
-    </section>
+ 
+      <div class="mt-8 border-t-2 border-[#E9D89B] pt-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h3 class="text-xl font-black text-[#287A36]">📲 Encomendas recebidas pelo WhatsApp</h3>
+            <p class="text-sm text-slate-600">Registe aqui os pedidos que chegaram directamente ao WhatsApp da Audenia e prepare o comprovativo PDF ilustrado.</p>
+          </div>
+          <button type="button" onclick="abrirGestaoEncomendasWhatsApp()" class="rounded-xl bg-[#287A36] px-4 py-3 text-sm font-black text-white">🔐 Abrir gestão</button>
+        </div>
+        <div id="wa-admin-panel" class="hidden rounded-2xl border border-[#C9E0B8] bg-[#FFFDF5] p-4 sm:p-5 space-y-4">
+          <p id="wa-admin-status" class="text-sm font-semibold text-[#287A36]">Área administrativa autenticada.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="text-sm font-bold text-slate-700">Nome do cliente
+              <input id="wa-cliente-nome" class="mt-1 w-full rounded-xl border border-[#D9A441] p-3" autocomplete="name">
+            </label>
+            <label class="text-sm font-bold text-slate-700">Telefone / WhatsApp
+              <input id="wa-cliente-telefone" class="mt-1 w-full rounded-xl border border-[#D9A441] p-3" inputmode="tel">
+            </label>
+            <label class="text-sm font-bold text-slate-700 sm:col-span-2">Bairro, rua e ponto de referência
+              <input id="wa-cliente-endereco" class="mt-1 w-full rounded-xl border border-[#D9A441] p-3">
+            </label>
+            <label class="text-sm font-bold text-slate-700">Horário combinado
+              <input id="wa-cliente-horario" class="mt-1 w-full rounded-xl border border-[#D9A441] p-3" placeholder="Ex.: 14h–16h">
+            </label>
+            <label class="text-sm font-bold text-slate-700">Forma de pagamento
+              <input id="wa-cliente-pagamento" class="mt-1 w-full rounded-xl border border-[#D9A441] p-3" placeholder="Ex.: Pagamento em casa">
+            </label>
+          </div>
+          <div class="rounded-xl bg-[#EFF7E8] p-3 space-y-3">
+            <h4 class="font-black text-[#287A36]">Produtos da encomenda</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+              <select id="wa-produto-select" class="sm:col-span-7 rounded-xl border border-[#C9E0B8] bg-white p-3 text-sm"></select>
+              <input id="wa-produto-kg" type="number" min="0.1" step="0.1" placeholder="Quantidade (kg)" class="sm:col-span-3 rounded-xl border border-[#C9E0B8] p-3">
+              <button type="button" onclick="adicionarProdutoEncomendaWhatsApp()" class="sm:col-span-2 rounded-xl bg-[#D9A441] p-3 text-sm font-black text-white">Adicionar</button>
+            </div>
+            <div id="wa-produtos-lista" class="space-y-2 text-sm"><p class="text-slate-500">Ainda não adicionou produtos.</p></div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="text-sm font-bold text-slate-700">Taxa de entrega (Kz)
+              <input id="wa-entrega-valor" type="number" min="0" step="1" value="1000" class="mt-1 w-full rounded-xl border border-[#D9A441] p-3">
+            </label>
+            <label class="text-sm font-bold text-slate-700">Observações
+              <input id="wa-encomenda-notas" class="mt-1 w-full rounded-xl border border-[#D9A441] p-3" placeholder="Notas adicionais, se existirem">
+            </label>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#FFF9E9] p-4">
+            <div><span class="text-xs font-bold text-slate-600">TOTAL DA ENCOMENDA</span><p id="wa-total-preview" class="text-2xl font-black text-[#287A36]">0 Kz</p></div>
+            <button type="button" onclick="guardarEncomendaWhatsApp()" class="rounded-xl bg-[#287A36] px-5 py-3 font-black text-white">💾 Registar encomenda</button>
+          </div>
+          <div class="space-y-2">
+            <h4 class="font-black text-[#287A36]">Últimas encomendas registadas</h4>
+            <div id="wa-encomendas-recentes" class="space-y-2 text-sm"><p class="text-slate-500">Abra a gestão para consultar.</p></div>
+          </div>
+        </div>
+      </div>
+   </section>
   </main>
 
   <!-- Atalho de compra: aparece automaticamente quando há produtos no cesto. -->
@@ -1402,6 +1457,159 @@
       document.getElementById('conta-form').reset();
       definirModoConta('entrar');
       mostrarToast('Sessão terminada com sucesso.');
+    }
+
+
+    // Registo manual seguro de encomendas recebidas directamente pelo WhatsApp.
+    let waProdutosRascunho = [];
+    let waUltimaEncomendaPDF = null;
+
+    async function abrirGestaoEncomendasWhatsApp() {
+      try {
+        const { data: { user } } = await audeniaSupabase.auth.getUser();
+        if (!user) {
+          mostrarToast('Entre primeiro na sua conta Audenia. Depois volte a abrir a gestão.');
+          abrirContaModal();
+          return;
+        }
+        utilizadorAudenia = user;
+        const { data: admin, error } = await audeniaLojaDB.from('administradores')
+          .select('user_id').eq('user_id', user.id).eq('ativo', true).maybeSingle();
+        if (error || !admin) {
+          mostrarToast('Esta área é exclusiva da conta de administrador Audenia.');
+          return;
+        }
+        document.getElementById('wa-admin-panel')?.classList.remove('hidden');
+        preencherProdutosWhatsApp();
+        renderizarProdutosWhatsApp();
+        await carregarEncomendasWhatsAppRecentes();
+        document.getElementById('wa-admin-panel')?.scrollIntoView({behavior:'smooth',block:'start'});
+      } catch (e) {
+        console.warn('Gestão WhatsApp:', e);
+        mostrarToast('Não foi possível abrir a gestão. Verifique a sessão e tente novamente.');
+      }
+    }
+
+    function preencherProdutosWhatsApp() {
+      const select = document.getElementById('wa-produto-select');
+      if (!select || select.options.length) return;
+      select.innerHTML = PRODUTOS.map((p,i) => '<option value="' + i + '">' + escaparHtml(p.nome) + ' — ' + formatarKzs(p.precoKg) + '/kg</option>').join('');
+    }
+
+    function adicionarProdutoEncomendaWhatsApp() {
+      const idx = Number(document.getElementById('wa-produto-select')?.value || 0);
+      const kg = Number(document.getElementById('wa-produto-kg')?.value || 0);
+      const produto = PRODUTOS[idx];
+      if (!produto || !Number.isFinite(kg) || kg <= 0) {
+        mostrarToast('Escolha um produto e indique uma quantidade válida.');
+        return;
+      }
+      const existente = waProdutosRascunho.find(x => x.id === produto.id);
+      if (existente) existente.quantidade += kg;
+      else waProdutosRascunho.push({id:produto.id,nome:produto.nome,quantidade:kg,precoKg:produto.precoKg,imagemUrl:produto.imagemUrl});
+      document.getElementById('wa-produto-kg').value = '';
+      renderizarProdutosWhatsApp();
+    }
+
+    function renderizarProdutosWhatsApp() {
+      const area = document.getElementById('wa-produtos-lista');
+      if (!area) return;
+      if (!waProdutosRascunho.length) area.innerHTML = '<p class="text-slate-500">Ainda não adicionou produtos.</p>';
+      else area.innerHTML = waProdutosRascunho.map((p,i) =>
+        '<div class="flex items-center gap-3 rounded-lg border border-[#C9E0B8] bg-white p-2">' +
+        '<img src="' + escaparHtml(p.imagemUrl || '') + '" alt="" class="h-12 w-12 rounded-lg object-cover" onerror="this.style.display=\'none\'">' +
+        '<div class="min-w-0 flex-1"><b>' + escaparHtml(p.nome) + '</b><p class="text-xs text-slate-600">' + p.quantidade + ' kg × ' + formatarKzs(p.precoKg) + '</p></div>' +
+        '<b>' + formatarKzs(p.quantidade*p.precoKg) + '</b>' +
+        '<button type="button" onclick="removerProdutoEncomendaWhatsApp(' + i + ')" class="rounded-lg bg-red-50 px-3 py-2 font-bold text-red-700">✕</button></div>'
+      ).join('');
+      const subtotal = waProdutosRascunho.reduce((sum,p)=>sum+p.quantidade*p.precoKg,0);
+      const entrega = Math.max(0,Number(document.getElementById('wa-entrega-valor')?.value||0));
+      const total = subtotal+entrega;
+      const totalEl=document.getElementById('wa-total-preview');
+      if(totalEl) totalEl.textContent=formatarKzs(total);
+    }
+
+    function removerProdutoEncomendaWhatsApp(i) {
+      waProdutosRascunho.splice(i,1);
+      renderizarProdutosWhatsApp();
+    }
+
+    function htmlSeguroPDF(valor) {
+      return String(valor ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function abrirComprovativoEncomendaPDF(pedido) {
+      const janela = window.open('', '_blank');
+      if (!janela) {
+        mostrarToast('Permita janelas pop-up no Safari para preparar o PDF.');
+        return;
+      }
+      const dados = pedido.dados || pedido;
+      const produtos = Array.isArray(dados.produtos) ? dados.produtos : [];
+      const linhas = produtos.map(p => '<tr><td><img src="' + htmlSeguroPDF(p.imagemUrl) + '" style="width:68px;height:54px;object-fit:cover;border-radius:7px" onerror="this.style.display=\'none\'"></td><td><b>' + htmlSeguroPDF(p.nome) + '</b><br>' + p.quantidade + ' kg × ' + Number(p.precoKg||0).toLocaleString('pt-AO') + ' Kz/kg</td><td style="text-align:right">' + Number(p.subtotal||0).toLocaleString('pt-AO') + ' Kz</td></tr>').join('');
+      const docHTML = '<!doctype html><html lang="pt"><head><meta charset="utf-8"><title>Encomenda ' + htmlSeguroPDF(pedido.codigo) + '</title><style>body{font:14px Arial;color:#233128;max-width:820px;margin:28px auto;padding:0 18px}header{background:#287A36;color:white;padding:18px;border-radius:12px;display:flex;align-items:center;gap:16px}header img{width:76px;height:76px;object-fit:contain;background:white;border-radius:8px}h1{font-size:22px;margin:0}h2{color:#287A36;margin-top:24px}table{width:100%;border-collapse:collapse}td{padding:10px 6px;border-bottom:1px solid #ddd;vertical-align:middle}.total{font-size:21px;color:#287A36;font-weight:bold}.muted{color:#666;font-size:12px}@media print{body{margin:0;padding:8mm}button{display:none}}</style></head><body><header><img src="assets/audenia-logo.jpg"><div><h1>AUDENIA</h1><p>Produtos de Excelência para Degustar</p><b>COMPROVATIVO DE ENCOMENDA</b></div></header><p><b>Referência:</b> ' + htmlSeguroPDF(pedido.codigo) + '<br><b>Data:</b> ' + htmlSeguroPDF(pedido.criado_em ? new Date(pedido.criado_em).toLocaleString('pt-AO') : new Date().toLocaleString('pt-AO')) + '</p><h2>Produtos encomendados</h2><table>' + linhas + '</table><h2>Dados do cliente</h2><p><b>Nome:</b> ' + htmlSeguroPDF(dados.nome) + '<br><b>Telefone/WhatsApp:</b> ' + htmlSeguroPDF(dados.telefone) + '<br><b>Morada:</b> ' + htmlSeguroPDF(dados.endereco) + '<br><b>Horário:</b> ' + htmlSeguroPDF(dados.horario) + '<br><b>Pagamento:</b> ' + htmlSeguroPDF(dados.pagamento) + '<br><b>Observações:</b> ' + htmlSeguroPDF(dados.observacoes) + '</p><hr><p>Subtotal: ' + Number(dados.subtotal||0).toLocaleString('pt-AO') + ' Kz<br>Entrega: ' + Number(dados.entrega||0).toLocaleString('pt-AO') + ' Kz</p><p class="total">TOTAL: ' + Number(dados.total||0).toLocaleString('pt-AO') + ' Kz</p><p class="muted">Documento gerado pela Praça On-line — Audenia. Confirme sempre os valores e a taxa de entrega antes de concluir a entrega.</p><button onclick="window.print()">Imprimir / Guardar como PDF</button><script>window.onload=function(){setTimeout(function(){window.print()},900)};<\/script></body></html>';
+      janela.document.open(); janela.document.write(docHTML); janela.document.close();
+    }
+
+    async function guardarEncomendaWhatsApp() {
+      const janela = window.open('', '_blank');
+      const nome=document.getElementById('wa-cliente-nome')?.value.trim()||'';
+      const telefone=document.getElementById('wa-cliente-telefone')?.value.trim()||'';
+      const endereco=document.getElementById('wa-cliente-endereco')?.value.trim()||'';
+      const horario=document.getElementById('wa-cliente-horario')?.value.trim()||'';
+      const pagamento=document.getElementById('wa-cliente-pagamento')?.value.trim()||'';
+      const observacoes=document.getElementById('wa-encomenda-notas')?.value.trim()||'';
+      const entrega=Math.max(0,Number(document.getElementById('wa-entrega-valor')?.value||0));
+      if(!nome||!telefone||!endereco||!waProdutosRascunho.length){
+        if(janela)janela.close();
+        mostrarToast('Preencha nome, telefone, morada e pelo menos um produto.');
+        return;
+      }
+      const subtotal=waProdutosRascunho.reduce((sum,p)=>sum+p.quantidade*p.precoKg,0);
+      const total=subtotal+entrega;
+      const codigo='AUD-WA-'+Date.now().toString().slice(-8);
+      const dados={nome,telefone,endereco,horario,pagamento,observacoes,subtotal,entrega,total,produtos:waProdutosRascunho.map(p=>({...p}))};
+      try{
+        const {data,error}=await audeniaLojaDB.rpc('registar_encomenda_whatsapp',{p_codigo:codigo,p_dados:dados});
+        if(error)throw error;
+        const pedido={id:data,codigo,dados,criado_em:new Date().toISOString()};
+        waUltimaEncomendaPDF=pedido;
+        if(janela){
+          const produtos=pedido.dados.produtos.map(p=>'<tr><td>'+htmlSeguroPDF(p.nome)+'</td><td>'+p.quantidade+' kg</td><td>'+formatarKzs(p.subtotal)+'</td></tr>').join('');
+          const resumo='<h2>Encomenda registada: '+htmlSeguroPDF(codigo)+'</h2><p>'+htmlSeguroPDF(nome)+' — '+htmlSeguroPDF(telefone)+'</p><table>'+produtos+'</table><p>Total: <b>'+formatarKzs(total)+'</b></p>';
+          janela.document.open();janela.document.write('<!doctype html><html lang="pt"><meta charset="utf-8"><title>Registo Audenia</title><body style="font:16px Arial;padding:24px;color:#287A36">'+resumo+'<p>O registo foi guardado. Pode fechar esta janela.</p></body></html>');janela.document.close();
+        }
+        waProdutosRascunho=[];
+        document.getElementById('wa-cliente-nome').value='';
+        document.getElementById('wa-cliente-telefone').value='';
+        document.getElementById('wa-cliente-endereco').value='';
+        document.getElementById('wa-cliente-horario').value='';
+        document.getElementById('wa-cliente-pagamento').value='';
+        document.getElementById('wa-encomenda-notas').value='';
+        renderizarProdutosWhatsApp();
+        await carregarEncomendasWhatsAppRecentes();
+        mostrarToast('Encomenda '+codigo+' registada com segurança.');
+        abrirComprovativoEncomendaPDF(pedido);
+      }catch(e){
+        if(janela)janela.close();
+        console.error('Registo WhatsApp:',e);
+        mostrarToast('Não foi possível registar: '+(e.message||'verifique a ligação e as permissões.'));
+      }
+    }
+
+    async function carregarEncomendasWhatsAppRecentes() {
+      const area=document.getElementById('wa-encomendas-recentes');
+      if(!area)return;
+      const {data,error}=await audeniaLojaDB.from('encomendas_whatsapp').select('id,codigo,dados,estado,criado_em').order('criado_em',{ascending:false}).limit(12);
+      if(error){area.innerHTML='<p class="text-red-700">Não foi possível consultar encomendas guardadas.</p>';return;}
+      if(!data?.length){area.innerHTML='<p class="text-slate-500">Ainda não há encomendas WhatsApp registadas.</p>';return;}
+      area.innerHTML=data.map(p=>'<div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#C9E0B8] bg-white p-3"><div><b class="text-[#287A36]">'+htmlSeguroPDF(p.codigo)+'</b><p class="text-xs text-slate-600">'+htmlSeguroPDF(p.dados?.nome||'')+' · '+htmlSeguroPDF(p.estado)+' · '+Number(p.dados?.total||0).toLocaleString('pt-AO')+' Kz</p></div><button type="button" onclick="abrirPdfEncomendaGuardada(\''+p.id+'\')" class="rounded-lg bg-[#D9A441] px-3 py-2 text-xs font-black text-white">📄 PDF</button></div>').join('');
+    }
+
+    async function abrirPdfEncomendaGuardada(id) {
+      const {data,error}=await audeniaLojaDB.from('encomendas_whatsapp').select('id,codigo,dados,estado,criado_em').eq('id',id).maybeSingle();
+      if(error||!data){mostrarToast('Não foi possível abrir esta encomenda.');return;}
+      abrirComprovativoEncomendaPDF(data);
     }
 
     // Constantes e Regras Oficiais da Audenia — Produtos de Excelência para Degustar
