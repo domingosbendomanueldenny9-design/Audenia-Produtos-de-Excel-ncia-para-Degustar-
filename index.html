@@ -2451,8 +2451,7 @@
         ? [`• GPS: Lat ${gpsCoords.lat}, Lng ${gpsCoords.lng}`, `• Mapa: ${gpsCoords.mapsUrl}`]
         : ['• GPS: Não capturado'];
 
-      // Abre a janela durante o clique do cliente para evitar bloqueio de pop-ups no Safari.
-      const janelaWhatsApp = window.open('about:blank', '_blank');
+      // A confirmação fica no separador actual; o cliente escolhe PDF ou WhatsApp.
       const botaoFinalizar = document.querySelector('[onclick="finalizarCompraWhatsApp()"]');
       if (botaoFinalizar) { botaoFinalizar.disabled = true; botaoFinalizar.textContent = 'A registar encomenda...'; }
 
@@ -2520,10 +2519,8 @@
         // a mudança de aplicação aconteça antes de o cliente ver as opções.
         abrirModalConfirmacao(mensagem, waUrl, 'Pedido preparado — ' + referenciaPedido);
         mostrarToast('Pedido preparado. Pode gerar o PDF ou enviar pelo WhatsApp.');
-        if (janelaWhatsApp) janelaWhatsApp.location.href = waUrl;
-        else window.location.href = waUrl;
+        // Não mudar de aplicação automaticamente: manter a confirmação visível.
             } catch (erro) {
-        if (janelaWhatsApp) janelaWhatsApp.close();
         mostrarErroCesto(erro.message || 'Falha ao registar a encomenda. Tente novamente.');
       } finally {
         if (botaoFinalizar) { botaoFinalizar.disabled = false; botaoFinalizar.textContent = 'Finalizar pelo WhatsApp'; }
