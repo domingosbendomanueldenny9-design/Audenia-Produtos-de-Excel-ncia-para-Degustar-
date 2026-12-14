@@ -12,8 +12,7 @@
 <main class="max-w-6xl mx-auto p-4 sm:p-6 space-y-5">
 <section id="login-box" class="max-w-md mx-auto bg-white rounded-2xl border border-amber-200 shadow p-5 sm:p-7">
 <h2 class="text-xl font-black text-[#14532d]">Acesso do administrador</h2><p class="text-sm text-slate-600 mt-1 mb-5">Entre com o e-mail autorizado na Audenia Produtos.</p>
-<form id="login-form" class="space-y-3"><label class="block text-sm font-bold">E-mail<input id="email" type="email" required autocomplete="username" class="mt-1 w-full border rounded-xl p-3"></label><label class="block text-sm font-bold">Palavra-passe<input id="password" type="password" required autocomplete="current-password" class="mt-1 w-full border rounded-xl p-3"></label><button id="login-btn" class="w-full bg-[#14532d] text-white font-black p-3 rounded-xl">Entrar no painel</button></form>
-<button id="forgot-btn" type="button" class="mt-4 text-sm font-bold text-[#14532d] underline">Esqueci-me da palavra-passe</button><p id="login-msg" role="status" class="text-sm mt-3 text-red-700"></p>
+<form id="login-form" class="space-y-3"><label class="block text-sm font-bold">E-mail autorizado<input id="email" type="email" required autocomplete="email" class="mt-1 w-full border rounded-xl p-3"></label><button id="login-btn" class="w-full bg-[#14532d] text-white font-black p-3 rounded-xl">Enviar link de acesso</button></form><p id="login-msg" role="status" class="text-sm mt-3 text-slate-700"></p>
 </section>
 <section id="recovery-box" class="hidden max-w-md mx-auto bg-white rounded-2xl border border-amber-200 shadow p-5 sm:p-7"><h2 class="text-xl font-black text-[#14532d]">Criar nova palavra-passe</h2><p class="text-sm text-slate-600 my-3">Escreva e confirme a sua nova palavra-passe.</p><form id="recovery-form" class="space-y-3"><input id="new-password" type="password" minlength="8" required autocomplete="new-password" placeholder="Nova palavra-passe" class="w-full border rounded-xl p-3"><input id="confirm-password" type="password" minlength="8" required autocomplete="new-password" placeholder="Confirmar palavra-passe" class="w-full border rounded-xl p-3"><button class="w-full bg-[#14532d] text-white font-black p-3 rounded-xl">Guardar nova palavra-passe</button></form><p id="recovery-msg" class="text-sm mt-3" role="status"></p></section>
 <section id="dashboard" class="hidden space-y-5">
@@ -29,15 +28,8 @@
 </main>
 <script>
 const $=id=>document.getElementById(id);
-// Regista primeiro o botão de recuperação para nunca ficar sem resposta, mesmo se a biblioteca externa falhar.
+// Autenticação sem palavra-passe: envio de link mágico apenas para e-mails autorizados no Supabase.
 let supabaseClient=null;
-$("forgot-btn").addEventListener("click",async()=>{
- const email=$("email").value.trim();
- if(!email){$("login-msg").textContent="Escreva primeiro o seu e-mail.";return;}
- if(!supabaseClient){$("login-msg").textContent="O serviço de segurança ainda não carregou. Actualize a página e tente novamente; se continuar, avise-nos.";return;}
- const b=$("forgot-btn");b.disabled=true;$("login-msg").textContent="A enviar pedido de recuperação...";
- try{const redirect=window.location.origin+window.location.pathname;const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:redirect});if(error)throw error;$("login-msg").textContent="Pedido enviado. Verifique a caixa de entrada e o spam.";}catch(err){$("login-msg").textContent="Falha no pedido: "+(err.message||"erro desconhecido");}finally{b.disabled=false;}
-});
 const SUPABASE_URL="https://ykseorzdpqvivnlgydeh.supabase.co";
 const SUPABASE_KEY="sb_publishable_aaPVs8U1e8gKTrCM1oYYiA_mm_ZV9xF";
 if(window.supabase&&typeof window.supabase.createClient==="function"){supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);}
@@ -74,13 +66,13 @@ async function loadAll(){
  $("catalog-msg").textContent="Catálogo carregado.";
 }
 function resetProductForm(){editingId=null;$("product-form").reset();$("product-active").checked=true;$("product-name").focus();}
-$("login-form").addEventListener("submit",async e=>{e.preventDefault();const b=$("login-btn");b.disabled=true;b.textContent="A validar...";$("login-msg").textContent="A verificar acesso...";try{const {data,error}=await supabase.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)throw error;if(!data.user)throw new Error("O Supabase não confirmou a conta.");await confirmAdmin(data.user);}catch(err){$("login-msg").textContent=err.message||"Não foi possível entrar.";}finally{b.disabled=false;b.textContent="Entrar no painel";}});
-$("recovery-form").addEventListener("submit",async e=>{e.preventDefault();const p=$("new-password").value;if(p!==$("confirm-password").value){$("recovery-msg").textContent="As palavras-passe não coincidem.";return;}$("recovery-msg").textContent="A guardar nova palavra-passe...";const {error}=await supabase.auth.updateUser({password:p});if(error){$("recovery-msg").textContent="Erro: "+error.message;return;}await supabase.auth.signOut();$("password").value="";showLogin("Palavra-passe alterada. Entre agora com a nova palavra-passe.");});
+$("login-form").addEventListener("submit",async e=>{e.preventDefault();const b=$("login-btn");const email=$("email").value.trim();b.disabled=true;b.textContent="A enviar...";$("login-msg").textContent="A solicitar link seguro de acesso...";try{const redirect=window.location.origin+window.location.pathname;const {error}=await supabase.auth.signInWithOtp({email,options:{emailRedirectTo:redirect,shouldCreateUser:false}});if(error)throw error;$("login-msg").textContent="Se este e-mail estiver autorizado, receberá um link de acesso. Abra-o neste mesmo navegador para entrar no painel."; }catch(err){$("login-msg").textContent="Não foi possível enviar o link: "+(err.message||"erro desconhecido");}finally{b.disabled=false;b.textContent="Enviar link de acesso";}});
+$("recovery-form").addEventListener("submit",async e=>{e.preventDefault();const p=$("new-password").value;if(p!==$("confirm-password").value){$("recovery-msg").textContent="As palavras-passe não coincidem.";return;}$("recovery-msg").textContent="A guardar nova palavra-passe...";const {error}=await supabase.auth.updateUser({password:p});if(error){$("recovery-msg").textContent="Erro: "+error.message;return;}await supabase.auth.signOut();showLogin("Acesso terminado.");});
 if(supabase){
  supabase.auth.onAuthStateChange((event,session)=>{if(event==="PASSWORD_RECOVERY"){ $("login-box").classList.add("hidden");$("dashboard").classList.add("hidden");$("recovery-box").classList.remove("hidden");$("recovery-msg").textContent="Link de recuperação validado. Defina a nova palavra-passe."; }});
 }else{
  showLogin("Não foi possível carregar o serviço de segurança. Verifique a ligação à internet e actualize esta página.");
- $("login-btn").disabled=true;$("forgot-btn").disabled=true;
+ $("login-btn").disabled=true;$("login-btn").disabled=true;
 }
 $("category-form").addEventListener("submit",async e=>{e.preventDefault();$("catalog-msg").textContent="A guardar categoria...";const {error}=await db.from("categorias").insert({nome:$("category-name").value.trim(),descricao:$("category-description").value.trim()||null,imagem_url:$("category-image").value.trim()||null,ativo:true});if(error){$("catalog-msg").textContent=error.message;return;}e.target.reset();try{await loadAll();$("catalog-msg").textContent="Categoria adicionada.";}catch(err){$("catalog-msg").textContent=err.message;}});
 $("product-form").addEventListener("submit",async e=>{e.preventDefault();const row={nome:$("product-name").value.trim(),sku:$("product-sku").value.trim(),categoria_id:$("product-category").value||null,preco:Number($("product-price").value),quantidade_stock:Number($("product-stock").value),imagem_principal_url:$("product-image").value.trim()||null,descricao:$("product-description").value.trim()||null,ativo:$("product-active").checked,destaque:$("product-featured").checked,atualizado_em:new Date().toISOString()};$("catalog-msg").textContent="A guardar produto...";const result=editingId?await db.from("produtos").update(row).eq("id",editingId):await db.from("produtos").insert(row);if(result.error){$("catalog-msg").textContent=result.error.message;return;}resetProductForm();try{await loadAll();$("catalog-msg").textContent="Produto guardado com sucesso.";}catch(err){$("catalog-msg").textContent=err.message;}});
