@@ -2515,10 +2515,13 @@
           mensagem,
           waUrl
         });
+        // Primeiro mostra a confirmação e disponibiliza o PDF na página original.
+        // Só depois encaminha o separador preparado para o WhatsApp, evitando que
+        // a mudança de aplicação aconteça antes de o cliente ver as opções.
+        abrirModalConfirmacao(mensagem, waUrl, 'Pedido preparado — ' + referenciaPedido);
+        mostrarToast('Pedido preparado. Pode gerar o PDF ou enviar pelo WhatsApp.');
         if (janelaWhatsApp) janelaWhatsApp.location.href = waUrl;
         else window.location.href = waUrl;
-        abrirModalConfirmacao(mensagem, waUrl, 'Pedido preparado — ' + referenciaPedido);
-        mostrarToast('Pedido preparado. Envie a mensagem no WhatsApp para confirmar.');
             } catch (erro) {
         if (janelaWhatsApp) janelaWhatsApp.close();
         mostrarErroCesto(erro.message || 'Falha ao registar a encomenda. Tente novamente.');
