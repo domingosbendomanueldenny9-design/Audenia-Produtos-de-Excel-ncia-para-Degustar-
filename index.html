@@ -1162,7 +1162,7 @@
       </div>
 
       <p class="text-sm sm:text-base text-slate-600">
-        A sua encomenda foi registada. Use o botão abaixo para preparar o imagem digitalizada da encomenda e partilhar o documento com os dados pelo WhatsApp da Audenia.
+        A sua encomenda foi registada. Use o único botão abaixo para gerar a imagem digitalizada da encomenda e abrir a partilha para o WhatsApp da Audenia.
       </p>
 
       <pre id="confirmacao-texto" class="hidden" aria-hidden="true"></pre>
@@ -2620,7 +2620,7 @@
       const area = document.createElement('div');
       area.style.cssText = 'position:fixed;left:0;top:0;width:760px;box-sizing:border-box;background:#fff;padding:36px;color:#243528;font:16px Arial,sans-serif;z-index:2147483000;overflow:visible';
       area.innerHTML =
-        '<div style="background:#287A36;color:#fff;padding:26px;border-radius:14px;text-align:center"><div style="font-size:34px;font-weight:900;letter-spacing:3px">AUDENIA</div><div style="font-size:16px;font-weight:bold;margin-top:8px">COMPROVATIVO DE ENCOMENDA</div><div style="font-size:13px;margin-top:5px">Produtos de Excelência para Degustar</div></div>' +
+        '<div style="background:#287A36;color:#fff;padding:22px;border-radius:14px;text-align:center"><img src="assets/audenia-logo.jpg" alt="Logótipo Audenia" style="display:block;width:190px;height:auto;max-height:110px;object-fit:contain;margin:0 auto 12px;background:#fff;border-radius:8px;padding:6px"><div style="font-size:16px;font-weight:bold;margin-top:8px">COMPROVATIVO DE ENCOMENDA</div><div style="font-size:13px;margin-top:5px">Produtos de Excelência para Degustar</div></div>' +
         '<div style="margin:24px 0;padding:16px;background:#f2f7ef;border-radius:10px"><b>Referência:</b> ' + escaparHtml(pedido.codigo) + '<br><b>Data:</b> ' + new Date(pedido.criado_em).toLocaleString('pt-AO') + '</div>' +
         '<h2 style="color:#287A36;font-size:20px">Produtos encomendados</h2><table style="width:100%;border-collapse:collapse;margin-top:12px"><thead><tr style="background:#eaf2e6"><th style="padding:12px;text-align:left">Produto</th><th style="padding:12px">Quantidade</th><th style="padding:12px;text-align:right">Subtotal</th></tr></thead><tbody>' + linhasProdutos + '</tbody></table>' +
         '<h2 style="color:#287A36;font-size:20px;margin-top:26px">Dados do cliente</h2><div style="line-height:2;padding:16px;border:1px solid #dce6dc;border-radius:10px"><b>Nome:</b> ' + escaparHtml(d.nome || '') + '<br><b>Telefone:</b> ' + escaparHtml(d.telefone || '') + '<br><b>Morada:</b> ' + escaparHtml(d.endereco || '') + '<br><b>Horário:</b> ' + escaparHtml(d.horario || '') + '<br><b>Pagamento:</b> ' + escaparHtml(d.pagamento || '') + '<br><b>Observações:</b> ' + escaparHtml(d.observacoes || 'Nenhuma') + '</div>' +
