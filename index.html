@@ -520,10 +520,10 @@
             </div>
 
             <div class="grid grid-cols-2 gap-2 text-xs font-bold">
-              <div class="rounded-xl bg-[#EFF7E8] border border-[#C9E0B8] p-3 text-[#287A36]">🌾 Produtos seleccionados</div>
-              <div class="rounded-xl bg-[#FFF9E9] border border-[#E9D89B] p-3 text-slate-800">🛒 Encomenda fácil</div>
-              <div class="rounded-xl bg-[#FFF9E9] border border-[#E9D89B] p-3 text-slate-800">📦 Cabazes e grandes volumes</div>
-              <div class="rounded-xl bg-[#EFF7E8] border border-[#C9E0B8] p-3 text-[#287A36]">🏠 Entrega ao domicílio</div>
+              <button type="button" onclick="abrirJanelaInformacao('produtos')" class="min-h-[88px] rounded-xl bg-[#EFF7E8] border border-[#C9E0B8] p-3 text-left text-[#287A36] hover:bg-[#e3f0d8] active:scale-[.98] focus:outline-none focus:ring-2 focus:ring-[#287A36] transition">🌾 Produtos seleccionados <span class="block mt-1 text-[10px] font-semibold">Toque para saber mais ↗</span></button>
+              <button type="button" onclick="abrirJanelaInformacao('encomenda')" class="min-h-[88px] rounded-xl bg-[#FFF9E9] border border-[#E9D89B] p-3 text-left text-slate-800 hover:bg-[#f8efcf] active:scale-[.98] focus:outline-none focus:ring-2 focus:ring-[#D9A441] transition">🛒 Encomenda fácil <span class="block mt-1 text-[10px] font-semibold">Toque para saber mais ↗</span></button>
+              <button type="button" onclick="abrirJanelaInformacao('cabazes')" class="min-h-[88px] rounded-xl bg-[#FFF9E9] border border-[#E9D89B] p-3 text-left text-slate-800 hover:bg-[#f8efcf] active:scale-[.98] focus:outline-none focus:ring-2 focus:ring-[#D9A441] transition">📦 Cabazes e grandes volumes <span class="block mt-1 text-[10px] font-semibold">Toque para saber mais ↗</span></button>
+              <button type="button" onclick="abrirJanelaInformacao('entrega')" class="min-h-[88px] rounded-xl bg-[#EFF7E8] border border-[#C9E0B8] p-3 text-left text-[#287A36] hover:bg-[#e3f0d8] active:scale-[.98] focus:outline-none focus:ring-2 focus:ring-[#287A36] transition">🏠 Entrega ao domicílio <span class="block mt-1 text-[10px] font-semibold">Toque para saber mais ↗</span></button>
             </div>
 
             <a
@@ -541,7 +541,22 @@
       </div>
     </section>
 
-    <!-- Compromisso de confiança e transparência -->
+    <!-- Janelas informativas dos destaques da apresentação -->
+  <div id="modal-informacao-audenia" class="hidden fixed inset-0 z-[95] bg-slate-950/70 backdrop-blur-sm p-4 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="info-audenia-titulo" onclick="if(event.target===this)fecharJanelaInformacao()">
+    <div class="bg-[#FFFDF5] w-full max-w-lg max-h-[85vh] overflow-y-auto rounded-3xl p-5 sm:p-6 shadow-2xl border border-[#E9D89B]">
+      <div class="flex items-start justify-between gap-4">
+        <div><span class="text-xs font-black uppercase tracking-wide text-[#B58A2D]">Audenia • Informação</span><h3 id="info-audenia-titulo" class="text-xl sm:text-2xl font-black text-[#287A36] mt-1"></h3></div>
+        <button type="button" onclick="fecharJanelaInformacao()" aria-label="Fechar janela" class="shrink-0 rounded-full w-9 h-9 bg-[#F4E9C8] text-slate-800 font-black">✕</button>
+      </div>
+      <div id="info-audenia-conteudo" class="mt-4 text-sm leading-relaxed text-slate-700 space-y-3"></div>
+      <div class="mt-5 flex flex-col sm:flex-row gap-2">
+        <a id="info-audenia-acao" href="#catalogo" class="hidden text-center rounded-xl bg-[#287A36] px-4 py-3 text-white font-extrabold text-sm">Explorar catálogo</a>
+        <button type="button" onclick="fecharJanelaInformacao()" class="rounded-xl border border-[#D9A441] px-4 py-3 text-slate-800 font-bold text-sm">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Compromisso de confiança e transparência -->
     <section id="compromisso" class="space-y-6">
       <div class="max-w-3xl space-y-2">
         <span class="text-xs font-black uppercase tracking-wider text-[#D9A441]">O nosso compromisso</span>
@@ -1581,6 +1596,47 @@
       const {data,error}=await audeniaLojaDB.from('encomendas_whatsapp').select('id,codigo,dados,estado,criado_em').eq('id',id).maybeSingle();
       if(error||!data){mostrarToast('Não foi possível abrir esta encomenda.');return;}
       abrirComprovativoEncomendaPDF(data);
+    }
+
+    const CONTEUDO_JANELAS_AUDENIA = {
+      produtos: {
+        titulo: '🌾 Produtos seleccionados',
+        html: '<p>Na Audenia encontra produtos alimentares essenciais para a mesa da família, eventos e revenda.</p><p>No catálogo pode consultar os produtos disponíveis, as descrições e os preços por quilograma. Escolha o que pretende e indique a quantidade.</p>',
+        acao: 'Explorar os produtos'
+      },
+      encomenda: {
+        titulo: '🛒 Encomenda fácil',
+        html: '<ol class="list-decimal pl-5 space-y-2"><li>Explore o catálogo e escolha os produtos.</li><li>Indique as quantidades pretendidas.</li><li>Preencha os seus dados e a referência de entrega.</li><li>Consulte o resumo e finalize a encomenda.</li><li>Use o botão de partilha para enviar o comprovativo à Audenia pelo WhatsApp.</li></ol><p class="font-bold text-[#287A36]">O pedido mínimo indicado no site é de 5.000 Kz.</p>',
+        acao: 'Ir para o catálogo'
+      },
+      cabazes: {
+        titulo: '📦 Cabazes e grandes volumes',
+        html: '<p>Está a preparar um evento, a comprar para a família ou precisa de grandes quantidades para revenda?</p><p>Prepare o seu cabaz com vários produtos ou solicite um orçamento para sacos e grandes volumes. A equipa confirma consigo os produtos, as quantidades, o total e as condições antes da conclusão.</p><p>Para esclarecer quantidades especiais, contacte a Audenia pelo WhatsApp <strong>951 096 474</strong>.</p>',
+        acao: 'Ver produtos'
+      },
+      entrega: {
+        titulo: '🏠 Entrega ao domicílio',
+        html: '<p>A Audenia disponibiliza entrega ao domicílio. Ao preparar a encomenda, indique a morada e uma referência clara do local de entrega.</p><p>O site apresenta uma taxa base de entrega de <strong>1.000 Kz</strong>, acrescida do valor correspondente à distância seleccionada no formulário.</p><p>Antes de confirmar, reveja a morada, o horário e o valor da entrega. A equipa poderá confirmar consigo os detalhes pelo WhatsApp.</p>',
+        acao: 'Preparar encomenda'
+      }
+    };
+
+    function abrirJanelaInformacao(tipo) {
+      const info = CONTEUDO_JANELAS_AUDENIA[tipo];
+      if (!info) return;
+      document.getElementById('info-audenia-titulo').textContent = info.titulo;
+      document.getElementById('info-audenia-conteudo').innerHTML = info.html;
+      const acao = document.getElementById('info-audenia-acao');
+      acao.textContent = info.acao;
+      acao.href = tipo === 'entrega' || tipo === 'encomenda' || tipo === 'cabazes' ? '#catalogo' : '#catalogo';
+      acao.classList.remove('hidden');
+      document.getElementById('modal-informacao-audenia').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function fecharJanelaInformacao() {
+      document.getElementById('modal-informacao-audenia').classList.add('hidden');
+      document.body.style.overflow = '';
     }
 
     // Constantes e Regras Oficiais da Audenia — Produtos de Excelência para Degustar
