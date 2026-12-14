@@ -2384,119 +2384,90 @@
 
     async function finalizarCompraWhatsApp() {
       esconderErroCesto();
-
-      let subtotal = 0;
-      const linhasProdutos = [];
-      PRODUTOS.forEach(prod => {
-        const kg = cestoKg[prod.id] || 0;
-        if (kg > 0) {
-          const totalItem = kg * prod.precoKg;
-          subtotal += totalItem;
-          linhasProdutos.push(`• [${prod.codigo}] ${prod.nome} — ${kg} kg × ${formatarKzs(prod.precoKg)} = ${formatarKzs(totalItem)}`);
-        }
-      });
-
-      if (linhasProdutos.length === 0) {
+      const selecionados = PRODUTOS.filter(prod => Number(cestoKg[prod.id] || 0) > 0);
+      if (!selecionados.length) {
         mostrarErroCesto('Adicione pelo menos um produto ao cesto antes de finalizar.');
         return;
       }
-      if (subtotal < PEDIDO_MINIMO) {
-        mostrarErroCesto(`O pedido mínimo para entrega ao domicílio é de 5.000 Kzs. Faltam ${formatarKzs(PEDIDO_MINIMO - subtotal)}.`);
+      const subtotalEstimado = selecionados.reduce((s,prod)=>s+(Number(cestoKg[prod.id]||0)*Number(prod.precoKg||0)),0);
+      if (subtotalEstimado < PEDIDO_MINIMO) {
+        mostrarErroCesto('O pedido mínimo para entrega ao domicílio é de 5.000 Kzs.');
         return;
       }
+      const nome=(document.getElementById('cesto-nome')?.value||'').trim();
+      const telefone=(document.getElementById('cesto-telefone')?.value||'').trim();
+      const referenciaEntrega=(document.getElementById('cesto-referencia')?.value||'').trim();
+      if(!nome){mostrarErroCesto('Preencha o seu nome completo.');return;}
+      if(!telefone){mostrarErroCesto('Preencha o seu telefone ou WhatsApp.');return;}
+      if(referenciaEntrega.length<5){mostrarErroCesto('Preencha o bairro/rua e um ponto de referência obrigatório.');return;}
 
-      const nome = (document.getElementById('cesto-nome')?.value || '').trim();
-      const telefone = (document.getElementById('cesto-telefone')?.value || '').trim();
-      const referenciaEntrega = (document.getElementById('cesto-referencia')?.value || '').trim();
-      if (!nome) { mostrarErroCesto('Preencha o seu nome completo.'); return; }
-      if (!telefone) { mostrarErroCesto('Preencha o seu telefone ou WhatsApp.'); return; }
-      if (!referenciaEntrega || referenciaEntrega.length < 5) {
-        mostrarErroCesto('Preencha o bairro/rua e um ponto de referência obrigatório.');
-        return;
-      }
-
-      const distSelect = document.getElementById('cesto-distancia');
-      const extraDist = Number(distSelect?.value || 0);
-      const taxa = TAXA_BASE + extraDist;
-      const horario = document.getElementById('cesto-horario')?.value || 'Manhã (08:00–12:00)';
-      const pagamento = document.getElementById('cesto-pagamento')?.value || 'Pagamento em Casa';
-      const linhasGps = gpsCoords
-        ? [`• GPS: Lat ${gpsCoords.lat}, Lng ${gpsCoords.lng}`, `• Mapa: ${gpsCoords.mapsUrl}`]
-        : ['• GPS: Não capturado'];
-
-      // A confirmação fica no separador actual; o cliente escolhe PDF ou WhatsApp.
-      const botaoFinalizar = document.querySelector('[onclick="finalizarCompraWhatsApp()"]');
-      if (botaoFinalizar) { botaoFinalizar.disabled = true; botaoFinalizar.textContent = 'A preparar encomenda...'; }
+      const horario=document.getElementById('cesto-horario')?.value||'Manhã (08:00–12:00)';
+      const pagamento=document.getElementById('cesto-pagamento')?.value||'Pagamento em Casa';
+      const observacoes=gpsCoords
+        ? 'GPS: '+gpsCoords.lat+', '+gpsCoords.lng+' — '+gpsCoords.mapsUrl
+        : 'GPS não capturado. Percurso e taxa final de entrega sujeitos a confirmação pela Audenia.';
+      const botaoFinalizar=document.querySelector('[onclick="finalizarCompraWhatsApp()"]');
+      if(botaoFinalizar){botaoFinalizar.disabled=true;botaoFinalizar.textContent='A registar encomenda...';}
 
       try {
-        // Nesta fase o pedido é preparado localmente e enviado pelo WhatsApp.
-        // Não fingimos registo na base de dados: a gravação online será activada
-        // quando o endpoint seguro de encomendas estiver implementado.
-        const referenciaPedido = 'AUD-' + Date.now().toString().slice(-8);
-        const totalGeral = subtotal + taxa;
-        ultimaEncomendaPDFCliente = {
-          codigo: referenciaPedido,
-          criado_em: new Date().toISOString(),
-          dados: {
-            nome, telefone, endereco: referenciaEntrega, horario, pagamento,
-            observacoes: gpsCoords ? `GPS: ${gpsCoords.lat}, ${gpsCoords.lng} — ${gpsCoords.mapsUrl}` : 'GPS não capturado',
-            subtotal, entrega: taxa, total: totalGeral,
-            produtos: PRODUTOS.filter(prod => Number(cestoKg[prod.id] || 0) > 0).map(prod => {
-              const quantidade = Number(cestoKg[prod.id] || 0);
-              return { nome: prod.nome, quantidade, precoKg: prod.precoKg, subtotal: quantidade * prod.precoKg, imagemUrl: prod.imagemUrl };
-            })
-          }
-        };
-        const mensagem = [
-          '🛒 *NOVA ENCOMENDA — AUDENIA (Produtos de Excelência para Degustar)*',
-          `🔎 *Referência provisória:* ${referenciaPedido}`,
-          '📦 *Estado:* Aguarda confirmação da Audenia pelo WhatsApp',
-          '',
-          '*Produtos:*',
-          ...linhasProdutos,
-          '',
-          `*Subtotal Produtos:* ${formatarKzs(subtotal)}`,
-          `*Taxa base provisória:* ${formatarKzs(TAXA_BASE)}`,
-          `*Percurso:* ${ORIGEM_ENTREGAS} → destino do cliente (a confirmar pela equipa)`,
-          `*Regra de entrega:* ${formatarKzs(TAXA_BASE)} + ${formatarKzs(TAXA_POR_KM)} por km de rota rodoviária confirmada`,
-          `*Valor de entrega incluído neste cálculo:* ${formatarKzs(taxa)} (apenas taxa base; percurso ainda não calculado)`,
-          `*TOTAL PROVISÓRIO:* ${formatarKzs(totalGeral)}`,
-          `*Janela de Horário:* ${horario}`,
-          `*Forma de Pagamento:* ${pagamento}`,
-          '',
-          '*Entrega e Cliente:*',
-          `• Nome: ${nome}`,
-          `• Telefone/WhatsApp: ${telefone}`,
-          `• Bairro/Rua & Ponto de Referência: ${referenciaEntrega}`,
-          ...linhasGps,
-          '',
-          '⚠️ Este pedido ainda não foi gravado no painel online. Aguarda confirmação da Audenia.',
-          '',
-          `WhatsApp: 951 096 474 | Express: 929 389 415 | IBAN: ${IBAN_NUM} | FB: ${FACEBOOK_NOME}`
-        ].join('\\n');
-        const waUrl = `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(mensagem)}`;
-        ultimaMensagem = mensagem;
-        guardarNoHistorico({
-          id: referenciaPedido,
-          estadoLocal: 'Preparado neste dispositivo — aguarda confirmação pelo WhatsApp',
-          data: new Date().toLocaleString('pt-PT'),
-          cliente: nome,
-          telefone,
-          total: totalGeral,
-          itens: { ...cestoKg },
-          mensagem,
-          waUrl
+        if(!audeniaLojaDB) throw new Error('A ligação segura à loja não está disponível. Tente novamente.');
+        const itens=selecionados.map(prod=>({sku:prod.codigo,quantidade:Number(cestoKg[prod.id]||0)}));
+        const {data,error}=await audeniaLojaDB.rpc('criar_encomenda_publica',{
+          p_nome:nome,p_telefone:telefone,p_endereco:referenciaEntrega,
+          p_horario:horario,p_pagamento:pagamento,p_observacoes:observacoes,p_itens:itens
         });
-        // Primeiro mostra a confirmação e disponibiliza o PDF na página original.
-        // Só depois encaminha o separador preparado para o WhatsApp, evitando que
-        // a mudança de aplicação aconteça antes de o cliente ver as opções.
-        abrirModalConfirmacao(mensagem, waUrl, 'Pedido preparado — ' + referenciaPedido);
-        mostrarToast('Pedido preparado. Pode gerar o PDF ou enviar pelo WhatsApp.');
-        // Não mudar de aplicação automaticamente: manter a confirmação visível.
-            } catch (erro) {
-        mostrarErroCesto(erro.message || 'Falha ao preparar a encomenda. Tente novamente.');
+        if(error) throw error;
+        if(!data?.codigo||!data?.token||!Array.isArray(data.produtos)) throw new Error('O servidor não devolveu os dados completos da encomenda.');
+
+        const trackingUrl=new URL('./acompanhar.html',window.location.href);
+        trackingUrl.searchParams.set('ref',data.codigo);
+        trackingUrl.searchParams.set('token',data.token);
+        const produtosPDF=data.produtos.map(p=>({
+          nome:p.nome,quantidade:Number(p.quantidade),precoKg:Number(p.precoKg),
+          subtotal:Number(p.subtotal),imagemUrl:p.imagemUrl||''
+        }));
+        const linhasProdutos=produtosPDF.map(p=>'• '+p.nome+' — '+p.quantidade+' kg × '+formatarKzs(p.precoKg)+' = '+formatarKzs(p.subtotal));
+        ultimaEncomendaPDFCliente={
+          codigo:data.codigo,criado_em:new Date().toISOString(),
+          dados:{nome,telefone,endereco:referenciaEntrega,horario,pagamento,observacoes,
+            subtotal:Number(data.subtotal),entrega:Number(data.entrega),total:Number(data.total),
+            produtos:produtosPDF,trackingUrl:trackingUrl.toString()}
+        };
+        const mensagem=[
+          '🛒 *NOVA ENCOMENDA REGISTADA — AUDENIA*',
+          '🔎 *Referência:* '+data.codigo,
+          '📦 *Estado:* Pendente de confirmação',
+          '',
+          '*Produtos:*',...linhasProdutos,'',
+          '*Subtotal:* '+formatarKzs(data.subtotal),
+          '*Taxa base de entrega:* '+formatarKzs(data.entrega),
+          '*TOTAL REGISTADO:* '+formatarKzs(data.total),
+          '*Percurso:* '+ORIGEM_ENTREGAS+' → destino do cliente (a confirmar)',
+          '*Horário:* '+horario,
+          '*Pagamento:* '+pagamento,
+          '',
+          '*Cliente:* '+nome,
+          '*Telefone:* '+telefone,
+          '*Morada:* '+referenciaEntrega,
+          '*Observações:* '+observacoes,
+          '',
+          '*Acompanhamento privado do cliente:* '+trackingUrl.toString(),
+          '',
+          'WhatsApp Audenia: 951 096 474'
+        ].join('\n');
+        const waUrl='https://wa.me/'+WHATSAPP_NUM+'?text='+encodeURIComponent(mensagem);
+        ultimaMensagem=mensagem;
+        guardarNoHistorico({
+          id:data.codigo,estadoLocal:'Registada online — pendente de confirmação',
+          data:new Date().toLocaleString('pt-PT'),cliente:nome,telefone,total:Number(data.total),
+          itens:{...cestoKg},mensagem,waUrl,trackingUrl:trackingUrl.toString()
+        });
+        abrirModalConfirmacao(mensagem,waUrl,'Encomenda registada — '+data.codigo);
+        mostrarToast('Encomenda registada online. Pode gerar o PDF ou enviar os dados pelo WhatsApp.');
+      } catch(erro) {
+        mostrarErroCesto(erro.message||'Falha ao registar a encomenda. Tente novamente.');
       } finally {
-        if (botaoFinalizar) { botaoFinalizar.disabled = false; botaoFinalizar.textContent = 'Finalizar pelo WhatsApp'; }
+        if(botaoFinalizar){botaoFinalizar.disabled=false;botaoFinalizar.textContent='Finalizar pelo WhatsApp';}
       }
     }
 
