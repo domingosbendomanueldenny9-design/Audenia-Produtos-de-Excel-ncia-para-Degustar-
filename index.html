@@ -1623,7 +1623,7 @@
     const PEDIDO_MINIMO = 5000;
     const TAXA_BASE = 1000;
     const TAXA_POR_KM = 200;
-    const ORIGEM_ENTREGAS = 'Mercado Papá Simão, primeira Rua do Seis, Mulenvos, Luanda';
+    const ORIGEM_ENTREGAS = 'Mercado Papá Simão, Mulenvos, Luanda';
     const STORAGE_HISTORICO = 'audenia_historico_pedidos_v3';
     const STORAGE_CHECKLIST = 'audenia_checklist_equipa_v2';
     const STORAGE_CESTO = 'audenia_cesto_v1';
@@ -2443,7 +2443,6 @@
 
       const distSelect = document.getElementById('cesto-distancia');
       const extraDist = Number(distSelect?.value || 0);
-      const distLabel = distSelect?.options[distSelect.selectedIndex]?.text || 'Rota a confirmar';
       const taxa = TAXA_BASE + extraDist;
       const horario = document.getElementById('cesto-horario')?.value || 'Manhã (08:00–12:00)';
       const pagamento = document.getElementById('cesto-pagamento')?.value || 'Pagamento em Casa';
@@ -2453,7 +2452,7 @@
 
       // A confirmação fica no separador actual; o cliente escolhe PDF ou WhatsApp.
       const botaoFinalizar = document.querySelector('[onclick="finalizarCompraWhatsApp()"]');
-      if (botaoFinalizar) { botaoFinalizar.disabled = true; botaoFinalizar.textContent = 'A registar encomenda...'; }
+      if (botaoFinalizar) { botaoFinalizar.disabled = true; botaoFinalizar.textContent = 'A preparar encomenda...'; }
 
       try {
         // Nesta fase o pedido é preparado localmente e enviado pelo WhatsApp.
@@ -2521,7 +2520,7 @@
         mostrarToast('Pedido preparado. Pode gerar o PDF ou enviar pelo WhatsApp.');
         // Não mudar de aplicação automaticamente: manter a confirmação visível.
             } catch (erro) {
-        mostrarErroCesto(erro.message || 'Falha ao registar a encomenda. Tente novamente.');
+        mostrarErroCesto(erro.message || 'Falha ao preparar a encomenda. Tente novamente.');
       } finally {
         if (botaoFinalizar) { botaoFinalizar.disabled = false; botaoFinalizar.textContent = 'Finalizar pelo WhatsApp'; }
       }
