@@ -2879,6 +2879,18 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    // Fecha o menu ao tocar fora dele, escolher uma opção ou premir Escape.
+    document.addEventListener('click', event => {
+      const menu = document.querySelector('.audenia-menu-dropdown');
+      if (!menu || !menu.hasAttribute('open')) return;
+      if (!menu.contains(event.target) || event.target.closest('.audenia-menu-content a, .audenia-menu-content button')) {
+        menu.removeAttribute('open');
+      }
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') document.querySelector('.audenia-menu-dropdown')?.removeAttribute('open');
+    });
+
     document.addEventListener('click', event => {
       const link = event.target.closest('a[href^="#"]');
       if (!link) return;
