@@ -1162,16 +1162,16 @@
       </div>
 
       <p class="text-sm sm:text-base text-slate-600">
-        A sua encomenda foi registada. Use o botão abaixo para preparar o comprovativo PDF e partilhar o documento com os dados da encomenda pelo WhatsApp da Audenia.
+        A sua encomenda foi registada. Use o botão abaixo para preparar o imagem digitalizada da encomenda e partilhar o documento com os dados pelo WhatsApp da Audenia.
       </p>
 
       <pre id="confirmacao-texto" class="hidden" aria-hidden="true"></pre>
 
       <div class="grid grid-cols-1 gap-3 pt-2">
         <button id="confirmacao-pdf-btn" type="button" onclick="gerarPDFEEnviarWhatsApp()" class="hidden w-full py-4 px-4 rounded-xl bg-[#D9A441] hover:bg-[#c99531] text-[#17451F] font-black text-sm sm:text-base">
-          📲 Gerar PDF e partilhar com Audenia no WhatsApp
+          📲 Gerar imagem e enviar para o WhatsApp da Audenia
         </button>
-        <p class="text-xs text-slate-500 text-center">Toque uma vez para gerar o PDF e novamente no mesmo botão para abrir a partilha do iPhone. Escolha WhatsApp e confirme o envio para 951 096 474.</p>
+        <p class="text-xs text-slate-500 text-center">Toque uma vez para gerar a imagem e novamente no mesmo botão para abrir a partilha do iPhone. Escolha WhatsApp e confirme o envio para 951 096 474.</p>
       </div>
     </div>
   </div>
@@ -2566,24 +2566,20 @@
     async function gerarPDFEEnviarWhatsApp() {
       const pedido = ultimaEncomendaPDFCliente;
       if (!pedido || !pedido.dados) {
-        mostrarToast('Não há uma encomenda registada para gerar o PDF.');
+        mostrarToast('Não há uma encomenda registada para gerar a imagem.');
         return;
       }
-
       const botao = document.getElementById('confirmacao-pdf-btn');
       const d = pedido.dados;
       const mensagem = [
-        'Olá Audenia! Segue o comprovativo da minha encomenda.',
+        'Olá Audenia! Segue a imagem digitalizada da minha encomenda.',
         'Referência: ' + pedido.codigo,
         'Cliente: ' + (d.nome || ''),
         'Telefone: ' + (d.telefone || ''),
-        'Morada: ' + (d.endereco || ''),
-        'Produtos: ' + (d.produtos || []).map(p => p.nome + ' (' + p.quantidade + ' kg)').join(', '),
         'Total: ' + Number(d.total || 0).toLocaleString('pt-AO') + ' Kz'
-      ].join('\\n');
+      ].join('\n');
 
-      // Segunda etapa: partilhar o ficheiro já preparado. A chamada ocorre
-      // directamente no toque do utilizador, sem qualquer operação anterior.
+      // O segundo toque chama navigator.share directamente, mantendo a autorização do Safari.
       if (pdfAguardandoPartilha) {
         if (navigator.share && navigator.canShare && navigator.canShare({ files: [pdfAguardandoPartilha] })) {
           try {
@@ -2594,91 +2590,67 @@
             });
             if (botao) { botao.disabled = true; botao.textContent = '⏳ A abrir partilha…'; }
             await partilha;
-            mostrarToast('Partilha aberta. Escolha WhatsApp, confirme Audenia e toque em Enviar.');
+            mostrarToast('Partilha aberta. Escolha WhatsApp, seleccione Audenia e toque em Enviar.');
             pdfAguardandoPartilha = null;
-            if (botao) { botao.disabled = false; botao.textContent = '✅ PDF partilhado — encomenda ' + pedido.codigo; }
+            if (botao) { botao.disabled = false; botao.textContent = '✅ Imagem partilhada — encomenda ' + pedido.codigo; }
           } catch (erro) {
-            if (botao) { botao.disabled = false; botao.textContent = '📲 Tentar partilhar PDF com Audenia'; }
-            if (erro && erro.name === 'AbortError') {
-              mostrarToast('Partilha cancelada. O PDF continua preparado; toque novamente para tentar.');
-            } else {
-              mostrarToast('Não foi possível abrir a partilha: ' + (erro.message || 'tente novamente.'));
-            }
+            if (botao) { botao.disabled = false; botao.textContent = '📲 Partilhar imagem da encomenda'; }
+            mostrarToast(erro && erro.name === 'AbortError' ? 'Partilha cancelada. A imagem continua preparada; toque novamente.' : 'Não foi possível abrir a partilha: ' + (erro.message || 'tente novamente.'));
           }
           return;
         }
-
-        // Alternativa para navegadores sem partilha de ficheiros.
-        const urlPdf = URL.createObjectURL(pdfAguardandoPartilha);
+        const urlImagem = URL.createObjectURL(pdfAguardandoPartilha);
         const link = document.createElement('a');
-        link.href = urlPdf;
+        link.href = urlImagem;
         link.download = pdfNomeAguardandoPartilha;
         document.body.appendChild(link);
         link.click();
         link.remove();
-        setTimeout(() => URL.revokeObjectURL(urlPdf), 60000);
+        setTimeout(() => URL.revokeObjectURL(urlImagem), 60000);
         window.location.href = 'https://wa.me/' + WHATSAPP_NUM + '?text=' + encodeURIComponent(pdfMensagemAguardandoPartilha);
-        mostrarToast('PDF descarregado. No WhatsApp, anexe o ficheiro antes de enviar.');
+        mostrarToast('Imagem guardada. No WhatsApp, anexe a imagem antes de enviar.');
         return;
       }
 
-      if (botao) { botao.disabled = true; botao.textContent = '⏳ A gerar PDF…'; }
-
-      const produtosHtml = (d.produtos || []).map(p =>
-        '<tr><td>' + escaparHtml(p.nome) + '</td><td>' + Number(p.quantidade) + ' kg</td><td>' +
-        Number(p.subtotal).toLocaleString('pt-AO') + ' Kz</td></tr>'
+      if (botao) { botao.disabled = true; botao.textContent = '⏳ A preparar imagem…'; }
+      const linhasProdutos = (d.produtos || []).map(p =>
+        '<tr><td style="padding:12px;border-bottom:1px solid #dce6dc">' + escaparHtml(p.nome) + '</td><td style="padding:12px;text-align:center;border-bottom:1px solid #dce6dc">' + Number(p.quantidade) + ' kg</td><td style="padding:12px;text-align:right;border-bottom:1px solid #dce6dc">' + Number(p.subtotal || 0).toLocaleString('pt-AO') + ' Kz</td></tr>'
       ).join('');
 
       const area = document.createElement('div');
-      // O conteúdo fica dentro da área visível do navegador durante a captura.
-      // Colocá-lo a -10000px fazia o html2canvas produzir páginas brancas no iPhone.
-      area.style.cssText = 'position:fixed;left:0;top:0;width:760px;max-width:100vw;box-sizing:border-box;background:#fff;padding:28px;color:#233128;font:14px Arial,sans-serif;z-index:2147483000;overflow:visible';
+      area.style.cssText = 'position:fixed;left:0;top:0;width:760px;box-sizing:border-box;background:#fff;padding:36px;color:#243528;font:16px Arial,sans-serif;z-index:2147483000;overflow:visible';
       area.innerHTML =
-        '<div style="background:#287A36;color:white;padding:18px;border-radius:10px"><h1>AUDENIA</h1><b>COMPROVATIVO DE ENCOMENDA</b><p>Produtos de Excelência para Degustar</p></div>' +
-        '<p><b>Referência:</b> ' + escaparHtml(pedido.codigo) + '<br><b>Data:</b> ' + new Date(pedido.criado_em).toLocaleString('pt-AO') + '</p>' +
-        '<h2>Produtos</h2><table style="width:100%;border-collapse:collapse" border="1" cellpadding="9"><tr><th>Produto</th><th>Quantidade</th><th>Subtotal</th></tr>' + produtosHtml + '</table>' +
-        '<h2>Dados do cliente</h2><p><b>Nome:</b> ' + escaparHtml(d.nome) + '<br><b>Telefone:</b> ' + escaparHtml(d.telefone) +
-        '<br><b>Morada:</b> ' + escaparHtml(d.endereco) + '<br><b>Horário:</b> ' + escaparHtml(d.horario) +
-        '<br><b>Pagamento:</b> ' + escaparHtml(d.pagamento) + '<br><b>Observações:</b> ' + escaparHtml(d.observacoes || 'Nenhuma') + '</p>' +
-        '<hr><p>Subtotal: ' + Number(d.subtotal).toLocaleString('pt-AO') + ' Kz<br>Entrega: ' + Number(d.entrega).toLocaleString('pt-AO') +
-        ' Kz</p><h2 style="color:#287A36">TOTAL: ' + Number(d.total).toLocaleString('pt-AO') + ' Kz</h2><p>WhatsApp Audenia: 951 096 474</p>';
+        '<div style="background:#287A36;color:#fff;padding:26px;border-radius:14px;text-align:center"><div style="font-size:34px;font-weight:900;letter-spacing:3px">AUDENIA</div><div style="font-size:16px;font-weight:bold;margin-top:8px">COMPROVATIVO DE ENCOMENDA</div><div style="font-size:13px;margin-top:5px">Produtos de Excelência para Degustar</div></div>' +
+        '<div style="margin:24px 0;padding:16px;background:#f2f7ef;border-radius:10px"><b>Referência:</b> ' + escaparHtml(pedido.codigo) + '<br><b>Data:</b> ' + new Date(pedido.criado_em).toLocaleString('pt-AO') + '</div>' +
+        '<h2 style="color:#287A36;font-size:20px">Produtos encomendados</h2><table style="width:100%;border-collapse:collapse;margin-top:12px"><thead><tr style="background:#eaf2e6"><th style="padding:12px;text-align:left">Produto</th><th style="padding:12px">Quantidade</th><th style="padding:12px;text-align:right">Subtotal</th></tr></thead><tbody>' + linhasProdutos + '</tbody></table>' +
+        '<h2 style="color:#287A36;font-size:20px;margin-top:26px">Dados do cliente</h2><div style="line-height:2;padding:16px;border:1px solid #dce6dc;border-radius:10px"><b>Nome:</b> ' + escaparHtml(d.nome || '') + '<br><b>Telefone:</b> ' + escaparHtml(d.telefone || '') + '<br><b>Morada:</b> ' + escaparHtml(d.endereco || '') + '<br><b>Horário:</b> ' + escaparHtml(d.horario || '') + '<br><b>Pagamento:</b> ' + escaparHtml(d.pagamento || '') + '<br><b>Observações:</b> ' + escaparHtml(d.observacoes || 'Nenhuma') + '</div>' +
+        '<div style="margin-top:24px;padding:20px;background:#f2f7ef;border-radius:12px;text-align:right;line-height:2">Subtotal: ' + Number(d.subtotal || 0).toLocaleString('pt-AO') + ' Kz<br>Entrega: ' + Number(d.entrega || 0).toLocaleString('pt-AO') + ' Kz<div style="font-size:25px;font-weight:900;color:#287A36;margin-top:8px">TOTAL: ' + Number(d.total || 0).toLocaleString('pt-AO') + ' Kz</div></div><p style="text-align:center;color:#64756a;margin-top:24px">Audenia • WhatsApp: 951 096 474</p>';
 
       document.body.appendChild(area);
       try {
-        if (typeof html2pdf === 'undefined') {
+        if (typeof html2canvas === 'undefined') {
           await new Promise((resolve, reject) => {
             const script = document.createElement('script');
-            script.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';
+            script.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
             script.onload = resolve;
-            script.onerror = () => reject(new Error('Não foi possível carregar o gerador de PDF. Verifique a internet.'));
+            script.onerror = () => reject(new Error('Não foi possível carregar o gerador de imagem. Verifique a internet.'));
             document.head.appendChild(script);
           });
         }
-
         await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-        const blob = await html2pdf().set({
-          margin: 10,
-          image: { type: 'jpeg', quality: 0.96 },
-          html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', scrollX: 0, scrollY: 0 },
-          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-        }).from(area).toPdf().get('pdf').then(pdf => pdf.output('blob'));
-
+        const canvas = await html2canvas(area, {scale: 2, backgroundColor: '#ffffff', useCORS: true, logging: false, width: 760, windowWidth: 760});
+        const blob = await new Promise((resolve, reject) => canvas.toBlob(b => b ? resolve(b) : reject(new Error('Não foi possível criar a imagem.')), 'image/png'));
         area.remove();
-        if (!blob || blob.size < 1000) throw new Error('O PDF foi criado vazio. Tente novamente.');
-
-        pdfNomeAguardandoPartilha = 'Encomenda-Audenia-' + pedido.codigo + '.pdf';
-        pdfAguardandoPartilha = new File([blob], pdfNomeAguardandoPartilha, { type: 'application/pdf' });
+        if (!blob || blob.size < 10000) throw new Error('A imagem foi criada vazia ou incompleta. Tente novamente.');
+        pdfNomeAguardandoPartilha = 'Encomenda-Audenia-' + pedido.codigo + '.png';
+        pdfAguardandoPartilha = new File([blob], pdfNomeAguardandoPartilha, {type:'image/png'});
         pdfMensagemAguardandoPartilha = mensagem;
-
-        if (botao) {
-          botao.disabled = false;
-          botao.textContent = '📲 Partilhar PDF com Audenia';
-        }
-        mostrarToast('PDF preparado. Toque novamente no mesmo botão para abrir a partilha e escolher WhatsApp.');
+        if (botao) { botao.disabled = false; botao.textContent = '📲 Partilhar imagem da encomenda'; }
+        mostrarToast('Imagem da encomenda preparada. Toque novamente no mesmo botão para partilhar pelo WhatsApp.');
       } catch (erro) {
         area.remove();
-        if (botao) { botao.disabled = false; botao.textContent = '📄📲 Gerar PDF e enviar para o WhatsApp da Audenia'; }
-        mostrarToast('Falha ao gerar o PDF: ' + (erro.message || 'tente novamente.'));
+        if (botao) { botao.disabled = false; botao.textContent = '📲 Gerar imagem e enviar para o WhatsApp da Audenia'; }
+        mostrarToast('Falha ao gerar a imagem: ' + (erro.message || 'tente novamente.'));
       }
     }
 
