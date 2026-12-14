@@ -1153,8 +1153,8 @@
       <pre id="confirmacao-texto" class="hidden" aria-hidden="true"></pre>
 
       <div class="grid grid-cols-1 gap-3 pt-2">
-        <button id="confirmacao-pdf-btn" type="button" onclick="gerarPDFEncomendaCliente()" class="hidden w-full py-4 px-4 rounded-xl bg-[#D9A441] hover:bg-[#c99531] text-[#17451F] font-black text-sm sm:text-base">
-          📄📲 Gerar PDF e enviar para o WhatsApp da Audenia
+        <button id="confirmacao-pdf-btn" type="button" onclick="enviarEncomendaWhatsApp()" class="hidden w-full py-4 px-4 rounded-xl bg-[#D9A441] hover:bg-[#c99531] text-[#17451F] font-black text-sm sm:text-base">
+          📲 Enviar encomenda para o WhatsApp da Audenia
         </button>
       </div>
     </div>
@@ -2501,6 +2501,36 @@
       window.open(waUrl, '_blank', 'noopener,noreferrer');
       abrirModalConfirmacao(mensagem, waUrl, 'Orçamento Preparado — 951 096 474');
       mostrarToast('Orçamento preparado. Confirme o envio no WhatsApp.');
+    }
+
+    function enviarEncomendaWhatsApp() {
+      const pedido = ultimaEncomendaPDFCliente;
+      if (!pedido || !pedido.dados) {
+        mostrarToast('Não há uma encomenda registada para enviar.');
+        return;
+      }
+      const d = pedido.dados;
+      const produtos = (d.produtos || []).map(p =>
+        '• ' + p.nome + ' — ' + p.quantidade + ' kg = ' + Number(p.subtotal).toLocaleString('pt-AO') + ' Kz'
+      ).join('\\n');
+      const mensagem = [
+        'Olá Audenia! Segue a minha encomenda.',
+        'Referência: ' + pedido.codigo,
+        'Cliente: ' + (d.nome || ''),
+        'Telefone: ' + (d.telefone || ''),
+        'Morada: ' + (d.endereco || ''),
+        'Horário: ' + (d.horario || ''),
+        'Pagamento: ' + (d.pagamento || ''),
+        'Produtos:',
+        produtos,
+        'Subtotal: ' + Number(d.subtotal || 0).toLocaleString('pt-AO') + ' Kz',
+        'Entrega: ' + Number(d.entrega || 0).toLocaleString('pt-AO') + ' Kz',
+        'Total provisório: ' + Number(d.total || 0).toLocaleString('pt-AO') + ' Kz',
+        'Observações: ' + (d.observacoes || 'Nenhuma'),
+        'Aguardo a confirmação. Obrigado!'
+      ].join('\\n');
+      const url = 'https://wa.me/' + WHATSAPP_NUM + '?text=' + encodeURIComponent(mensagem);
+      window.location.href = url;
     }
 
     function abrirModalConfirmacao(mensagem, waUrl, titulo = 'Notificação Gerada — 951 096 474') {
