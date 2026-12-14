@@ -1192,6 +1192,9 @@
         <a id="confirmacao-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="py-2 px-3.5 rounded-xl bg-[#287A36] hover:bg-[#226B31] text-white font-bold text-xs sm:text-sm text-center">
           📲 Abrir WhatsApp 951 096 474
         </a>
+        <button id="confirmacao-pdf-btn" type="button" onclick="gerarPDFEncomendaCliente()" class="hidden py-2 px-3.5 rounded-xl bg-[#D9A441] text-[#17451F] font-black text-xs sm:text-sm">
+          📄 Gerar PDF da Encomenda
+        </button>
       </div>
     </div>
   </div>
@@ -1806,6 +1809,7 @@
     let cestoKg = {};
     let gpsCoords = null;
     let ultimaMensagem = '';
+    let ultimaEncomendaPDFCliente = null;
     let estadoChecklist = {};
 
     // Recupera apenas quantidades válidas de produtos conhecidos neste dispositivo.
@@ -2458,6 +2462,19 @@
         // quando o endpoint seguro de encomendas estiver implementado.
         const referenciaPedido = 'AUD-' + Date.now().toString().slice(-8);
         const totalGeral = subtotal + taxa;
+        ultimaEncomendaPDFCliente = {
+          codigo: referenciaPedido,
+          criado_em: new Date().toISOString(),
+          dados: {
+            nome, telefone, endereco: referenciaEntrega, horario, pagamento,
+            observacoes: gpsCoords ? `GPS: ${gpsCoords.lat}, ${gpsCoords.lng} — ${gpsCoords.mapsUrl}` : 'GPS não capturado',
+            subtotal, entrega: taxa, total: totalGeral,
+            produtos: PRODUTOS.filter(prod => Number(cestoKg[prod.id] || 0) > 0).map(prod => {
+              const quantidade = Number(cestoKg[prod.id] || 0);
+              return { nome: prod.nome, quantidade, precoKg: prod.precoKg, subtotal: quantidade * prod.precoKg, imagemUrl: prod.imagemUrl };
+            })
+          }
+        };
         const mensagem = [
           '🛒 *NOVA ENCOMENDA — AUDENIA (Produtos de Excelência para Degustar)*',
           `🔎 *Referência provisória:* ${referenciaPedido}`,
@@ -2554,11 +2571,27 @@
       document.getElementById('confirmacao-texto').textContent = mensagem;
       const linkEl = document.getElementById('confirmacao-wa-link');
       if (linkEl) linkEl.href = waUrl;
+      const botaoPDF = document.getElementById('confirmacao-pdf-btn');
+      if (botaoPDF) botaoPDF.classList.toggle('hidden', !ultimaEncomendaPDFCliente);
       document.getElementById('modal-confirmacao')?.classList.remove('hidden');
     }
 
     function fecharModalConfirmacao() {
       document.getElementById('modal-confirmacao')?.classList.add('hidden');
+    }
+
+    // Abre uma página de impressão a partir de um clique directo do utilizador.
+    // No Safari do iPhone, a opção Partilhar permite guardar o documento como PDF.
+    function gerarPDFEncomendaCliente() {
+      const pedido = ultimaEncomendaPDFCliente;
+      if (!pedido) { mostrarToast('Não existe uma encomenda preparada para gerar PDF.'); return; }
+      const janela = window.open('', '_blank');
+      if (!janela) { mostrarToast('O Safari bloqueou a janela. Permita pop-ups e tente novamente.'); return; }
+      const dados = pedido.dados;
+      const logo = new URL('assets/audenia-logo.jpg', document.baseURI).href;
+      const linhas = dados.produtos.map(p => '<tr><td><img src="' + escaparHtml(p.imagemUrl || '') + '" style="width:64px;height:52px;object-fit:cover;border-radius:6px" onerror="this.style.display=\'none\'"></td><td><b>' + escaparHtml(p.nome) + '</b><br>' + p.quantidade + ' kg × ' + Number(p.precoKg).toLocaleString('pt-AO') + ' Kz/kg</td><td style="text-align:right">' + Number(p.subtotal).toLocaleString('pt-AO') + ' Kz</td></tr>').join('');
+      const html = '<!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Comprovativo ' + escaparHtml(pedido.codigo) + '</title><style>body{font:14px Arial,sans-serif;color:#233128;max-width:800px;margin:20px auto;padding:16px}header{background:#287A36;color:white;padding:16px;border-radius:12px;display:flex;gap:14px;align-items:center}header img{width:68px;height:68px;object-fit:contain;background:white;border-radius:8px}h1{font-size:21px;margin:0}h2{color:#287A36;margin:22px 0 8px}table{width:100%;border-collapse:collapse}td{padding:9px 5px;border-bottom:1px solid #ddd;vertical-align:middle}.total{font-size:21px;font-weight:bold;color:#287A36}.nota{font-size:12px;color:#666}button{display:block;width:100%;padding:14px;margin:18px 0;background:#D9A441;color:#17451F;border:0;border-radius:9px;font-weight:bold;font-size:16px}@media print{button{display:none}body{margin:0;padding:8mm}}</style></head><body><header><img src="' + logo + '"><div><h1>AUDENIA</h1><p>Produtos de Excelência para Degustar</p><b>COMPROVATIVO DE ENCOMENDA</b></div></header><p><b>Referência:</b> ' + escaparHtml(pedido.codigo) + '<br><b>Data:</b> ' + new Date(pedido.criado_em).toLocaleString('pt-AO') + '</p><h2>Produtos</h2><table>' + linhas + '</table><h2>Cliente e entrega</h2><p><b>Nome:</b> ' + escaparHtml(dados.nome) + '<br><b>Telefone:</b> ' + escaparHtml(dados.telefone) + '<br><b>Morada:</b> ' + escaparHtml(dados.endereco) + '<br><b>Horário:</b> ' + escaparHtml(dados.horario) + '<br><b>Pagamento:</b> ' + escaparHtml(dados.pagamento) + '<br><b>Observações:</b> ' + escaparHtml(dados.observacoes) + '</p><hr><p>Subtotal: ' + Number(dados.subtotal).toLocaleString('pt-AO') + ' Kz<br>Entrega provisória: ' + Number(dados.entrega).toLocaleString('pt-AO') + ' Kz</p><p class="total">TOTAL PROVISÓRIO: ' + Number(dados.total).toLocaleString('pt-AO') + ' Kz</p><p class="nota">A taxa de entrega e o total final dependem da confirmação da rota pela equipa Audenia.</p><button onclick="window.print()">Imprimir / Guardar como PDF</button><script>window.onload=function(){setTimeout(function(){window.print()},700)};<\/script></body></html>';
+      janela.document.open(); janela.document.write(html); janela.document.close();
     }
 
     function abrirModalProduto(id) {
