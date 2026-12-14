@@ -12,31 +12,25 @@
 <form id="track-form" class="space-y-4">
 <label class="block text-sm font-bold">Referência da encomenda<input id="ref" required placeholder="AUD-XXXXXXXXXX" class="mt-1 w-full border border-slate-300 rounded-xl p-3 font-mono uppercase"></label>
 <label class="block text-sm font-bold">Código privado de acompanhamento<input id="token" required placeholder="Código recebido no WhatsApp" class="mt-1 w-full border border-slate-300 rounded-xl p-3 font-mono"></label>
-<button id="submit" class="w-full bg-[#14532d] hover:bg-green-800 text-white font-black rounded-xl p-3">Consultar estado</button>
+<button id="submit" disabled class="w-full bg-slate-400 text-white font-black rounded-xl p-3 cursor-not-allowed">Acompanhamento em preparação</button>
 </form>
-<div id="result" class="hidden mt-5 rounded-xl border border-emerald-200 bg-emerald-50 p-4" aria-live="polite"></div>
+<div class="mt-5 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950" role="status">
+<strong>Acompanhamento online em preparação.</strong>
+<p class="mt-2">Estamos a ligar esta página ao sistema seguro de encomendas da Audenia. Para confirmar o estado de um pedido, fale connosco pelo WhatsApp. Não introduza nem partilhe aqui códigos privados enquanto a ligação não estiver activa.</p>
+</div>
 <p id="error" class="text-sm text-red-700 mt-3" role="status"></p>
-<p class="text-xs text-slate-500 mt-5">Por segurança, a referência e o código privado são necessários. Não partilhe o código com terceiros.</p>
 <p class="text-sm text-center mt-4">Se não tiver o código ou não conseguir consultar, <a class="font-bold text-[#14532d] underline" href="https://wa.me/244951096474?text=Ol%C3%A1%20Audenia!%20Preciso%20de%20ajuda%20para%20acompanhar%20a%20minha%20encomenda." target="_blank" rel="noopener noreferrer">fale com a Audenia pelo WhatsApp</a>.</p>
 </section>
 <p class="text-center text-sm mt-5"><a href="./" class="font-bold text-[#14532d] underline">Voltar à loja Audenia</a></p>
 </main>
 <script>
-const API="https://ugdovbneolooyuyghcex.supabase.co/functions/v1/audenia-encomendas";
-const KEY="sb_publishable_yYnDFKg59Z3H7kmhdNuynw_CJa895al";
-const labels={recebida:"Recebida",em_confirmacao:"Em confirmação",confirmada:"Confirmada",em_preparacao:"Em preparação",em_entrega:"Em entrega",concluida:"Concluída",cancelada:"Cancelada"};
-const form=document.getElementById("track-form"),ref=document.getElementById("ref"),token=document.getElementById("token");
-const params=new URLSearchParams(location.search);ref.value=(params.get("ref")||"").toUpperCase();token.value=params.get("token")||"";
-form.addEventListener("submit",async e=>{
- e.preventDefault();document.getElementById("error").textContent="";document.getElementById("result").classList.add("hidden");
- const btn=document.getElementById("submit");btn.disabled=true;btn.textContent="A consultar...";
- try{
-  const response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({action:"consultar",referencia:ref.value.trim().toUpperCase(),token:token.value.trim()})});
-  const data=await response.json();if(!response.ok)throw new Error(data.error||"Não foi possível consultar.");
-  const o=data.encomenda, state=labels[o.estado]||o.estado;
-  document.getElementById("result").innerHTML=`<p class="text-xs uppercase tracking-wide text-emerald-800 font-black">Estado da encomenda</p><p class="text-2xl font-black text-[#14532d] mt-1">${state}</p><p class="text-sm mt-3"><b>Referência:</b> ${o.referencia}</p><p class="text-sm"><b>Recebida em:</b> ${new Date(o.criado_em).toLocaleString("pt-AO")}</p><p class="text-sm"><b>Última actualização:</b> ${new Date(o.actualizado_em).toLocaleString("pt-AO")}</p>`;
-  document.getElementById("result").classList.remove("hidden");
- }catch(err){document.getElementById("error").textContent=err.message;}
- finally{btn.disabled=false;btn.textContent="Consultar estado";}
+const form=document.getElementById("track-form");
+const params=new URLSearchParams(location.search);
+document.getElementById("ref").value=(params.get("ref")||"").toUpperCase();
+// A consulta permanece desactivada até existir um endpoint seguro neste projecto.
+// Não enviar referências ou tokens para o antigo projecto Supabase.
+form.addEventListener("submit",e=>{
+ e.preventDefault();
+ document.getElementById("error").textContent="O acompanhamento online ainda não está activo. Contacte a Audenia pelo WhatsApp.";
 });
 </script></body></html>
