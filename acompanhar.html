@@ -36,7 +36,7 @@ const errorEl=document.getElementById('error');
 const resultEl=document.getElementById('result');
 refInput.value=(params.get('ref')||'').toUpperCase();
 tokenInput.value=params.get('token')||'';
-const estados={pendente:'Pendente de confirmação',confirmada:'Confirmada',em_preparacao:'Em preparação',enviada:'Enviada para entrega',em_entrega:'Em entrega',entregue:'Entregue',cancelada:'Cancelada'};
+const estados={pendente:'Pendente de confirmação',confirmada:'Confirmada',em_preparacao:'Em preparação',enviada:'Enviada para entrega',entregue:'Entregue',cancelada:'Cancelada'};
 form.addEventListener('submit',async e=>{
  e.preventDefault(); errorEl.textContent=''; resultEl.classList.add('hidden');
  const codigo=refInput.value.trim().toUpperCase(); const token=tokenInput.value.trim();
