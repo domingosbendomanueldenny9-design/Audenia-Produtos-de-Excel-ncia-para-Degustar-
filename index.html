@@ -1538,8 +1538,8 @@
       return String(valor ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     }
 
-    function abrirComprovativoEncomendaPDF(pedido) {
-      const janela = window.open('', '_blank');
+    function abrirComprovativoEncomendaPDF(pedido, janelaExistente = null) {
+      const janela = janelaExistente || window.open('', '_blank');
       if (!janela) {
         mostrarToast('Permita janelas pop-up no Safari para preparar o PDF.');
         return;
@@ -1589,7 +1589,7 @@
         renderizarProdutosWhatsApp();
         await carregarEncomendasWhatsAppRecentes();
         mostrarToast('Encomenda '+codigo+' registada com segurança.');
-        abrirComprovativoEncomendaPDF(pedido);
+        abrirComprovativoEncomendaPDF(pedido, janela);
       }catch(e){
         if(janela)janela.close();
         console.error('Registo WhatsApp:',e);
