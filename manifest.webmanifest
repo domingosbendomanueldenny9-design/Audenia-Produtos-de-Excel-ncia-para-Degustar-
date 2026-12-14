@@ -12,6 +12,12 @@
   "theme_color": "#287A36",
   "icons": [
     {
+      "src": "assets/audenia-app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
       "src": "assets/audenia-logo.jpg",
       "sizes": "any",
       "type": "image/jpeg",

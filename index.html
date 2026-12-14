@@ -65,33 +65,6 @@
       box-shadow: 0 18px 34px -14px rgba(40, 122, 54, 0.22);
       border-color: #A8C83F;
     }
-    /* Botões: disposição vertical, espaçamento compacto e cores distintas */
-    .audenia-actions-vertical {
-      display: flex !important;
-      flex-direction: column !important;
-      align-items: stretch !important;
-      gap: 2px !important;
-    }
-    .audenia-actions-vertical > button,
-    .audenia-actions-vertical > a {
-      width: 100%;
-      max-width: 100%;
-      margin: 0 !important;
-      justify-content: center;
-      text-align: center;
-    }
-    .audenia-actions-vertical > :nth-child(6n + 1) { --audenia-action-bg: #287A36; }
-    .audenia-actions-vertical > :nth-child(6n + 2) { --audenia-action-bg: #D9A441; }
-    .audenia-actions-vertical > :nth-child(6n + 3) { --audenia-action-bg: #1d4ed8; }
-    .audenia-actions-vertical > :nth-child(6n + 4) { --audenia-action-bg: #7c3aed; }
-    .audenia-actions-vertical > :nth-child(6n + 5) { --audenia-action-bg: #0f766e; }
-    .audenia-actions-vertical > :nth-child(6n + 6) { --audenia-action-bg: #be123c; }
-    .audenia-actions-vertical > button,
-    .audenia-actions-vertical > a {
-      background-color: var(--audenia-action-bg, #287A36) !important;
-      color: #fff !important;
-      border-color: rgba(255,255,255,.35) !important;
-    }
     /* Acabamento de tecla física para botões e ligações de acção */
     body button:not(header button),
     body a[class*="rounded"]:not(header a) {
@@ -300,12 +273,6 @@
     header nav button:active {
       background: #C4932F !important;
     }
-    .audenia-actions-vertical > button,
-    .audenia-actions-vertical > a {
-      background: #D9A441 !important;
-      color: #26332D !important;
-      border-color: #B8860B !important;
-    }
     /* Cabeçalho: logótipo à esquerda, cesto ao centro e menu à direita */
     .audenia-header-main { grid-template-columns: minmax(0,1fr) auto minmax(0,1fr) !important; }
     .audenia-cart-button { justify-self: center; white-space: nowrap; min-height: 48px; min-width: 64px; }
@@ -441,8 +408,8 @@
 <body class="bg-[#FFF9E9] text-[#26332D] antialiased selection:bg-[#E9D89B] selection:text-slate-900">
 
   <!-- Cabeçalho responsivo: telemóveis, tablets e computadores -->
-  <header class="sticky top-0 z-40 bg-[#FFFDF5] shadow-lg shadow-[#10351B]/10">
-    <div class="bg-[#1E5A2A] text-[#EFF7E8] border-b border-[#FFF9E9]0/60">
+  <header id="topo" class="sticky top-0 z-40 bg-[#FFFDF5] shadow-lg shadow-[#10351B]/10">
+    <div class="bg-[#1E5A2A] text-[#EFF7E8] border-b border-[#FFF9E9]/60">
       <div class="max-w-7xl mx-auto px-3 sm:px-6 min-h-7 flex items-center justify-between gap-2 text-[9px] sm:text-[10px] font-semibold tracking-wide">
         <span class="hidden sm:inline truncate">QUALIDADE <span class="text-[#D9A441]">•</span> SABOR <span class="text-[#D9A441]">•</span> TRADIÇÃO</span>
         <span class="sm:hidden text-[#F4E9C8]">QUALIDADE • TRADIÇÃO</span>
@@ -491,9 +458,9 @@
           <a href="#perguntas" class="shrink-0 px-2.5 sm:px-3 py-2 rounded-lg hover:bg-white/10 hover:text-[#E9D89B] transition-colors">Dúvidas</a>
           <a href="#operacao-equipa" class="shrink-0 px-2.5 sm:px-3 py-2 rounded-lg hover:bg-white/10 hover:text-[#E9D89B] transition-colors">Expedição</a>
           <span class="shrink-0 w-px h-6 bg-white/25 mx-1"></span>
-          <a href="#catalogo" class="shrink-0 px-3 py-2 rounded-lg bg-[#D9A441] hover:bg-[#FFF9E9]0 text-white font-black border border-[#D9A441]/60 shadow-sm transition-colors">Começar a Comprar</a>
-          <a href="#cabazes" class="shrink-0 px-3 py-2 rounded-lg bg-[#D9A441] hover:bg-[#FFF9E9]0 text-white font-black border border-[#D9A441]/60 shadow-sm transition-colors">Ver cabazes</a>
-          <a href="acompanhar.html" class="shrink-0 px-3 py-2 rounded-lg bg-[#D9A441] hover:bg-[#FFF9E9]0 text-white font-black border border-[#D9A441]/60 shadow-sm transition-colors">Rastrear a tua compra</a>
+          <a href="#catalogo" class="shrink-0 px-3 py-2 rounded-lg bg-[#D9A441] hover:bg-[#FFF9E9] hover:text-[#17451F] text-white font-black border border-[#D9A441]/60 shadow-sm transition-colors">Começar a Comprar</a>
+          <a href="#cabazes" class="shrink-0 px-3 py-2 rounded-lg bg-[#D9A441] hover:bg-[#FFF9E9] hover:text-[#17451F] text-white font-black border border-[#D9A441]/60 shadow-sm transition-colors">Ver cabazes</a>
+          <a href="https://wa.me/244951096474?text=Ol%C3%A1%20Audenia!%20Gostaria%20de%20consultar%20o%20estado%20da%20minha%20encomenda." target="_blank" rel="noopener noreferrer" class="shrink-0 px-3 py-2 rounded-lg bg-[#D9A441] hover:bg-[#FFF9E9] hover:text-[#17451F] text-white font-black border border-[#D9A441]/60 shadow-sm transition-colors">Consultar encomenda</a>
             <a
               href="https://www.facebook.com/search/top?q=Audenia%20Produtos%20de%20Excel%C3%AAncia%20para%20degustar"
               target="_blank"
@@ -510,7 +477,7 @@
               ⚡ Repetir Último
             </button>
           </nav>
-          <button id="instalar-audenia-app" type="button" onclick="instalarAudeniaApp()" class="hidden w-full mt-2 rounded-xl border-2 border-[#D9A441] bg-[#FFF9E9] px-4 py-3 text-sm font-black text-[#17451F] shadow-md">📲 Instalar aplicação Audenia</button>
+          <button id="instalar-audenia-app" type="button" onclick="instalarAudeniaApp()" class="w-full mt-2 rounded-xl border-2 border-[#D9A441] bg-[#FFF9E9] px-4 py-3 text-sm font-black text-[#17451F] shadow-md">📲 Instalar Praça On-line</button>
           </div>
         </details>
       </div>
@@ -518,7 +485,7 @@
       </div>
     </div>
 
-    <div class="bg-[#287A36] border-y border-[#FFF9E9]0/70">
+    <div class="bg-[#287A36] border-y border-[#FFF9E9]/70">
       <div class="max-w-7xl mx-auto px-1.5 sm:px-5">
         <!-- Apresentação institucional da Audenia -->
         <div id="audenia-presentation-window" class="lg:col-span-5">
@@ -653,7 +620,7 @@
 
     <!-- Sacos de 25 kg / 50 kg e Orçamento de Eventos / Revenda -->
     <section id="sacos-eventos" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      <div class="lg:col-span-5 bg-white rounded-3xl border border-[#E9D89B] p-6 shadow-2xs space-y-5">
+      <div class="lg:col-span-5 bg-white rounded-3xl border border-[#E9D89B] p-6 shadow-sm space-y-5">
         <div>
           <span class="px-3 py-1 rounded-full bg-[#F4E9C8] text-[#D9A441] border border-[#D9A441] text-xs font-black">
             Sacos de 25 kg e 50 kg
@@ -669,7 +636,7 @@
         <div id="lista-sacos" class="space-y-3"></div>
       </div>
 
-      <div class="lg:col-span-7 bg-white rounded-3xl border-2 border-[#287A36]/25 p-6 sm:p-7 shadow-2xs space-y-5">
+      <div class="lg:col-span-7 bg-white rounded-3xl border-2 border-[#287A36]/25 p-6 sm:p-7 shadow-sm space-y-5">
         <div class="space-y-2">
           <span class="px-3 py-1 rounded-full bg-[#E1EED7] text-[#287A36] border border-[#C9E0B8] text-xs font-black">
             Casamentos • Aniversários • Noivados • Revenda
@@ -730,7 +697,7 @@
 
           <div id="erro-evento" class="hidden rounded-2xl bg-red-50 border border-red-300 p-3.5 text-sm font-bold text-red-800"></div>
 
-          <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-[#D9A441] hover:bg-[#FFF9E9]0 text-white font-extrabold text-xs sm:text-sm shadow-2xs cursor-pointer">
+          <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-[#D9A441] hover:bg-[#FFF9E9] hover:text-[#17451F] text-white font-extrabold text-xs sm:text-sm shadow-sm cursor-pointer">
             📲 Enviar Orçamento para WhatsApp (951 096 474)
           </button>
         </form>
@@ -753,7 +720,7 @@
         </div>
 
         <div class="flex flex-wrap gap-2">
-          <a href="https://wa.me/244951096474" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-[#D9A441] hover:bg-[#FFF9E9]0 text-white font-extrabold text-xs">
+          <a href="https://wa.me/244951096474" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-[#D9A441] hover:bg-[#FFF9E9] hover:text-[#17451F] text-white font-extrabold text-xs">
             WhatsApp: 951 096 474
           </a>
           <a href="https://www.facebook.com/search/top?q=Audenia%20Produtos%20de%20Excel%C3%AAncia%20para%20degustar" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-white/12 hover:bg-white/20 text-white font-bold text-xs border border-[#E9D89B]/30">
@@ -775,7 +742,7 @@
           <p class="text-xs font-black uppercase text-[#D9A441]">Multicaixa Express</p>
           <p class="text-2xl font-black text-slate-900 tracking-wide">929 389 415</p>
           <p class="text-xs text-slate-600">Partilhe a confirmação no WhatsApp 951 096 474.</p>
-          <button type="button" onclick="copiarTexto('929389415', 'Multicaixa Express 929 389 415 copiado!')" class="w-full py-2 px-3 rounded-lg bg-[#D9A441] hover:bg-[#FFF9E9]0 text-white font-extrabold text-xs cursor-pointer">
+          <button type="button" onclick="copiarTexto('929389415', 'Multicaixa Express 929 389 415 copiado!')" class="w-full py-2 px-3 rounded-lg bg-[#D9A441] hover:bg-[#FFF9E9] hover:text-[#17451F] text-white font-extrabold text-xs cursor-pointer">
             Copiar Express (929 389 415)
           </button>
         </div>
@@ -847,14 +814,14 @@
           <p class="text-xs text-[#E1EED7]">Ainda não apresentamos avaliações públicas nesta página para não divulgar testemunhos sem confirmação.</p>
         </div>
         <div class="md:col-span-4">
-          <a href="https://wa.me/244951096474?text=Ol%C3%A1%20Audenia!%20Quero%20partilhar%20a%20minha%20opini%C3%A3o%20sobre%20a%20minha%20experi%C3%AAncia%20de%20compra." target="_blank" rel="noopener noreferrer" class="block text-center rounded-xl bg-[#D9A441] hover:bg-[#FFF9E9]0 px-4 py-3 text-sm font-black text-white shadow">💬 Enviar a minha opinião</a>
+          <a href="https://wa.me/244951096474?text=Ol%C3%A1%20Audenia!%20Quero%20partilhar%20a%20minha%20opini%C3%A3o%20sobre%20a%20minha%20experi%C3%AAncia%20de%20compra." target="_blank" rel="noopener noreferrer" class="block text-center rounded-xl bg-[#D9A441] hover:bg-[#FFF9E9] hover:text-[#17451F] px-4 py-3 text-sm font-black text-white shadow">💬 Enviar a minha opinião</a>
           <p class="text-center text-xs text-[#E1EED7] mt-2">WhatsApp: 951 096 474</p>
         </div>
       </div>
     </section>
 
     <!-- Checklist & Resumo de Expedição para a Equipa Audenia -->
-    <section id="operacao-equipa" class="bg-white rounded-3xl border-2 border-[#E9D89B] p-6 sm:p-8 shadow-2xs space-y-6">
+    <section id="operacao-equipa" class="bg-white rounded-3xl border-2 border-[#E9D89B] p-6 sm:p-8 shadow-sm space-y-6">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#F4E9C8] pb-5">
         <div>
           <span class="px-3 py-1 rounded-full bg-[#F4E9C8] text-[#D9A441] border border-[#D9A441] text-xs font-black">
@@ -963,7 +930,7 @@
   </div>
 
   <!-- Gaveta Lateral do Cesto -->
-  <div id="overlay-cesto" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-2xs flex justify-end">
+  <div id="overlay-cesto" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex justify-end">
     <aside class="w-full max-w-xl bg-white h-full overflow-y-auto p-5 sm:p-7 flex flex-col justify-between gap-6 shadow-2xl border-l border-[#E9D89B]">
       <div class="space-y-5">
         <div class="flex items-center justify-between border-b border-[#F4E9C8] pb-4">
@@ -1049,7 +1016,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2 bg-[#FFF9E9] rounded-xl p-2.5 border border-[#E9D89B]">
             <span id="cesto-pagamento-info" class="text-xs font-bold text-[#287A36]"></span>
             <div class="flex gap-1.5">
-              <button type="button" onclick="copiarTexto('929389415', 'Express 929 389 415 copiado!')" class="px-2.5 py-1 rounded-lg bg-[#D9A441] hover:bg-[#FFF9E9]0 text-white font-black text-[11px] cursor-pointer">
+              <button type="button" onclick="copiarTexto('929389415', 'Express 929 389 415 copiado!')" class="px-2.5 py-1 rounded-lg bg-[#D9A441] hover:bg-[#FFF9E9] hover:text-[#17451F] text-white font-black text-[11px] cursor-pointer">
                 Copiar Express
               </button>
               <button type="button" onclick="copiarTexto('000600008644279130188', 'IBAN copiado!')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-[#FFF9E9] text-slate-900 font-black text-[11px] border border-[#D9A441] cursor-pointer">
@@ -1092,7 +1059,7 @@
               <p class="font-extrabold text-slate-900">Localização GPS (Opcional)</p>
               <p id="gps-status" class="truncate text-slate-600">Sem coordenadas GPS capturadas</p>
             </div>
-            <button type="button" onclick="capturarGPS()" class="px-2.5 py-1.5 rounded-lg bg-[#D9A441] hover:bg-[#FFF9E9]0 text-white font-extrabold text-[11px] cursor-pointer shrink-0">
+            <button type="button" onclick="capturarGPS()" class="px-2.5 py-1.5 rounded-lg bg-[#D9A441] hover:bg-[#FFF9E9] hover:text-[#17451F] text-white font-extrabold text-[11px] cursor-pointer shrink-0">
               📍 Capturar GPS
             </button>
           </div>
@@ -1120,7 +1087,7 @@
 
       <!-- Ações do Cesto -->
       <div class="space-y-2 pt-2 border-t border-[#F4E9C8]">
-        <button type="button" onclick="finalizarCompraWhatsApp()" class="w-full py-4 px-4 rounded-xl bg-[#D9A441] hover:bg-[#FFF9E9]0 text-white font-black text-sm sm:text-base uppercase tracking-wide shadow-lg cursor-pointer border-2 border-[#D9A441]">
+        <button type="button" onclick="finalizarCompraWhatsApp()" class="w-full py-4 px-4 rounded-xl bg-[#D9A441] hover:bg-[#FFF9E9] hover:text-[#17451F] text-white font-black text-sm sm:text-base uppercase tracking-wide shadow-lg cursor-pointer border-2 border-[#D9A441]">
           ✅ FINALIZAR A COMPRA
         </button>
         <p class="text-center text-[11px] text-slate-500">Ao tocar, os dados da encomenda serão preparados para enviar pelo WhatsApp.</p>
@@ -1137,7 +1104,7 @@
   </div>
 
   <!-- Modal de Ampliação de Produto -->
-  <div id="modal-produto" class="fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-2xs flex items-center justify-center p-4">
+  <div id="modal-produto" class="fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4 border border-[#E9D89B]">
       <div class="flex items-center justify-between">
         <span id="modal-prod-cat" class="px-3 py-1 rounded-full bg-[#F4E9C8] text-[#D9A441] border border-[#D9A441] text-xs font-black"></span>
@@ -1155,7 +1122,7 @@
         <button id="modal-btn-1kg" type="button" class="py-2 px-3 rounded-xl bg-[#287A36] hover:bg-[#226B31] text-white font-bold text-xs sm:text-sm cursor-pointer">
           + 1 Kg
         </button>
-        <button id="modal-btn-5kg" type="button" class="py-2 px-3 rounded-xl bg-[#D9A441] hover:bg-[#FFF9E9]0 text-white font-extrabold text-xs sm:text-sm cursor-pointer">
+        <button id="modal-btn-5kg" type="button" class="py-2 px-3 rounded-xl bg-[#D9A441] hover:bg-[#FFF9E9] hover:text-[#17451F] text-white font-extrabold text-xs sm:text-sm cursor-pointer">
           + 5 Kg
         </button>
       </div>
@@ -1163,7 +1130,7 @@
   </div>
 
   <!-- Modal de Confirmação e Resumo do Pedido -->
-  <div id="modal-confirmacao" class="fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-2xs flex items-center justify-center p-4">
+  <div id="modal-confirmacao" class="fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl space-y-4 border-2 border-[#287A36]">
       <div class="flex items-center justify-between border-b border-[#F4E9C8] pb-3">
         <div>
@@ -1186,7 +1153,7 @@
       <pre id="confirmacao-texto" class="whitespace-pre-wrap text-xs text-slate-800 bg-[#FFF9E9] rounded-2xl p-4 border border-[#E9D89B] max-h-60 overflow-y-auto font-sans"></pre>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-        <button type="button" onclick="copiarUltimaMensagem()" class="py-2 px-3.5 rounded-xl bg-[#D9A441] hover:bg-[#FFF9E9]0 text-white font-extrabold text-xs sm:text-sm cursor-pointer">
+        <button type="button" onclick="copiarUltimaMensagem()" class="py-2 px-3.5 rounded-xl bg-[#D9A441] hover:bg-[#FFF9E9] hover:text-[#17451F] text-white font-extrabold text-xs sm:text-sm cursor-pointer">
           📋 Copiar Notificação
         </button>
         <a id="confirmacao-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="py-2 px-3.5 rounded-xl bg-[#287A36] hover:bg-[#226B31] text-white font-bold text-xs sm:text-sm text-center">
@@ -1200,7 +1167,7 @@
   </div>
 
   <!-- Galeria de Produtos Audenia -->
-  <div id="modal-diagnostico" class="fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-2xs flex items-center justify-center p-4">
+  <div id="modal-diagnostico" class="fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[88vh] overflow-y-auto p-6 shadow-2xl space-y-5 border border-[#E9D89B]">
       <div class="flex items-center justify-between border-b border-[#F4E9C8] pb-3">
         <div>
@@ -1216,7 +1183,7 @@
   </div>
 
   <!-- Modal de Histórico / Repetir Pedido -->
-  <div id="modal-historico" class="fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-2xs flex items-center justify-center p-4">
+  <div id="modal-historico" class="fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 shadow-2xl space-y-4 border border-[#E9D89B]">
       <div class="flex items-center justify-between border-b border-[#F4E9C8] pb-3">
         <div>
@@ -1265,7 +1232,7 @@
               <label for="conta-password" class="block text-xs font-bold text-slate-700 mb-1">Palavra-passe</label>
               <input id="conta-password" type="password" required minlength="8" autocomplete="current-password" class="w-full rounded-xl border border-slate-300 px-3 py-3 text-sm" placeholder="Mínimo de 8 caracteres" />
             </div>
-            <button id="conta-submit" type="submit" class="w-full rounded-xl bg-[#D9A441] hover:bg-[#FFF9E9]0 text-white px-4 py-3 font-black text-sm">Entrar na minha conta</button>
+            <button id="conta-submit" type="submit" class="w-full rounded-xl bg-[#D9A441] hover:bg-[#FFF9E9] hover:text-[#17451F] text-white px-4 py-3 font-black text-sm">Entrar na minha conta</button>
           </form>
           <p id="conta-mensagem" role="status" aria-live="polite" class="text-xs text-slate-600"></p>
         </div>
@@ -1300,8 +1267,10 @@
     // Área de Cliente — Supabase Auth e dados isolados no esquema audenia_produtos.
     const AUDENIA_SUPABASE_URL = 'https://ykseorzdpqvivnlgydeh.supabase.co';
     const AUDENIA_SUPABASE_KEY = 'sb_publishable_aaPVs8U1e8gKTrCM1oYYiA_mm_ZV9xF';
-    const audeniaSupabase = window.supabase.createClient(AUDENIA_SUPABASE_URL, AUDENIA_SUPABASE_KEY);
-    const audeniaLojaDB = audeniaSupabase.schema('audenia_produtos');
+    const audeniaSupabase = window.supabase?.createClient
+      ? window.supabase.createClient(AUDENIA_SUPABASE_URL, AUDENIA_SUPABASE_KEY)
+      : null;
+    const audeniaLojaDB = audeniaSupabase ? audeniaSupabase.schema('audenia_produtos') : null;
     let modoContaAudenia = 'entrar';
     let utilizadorAudenia = null;
 
@@ -1342,6 +1311,7 @@
       const botao = document.getElementById('conta-submit');
       botao.disabled = true; botao.textContent = 'A processar...';
       try {
+        if (!audeniaSupabase || !audeniaLojaDB) throw new Error('A área de conta está temporariamente indisponível. A loja continua disponível; tente novamente quando a ligação estiver estável.');
         if (modoContaAudenia === 'criar') {
           if (!nome) throw new Error('Indique o seu nome completo.');
           const { data, error } = await audeniaSupabase.auth.signUp({
@@ -1371,6 +1341,10 @@
       }
     }
     async function verificarSessaoConta() {
+      if (!audeniaSupabase || !audeniaLojaDB) {
+        mensagemConta('A área de conta está temporariamente indisponível. Pode continuar a consultar a loja e preparar encomendas pelo WhatsApp.');
+        return;
+      }
       try {
         const { data: { user } } = await audeniaSupabase.auth.getUser();
         if (user) {
@@ -1623,7 +1597,7 @@
     const PEDIDO_MINIMO = 5000;
     const TAXA_BASE = 1000;
     const TAXA_POR_KM = 200;
-    const ORIGEM_ENTREGAS = 'Mercado Papá Simão, primeira Rua do Seis, Mulenvos, Luanda';
+    const ORIGEM_ENTREGAS = 'Mercado Papá Simão, Mulenvos, Luanda';
     const STORAGE_HISTORICO = 'audenia_historico_pedidos_v3';
     const STORAGE_CHECKLIST = 'audenia_checklist_equipa_v2';
     const STORAGE_CESTO = 'audenia_cesto_v1';
@@ -2004,7 +1978,7 @@
       grelha.innerHTML = lista.map(prod => {
         const kg = cestoKg[prod.id] || 0;
         return `
-          <article class="produto-card bg-white rounded-3xl border border-[#E9D89B] p-5 flex flex-col justify-between gap-4 shadow-2xs">
+          <article class="produto-card bg-white rounded-3xl border border-[#E9D89B] p-5 flex flex-col justify-between gap-4 shadow-sm">
             <div class="space-y-3">
               <button type="button" aria-label="Ver detalhes de ${prod.nome}" onclick="abrirModalProduto('${prod.id}')" class="block w-full overflow-hidden rounded-2xl border border-[#F4E9C8] bg-[#FFF9E9] cursor-zoom-in hover:border-[#D9A441] focus-visible:outline-[#287A36]">
                 ${visualizarProduto(prod)}
@@ -2070,7 +2044,7 @@
       if (!grelha) return;
 
       grelha.innerHTML = CABAZES.map(cabaz => `
-        <article class="produto-card bg-white rounded-3xl border-2 border-[#E9D89B] p-6 flex flex-col justify-between gap-5 shadow-2xs">
+        <article class="produto-card bg-white rounded-3xl border-2 border-[#E9D89B] p-6 flex flex-col justify-between gap-5 shadow-sm">
           <div class="space-y-2.5">
             <div class="flex items-center justify-between">
               <span class="px-3 py-1 rounded-full bg-[#F4E9C8] text-[#D9A441] border border-[#D9A441] text-xs font-black">
@@ -2106,7 +2080,7 @@
               <p class="text-sm font-black text-slate-900 truncate">${saco.nome}</p>
               <p class="text-xs text-slate-600">${formatarKzs(prod.precoKg)}/kg • <strong class="text-[#287A36]">${formatarKzs(precoSaco)}</strong></p>
             </div>
-            <button type="button" onclick="alterarKg('${prod.id}', ${saco.peso})" class="px-2.5 py-1.5 rounded-lg bg-[#D9A441] hover:bg-[#FFF9E9]0 text-white font-extrabold text-[11px] shrink-0 cursor-pointer">
+            <button type="button" onclick="alterarKg('${prod.id}', ${saco.peso})" class="px-2.5 py-1.5 rounded-lg bg-[#D9A441] hover:bg-[#FFF9E9] hover:text-[#17451F] text-white font-extrabold text-[11px] shrink-0 cursor-pointer">
               + ${saco.peso} kg
             </button>
           </div>
@@ -2443,7 +2417,6 @@
 
       const distSelect = document.getElementById('cesto-distancia');
       const extraDist = Number(distSelect?.value || 0);
-      const distLabel = distSelect?.options[distSelect.selectedIndex]?.text || 'Rota a confirmar';
       const taxa = TAXA_BASE + extraDist;
       const horario = document.getElementById('cesto-horario')?.value || 'Manhã (08:00–12:00)';
       const pagamento = document.getElementById('cesto-pagamento')?.value || 'Pagamento em Casa';
@@ -2453,7 +2426,7 @@
 
       // A confirmação fica no separador actual; o cliente escolhe PDF ou WhatsApp.
       const botaoFinalizar = document.querySelector('[onclick="finalizarCompraWhatsApp()"]');
-      if (botaoFinalizar) { botaoFinalizar.disabled = true; botaoFinalizar.textContent = 'A registar encomenda...'; }
+      if (botaoFinalizar) { botaoFinalizar.disabled = true; botaoFinalizar.textContent = 'A preparar encomenda...'; }
 
       try {
         // Nesta fase o pedido é preparado localmente e enviado pelo WhatsApp.
@@ -2521,7 +2494,7 @@
         mostrarToast('Pedido preparado. Pode gerar o PDF ou enviar pelo WhatsApp.');
         // Não mudar de aplicação automaticamente: manter a confirmação visível.
             } catch (erro) {
-        mostrarErroCesto(erro.message || 'Falha ao registar a encomenda. Tente novamente.');
+        mostrarErroCesto(erro.message || 'Falha ao preparar a encomenda. Tente novamente.');
       } finally {
         if (botaoFinalizar) { botaoFinalizar.disabled = false; botaoFinalizar.textContent = 'Finalizar pelo WhatsApp'; }
       }
@@ -2590,9 +2563,7 @@
       const dados = pedido.dados;
       const logo = new URL('assets/audenia-logo.jpg', document.baseURI).href;
       const linhas = dados.produtos.map(p => '<tr><td><img src="' + escaparHtml(p.imagemUrl || '') + '" style="width:64px;height:52px;object-fit:cover;border-radius:6px" ></td><td><b>' + escaparHtml(p.nome) + '</b><br>' + p.quantidade + ' kg × ' + Number(p.precoKg).toLocaleString('pt-AO') + ' Kz/kg</td><td style="text-align:right">' + Number(p.subtotal).toLocaleString('pt-AO') + ' Kz</td></tr>').join('');
-      const mensagemWhatsApp = 'Olá Audenia! Acabei de preparar/guardar o comprovativo da minha encomenda ' + pedido.codigo + '. Segue em anexo o PDF para confirmação. Nome: ' + dados.nome + '. Total provisório: ' + Number(dados.total).toLocaleString('pt-AO') + ' Kz.';
-      const linkWhatsApp = 'https://wa.me/' + WHATSAPP_NUM + '?text=' + encodeURIComponent(mensagemWhatsApp);
-      const html = '<!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Comprovativo ' + escaparHtml(pedido.codigo) + '</title><style>body{font:14px Arial,sans-serif;color:#233128;max-width:800px;margin:20px auto;padding:16px}header{background:#287A36;color:white;padding:16px;border-radius:12px;display:flex;gap:14px;align-items:center}header img{width:68px;height:68px;object-fit:contain;background:white;border-radius:8px}h1{font-size:21px;margin:0}h2{color:#287A36;margin:22px 0 8px}table{width:100%;border-collapse:collapse}td{padding:9px 5px;border-bottom:1px solid #ddd;vertical-align:middle}.total{font-size:21px;font-weight:bold;color:#287A36}.nota{font-size:12px;color:#666}.acoes{display:grid;gap:10px;margin:20px 0}.acoes button,.acoes a{display:block;width:100%;box-sizing:border-box;padding:14px;background:#D9A441;color:#17451F;border:0;border-radius:9px;font-weight:bold;font-size:16px;text-align:center;text-decoration:none}.acoes a{background:#287A36;color:white}.instrucao{background:#FFF9E9;border:1px solid #E9D89B;border-radius:10px;padding:12px;line-height:1.5}@media print{.acoes{display:none}body{margin:0;padding:8mm}}</style></head><body><div id="pdf-conteudo"><header><img src="' + logo + '"><div><h1>AUDENIA</h1><p>Produtos de Excelência para Degustar</p><b>COMPROVATIVO DE ENCOMENDA</b></div></header><p><b>Referência:</b> ' + escaparHtml(pedido.codigo) + '<br><b>Data:</b> ' + new Date(pedido.criado_em).toLocaleString('pt-AO') + '</p><h2>Produtos</h2><table>' + linhas + '</table><h2>Cliente e entrega</h2><p><b>Nome:</b> ' + escaparHtml(dados.nome) + '<br><b>Telefone:</b> ' + escaparHtml(dados.telefone) + '<br><b>Morada:</b> ' + escaparHtml(dados.endereco) + '<br><b>Horário:</b> ' + escaparHtml(dados.horario) + '<br><b>Pagamento:</b> ' + escaparHtml(dados.pagamento) + '<br><b>Observações:</b> ' + escaparHtml(dados.observacoes) + '</p><hr><p>Subtotal: ' + Number(dados.subtotal).toLocaleString('pt-AO') + ' Kz<br>Entrega provisória: ' + Number(dados.entrega).toLocaleString('pt-AO') + ' Kz</p><p class="total">TOTAL PROVISÓRIO: ' + Number(dados.total).toLocaleString('pt-AO') + ' Kz</p><p class="nota">A taxa de entrega e o total final dependem da confirmação da rota pela equipa Audenia.</p><p class="instrucao"><b>Envio à Audenia:</b> Toque em “Partilhar PDF”. Na folha de partilha do iPhone, escolha WhatsApp e depois a conversa da Audenia.</p></div></div><div class="acoes"><button onclick="window.print()">📄 Imprimir / Guardar como PDF</button><button type="button" onclick="partilharPDF()">📲 Partilhar PDF com Audenia</button><p id="estado-partilha" class="nota"></p></div><script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"><\/script><script>async function partilharPDF(){const estado=document.getElementById("estado-partilha");const botao=document.querySelector(".acoes button:nth-child(2)");try{if(typeof html2pdf!=="function")throw new Error("A biblioteca de PDF não carregou. Verifique a ligação à internet e tente novamente.");botao.disabled=true;estado.textContent="A preparar o PDF…";const blob=await html2pdf().set({margin:8,filename:"Encomenda-Audenia.pdf",image:{type:"jpeg",quality:0.95},html2canvas:{scale:2,useCORS:true},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"}}).from(document.getElementById("pdf-conteudo")).toPdf().get("pdf").then(pdf=>pdf.output("blob"));const ficheiro=new File([blob],"Encomenda-Audenia.pdf",{type:"application/pdf"});if(navigator.canShare&&navigator.canShare({files:[ficheiro]})){await navigator.share({files:[ficheiro],title:"Encomenda Audenia",text:"Comprovativo de encomenda Audenia"});estado.textContent="Folha de partilha aberta. Escolha WhatsApp e a conversa da Audenia.";}else{const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=ficheiro.name;a.click();estado.textContent="O iPhone não permite partilhar ficheiros nesta janela. O PDF foi preparado para guardar; depois anexe-o no WhatsApp.";setTimeout(()=>URL.revokeObjectURL(url),60000);}}catch(e){estado.textContent=e.message||"Não foi possível preparar o PDF.";}finally{botao.disabled=false;}}<\/script></body></html>';
+      const html = '<!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Comprovativo ' + escaparHtml(pedido.codigo) + '</title><style>body{font:14px Arial,sans-serif;color:#233128;max-width:800px;margin:20px auto;padding:16px}header{background:#287A36;color:white;padding:16px;border-radius:12px;display:flex;gap:14px;align-items:center}header img{width:68px;height:68px;object-fit:contain;background:white;border-radius:8px}h1{font-size:21px;margin:0}h2{color:#287A36;margin:22px 0 8px}table{width:100%;border-collapse:collapse}td{padding:9px 5px;border-bottom:1px solid #ddd;vertical-align:middle}.total{font-size:21px;font-weight:bold;color:#287A36}.nota{font-size:12px;color:#666}.acoes{display:grid;gap:10px;margin:20px 0}.acoes button,.acoes a{display:block;width:100%;box-sizing:border-box;padding:14px;background:#D9A441;color:#17451F;border:0;border-radius:9px;font-weight:bold;font-size:16px;text-align:center;text-decoration:none}.acoes a{background:#287A36;color:white}.instrucao{background:#FFF9E9;border:1px solid #E9D89B;border-radius:10px;padding:12px;line-height:1.5}@media print{.acoes{display:none}body{margin:0;padding:8mm}}</style></head><body><div id="pdf-conteudo"><header><img src="' + logo + '"><div><h1>AUDENIA</h1><p>Produtos de Excelência para Degustar</p><b>COMPROVATIVO DE ENCOMENDA</b></div></header><p><b>Referência:</b> ' + escaparHtml(pedido.codigo) + '<br><b>Data:</b> ' + new Date(pedido.criado_em).toLocaleString('pt-AO') + '</p><h2>Produtos</h2><table>' + linhas + '</table><h2>Cliente e entrega</h2><p><b>Nome:</b> ' + escaparHtml(dados.nome) + '<br><b>Telefone:</b> ' + escaparHtml(dados.telefone) + '<br><b>Morada:</b> ' + escaparHtml(dados.endereco) + '<br><b>Horário:</b> ' + escaparHtml(dados.horario) + '<br><b>Pagamento:</b> ' + escaparHtml(dados.pagamento) + '<br><b>Observações:</b> ' + escaparHtml(dados.observacoes) + '</p><hr><p>Subtotal: ' + Number(dados.subtotal).toLocaleString('pt-AO') + ' Kz<br>Entrega provisória: ' + Number(dados.entrega).toLocaleString('pt-AO') + ' Kz</p><p class="total">TOTAL PROVISÓRIO: ' + Number(dados.total).toLocaleString('pt-AO') + ' Kz</p><p class="nota">A taxa de entrega e o total final dependem da confirmação da rota pela equipa Audenia.</p><p class="instrucao"><b>Envio à Audenia:</b> Toque em “Partilhar PDF”. Na folha de partilha do iPhone, escolha WhatsApp e depois a conversa da Audenia.</p></div><div class="acoes"><button onclick="window.print()">📄 Imprimir / Guardar como PDF</button><button type="button" onclick="partilharPDF()">📲 Partilhar PDF com Audenia</button><p id="estado-partilha" class="nota"></p></div><script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"><\/script><script>let ficheiroPDFPronto=null;async function partilharPDF(){const estado=document.getElementById("estado-partilha");const botao=document.querySelector(".acoes button:nth-child(2)");if(typeof html2pdf!=="function"){estado.textContent="A biblioteca de PDF não está disponível. Vou abrir a impressão para poderes guardar como PDF.";window.print();return;}botao.disabled=true;estado.textContent="A preparar o PDF…";try{const blob=await html2pdf().set({margin:8,filename:"Encomenda-Audenia.pdf",image:{type:"jpeg",quality:0.95},html2canvas:{scale:2,useCORS:true},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"}}).from(document.getElementById("pdf-conteudo")).toPdf().get("pdf").then(pdf=>pdf.output("blob"));ficheiroPDFPronto=new File([blob],"Encomenda-Audenia.pdf",{type:"application/pdf"});botao.textContent="📲 Partilhar PDF com Audenia";botao.onclick=enviarPDFPronto;estado.textContent="PDF preparado. Toque novamente no botão para escolher WhatsApp e enviar o ficheiro."; }catch(e){estado.textContent=e.message||"Não foi possível preparar o PDF. Tente Imprimir / Guardar como PDF.";}finally{botao.disabled=false;}}function enviarPDFPronto(){const estado=document.getElementById("estado-partilha");if(!ficheiroPDFPronto){estado.textContent="Prepare primeiro o PDF.";return;}if(navigator.canShare&&navigator.canShare({files:[ficheiroPDFPronto]})){navigator.share({files:[ficheiroPDFPronto],title:"Encomenda Audenia",text:"Comprovativo de encomenda Audenia"}).then(()=>{estado.textContent="Partilha aberta. Confirme WhatsApp, conversa da Audenia e toque em Enviar."}).catch(()=>{estado.textContent="A partilha foi cancelada ou não ficou disponível. Pode usar Imprimir / Guardar como PDF e anexar o ficheiro no WhatsApp."});return;}const url=URL.createObjectURL(ficheiroPDFPronto);const a=document.createElement("a");a.href=url;a.download=ficheiroPDFPronto.name;a.click();estado.textContent="PDF preparado para guardar. Depois anexe-o manualmente no WhatsApp da Audenia.";setTimeout(()=>URL.revokeObjectURL(url),60000);}<\/script></body></html>';
       janela.document.open(); janela.document.write(html); janela.document.close();
     }
 
@@ -2690,7 +2661,7 @@
                 <p class="text-sm font-black text-[#287A36]">Total: ${formatarKzs(reg.total)}</p>
                 <p class="text-xs text-slate-600">Estado neste dispositivo: ${escaparHtml(reg.estadoLocal || 'Registo guardado localmente')}</p>
                 <div class="flex flex-wrap gap-2 pt-1">
-                  <button type="button" onclick="repetirPedido(${idx})" class="px-2.5 py-1.5 rounded-lg bg-[#D9A441] hover:bg-[#FFF9E9]0 text-white font-extrabold text-[11px] cursor-pointer">
+                  <button type="button" onclick="repetirPedido(${idx})" class="px-2.5 py-1.5 rounded-lg bg-[#D9A441] hover:bg-[#FFF9E9] hover:text-[#17451F] text-white font-extrabold text-[11px] cursor-pointer">
                     Repetir no Cesto
                   </button>
                   <a href="https://wa.me/244951096474?text=${encodeURIComponent('Olá Audenia! Gostaria de consultar o estado do meu pedido ' + reg.id + '. Nome: ' + (reg.cliente || '') + '.')}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-[#287A36] text-white font-bold text-[11px]">Consultar estado</a>
@@ -2845,23 +2816,6 @@
       atualizarTudo();
     })();
   
-    // Organizar grupos de acções sem alterar o cabeçalho nem controlos de quantidade.
-    function organizarBotoesAudenia() {
-      document.querySelectorAll('main div, main section, [role="dialog"] div').forEach(grupo => {
-        const acoes = Array.from(grupo.children).filter(el =>
-          (el.tagName === 'BUTTON' || el.tagName === 'A') &&
-          (el.tagName === 'BUTTON' || /rounded|bg-/.test(el.className || ''))
-        );
-        if (acoes.length < 2) return;
-        if (acoes.some(el => el.matches('[data-quantity-control], .quantity-control'))) return;
-        grupo.classList.add('audenia-actions-vertical');
-      });
-    }
-    organizarBotoesAudenia();
-    document.addEventListener('DOMContentLoaded', organizarBotoesAudenia);
-    const audeniaButtonsObserver = new MutationObserver(() => organizarBotoesAudenia());
-    audeniaButtonsObserver.observe(document.body, { childList: true, subtree: true });
-
     // Navegação exclusiva: apresentação ou uma única secção de cada vez.
     function mostrarSecaoAudenia(destino = 'inicio') {
       const idsSecoes = ['compromisso', 'catalogo', 'cabazes', 'sacos-eventos', 'pagamentos', 'perguntas', 'operacao-equipa'];
@@ -2916,6 +2870,8 @@
       });
     });
   }
+  const audeniaJaInstalada = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (audeniaJaInstalada) document.getElementById('instalar-audenia-app')?.classList.add('hidden');
   let audeniaInstallPrompt = null;
   window.addEventListener('beforeinstallprompt', event => {
     event.preventDefault();
