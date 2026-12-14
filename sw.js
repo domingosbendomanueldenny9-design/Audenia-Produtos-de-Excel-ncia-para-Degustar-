@@ -1,4 +1,4 @@
-const CACHE_NAME = 'praca-online-v10';
+const CACHE_NAME = 'praca-online-v11';
 const APP_SHELL = [
   './',
   './index.html',
