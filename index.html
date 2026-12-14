@@ -2870,6 +2870,8 @@
       });
     });
   }
+  const audeniaJaInstalada = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (audeniaJaInstalada) document.getElementById('instalar-audenia-app')?.classList.add('hidden');
   let audeniaInstallPrompt = null;
   window.addEventListener('beforeinstallprompt', event => {
     event.preventDefault();
