@@ -2510,7 +2510,7 @@
         return;
       }
       const botao = document.getElementById('confirmacao-pdf-btn');
-      if (botao) { botao.disabled = true; botao.textContent = '⏳ A gerar PDF e preparar WhatsApp…'; }
+      if (botao) { botao.disabled = true; botao.textContent = '⏳ A preparar o comprovativo…'; }
       const d = pedido.dados;
       const produtosHtml = (d.produtos || []).map(p =>
         '<tr><td>' + escaparHtml(p.nome) + '</td><td>' + Number(p.quantidade) + ' kg</td><td>' +
@@ -2526,44 +2526,67 @@
         '<br><b>Morada:</b> ' + escaparHtml(d.endereco) + '<br><b>Horário:</b> ' + escaparHtml(d.horario) +
         '<br><b>Pagamento:</b> ' + escaparHtml(d.pagamento) + '<br><b>Observações:</b> ' + escaparHtml(d.observacoes || 'Nenhuma') + '</p>' +
         '<hr><p>Subtotal: ' + Number(d.subtotal).toLocaleString('pt-AO') + ' Kz<br>Entrega: ' + Number(d.entrega).toLocaleString('pt-AO') +
-        ' Kz</p><h2 style="color:#287A36">TOTAL: ' + Number(d.total).toLocaleString('pt-AO') + ' Kz</h2>' +
-        '<p>WhatsApp Audenia: 951 096 474</p>';
+        ' Kz</p><h2 style="color:#287A36">TOTAL: ' + Number(d.total).toLocaleString('pt-AO') + ' Kz</h2><p>WhatsApp Audenia: 951 096 474</p>';
       document.body.appendChild(area);
+      const mensagem = [
+        'Olá Audenia! Segue o comprovativo da minha encomenda.',
+        'Referência: ' + pedido.codigo,
+        'Cliente: ' + (d.nome || ''),
+        'Telefone: ' + (d.telefone || ''),
+        'Morada: ' + (d.endereco || ''),
+        'Produtos: ' + (d.produtos || []).map(p => p.nome + ' (' + p.quantidade + ' kg)').join(', '),
+        'Total provisório: ' + Number(d.total || 0).toLocaleString('pt-AO') + ' Kz'
+      ].join('\n');
       try {
         if (typeof html2pdf === 'undefined') {
           await new Promise((resolve, reject) => {
             const script = document.createElement('script');
             script.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';
             script.onload = resolve;
-            script.onerror = () => reject(new Error('Não foi possível carregar o gerador de PDF.'));
+            script.onerror = () => reject(new Error('Não foi possível carregar o gerador de PDF. Verifique a internet.'));
             document.head.appendChild(script);
           });
         }
-        await html2pdf().set({
+        const blob = await html2pdf().set({
           margin: 10,
-          filename: 'Encomenda-Audenia-' + pedido.codigo + '.pdf',
           image: { type: 'jpeg', quality: 0.96 },
           html2canvas: { scale: 2, useCORS: true },
           jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-        }).from(area).save();
-        mostrarToast('PDF gerado. A abrir o WhatsApp da Audenia…');
-      } catch (erro) {
-        mostrarToast('Não foi possível gerar o PDF: ' + (erro.message || 'verifique a ligação à internet.'));
-      } finally {
+        }).from(area).toPdf().get('pdf').then(pdf => pdf.output('blob'));
+        const ficheiro = new File([blob], 'Encomenda-Audenia-' + pedido.codigo + '.pdf', { type: 'application/pdf' });
         area.remove();
         if (botao) { botao.disabled = false; botao.textContent = '📄📲 Gerar PDF e enviar para o WhatsApp da Audenia'; }
+
+        if (navigator.share && navigator.canShare && navigator.canShare({ files: [ficheiro] })) {
+          await navigator.share({
+            files: [ficheiro],
+            title: 'Encomenda Audenia ' + pedido.codigo,
+            text: mensagem
+          });
+          mostrarToast('Partilha aberta. Escolha WhatsApp, confirme a conversa Audenia e toque em Enviar.');
+          return;
+        }
+
+        const ficheiroUrl = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = ficheiroUrl;
+        link.download = ficheiro.name;
+        link.style.display = 'none';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(ficheiroUrl), 60000);
+        mostrarToast('PDF descarregado. A abrir WhatsApp; anexe o PDF à conversa antes de enviar.');
+        window.location.href = 'https://wa.me/' + WHATSAPP_NUM + '?text=' + encodeURIComponent(mensagem);
+      } catch (erro) {
+        area.remove();
+        if (botao) { botao.disabled = false; botao.textContent = '📄📲 Gerar PDF e enviar para o WhatsApp da Audenia'; }
+        if (erro && erro.name === 'AbortError') {
+          mostrarToast('A partilha foi cancelada. O PDF foi preparado, mas não foi enviado.');
+        } else {
+          mostrarToast('Falha ao gerar ou partilhar o PDF: ' + (erro.message || 'tente novamente.'));
+        }
       }
-      const mensagem = [
-        'Olá Audenia! Segue a minha encomenda.',
-        'Referência: ' + pedido.codigo,
-        'Cliente: ' + (d.nome || ''),
-        'Telefone: ' + (d.telefone || ''),
-        'Morada: ' + (d.endereco || ''),
-        'Produtos: ' + (d.produtos || []).map(p => p.nome + ' (' + p.quantidade + ' kg)').join(', '),
-        'Total provisório: ' + Number(d.total || 0).toLocaleString('pt-AO') + ' Kz',
-        'O comprovativo PDF foi gerado no meu dispositivo.'
-      ].join('\\n');
-      window.location.href = 'https://wa.me/' + WHATSAPP_NUM + '?text=' + encodeURIComponent(mensagem);
     }
 
     function enviarEncomendaWhatsApp() {
