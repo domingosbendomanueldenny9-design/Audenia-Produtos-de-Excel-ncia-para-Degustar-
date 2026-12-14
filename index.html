@@ -1300,8 +1300,10 @@
     // Área de Cliente — Supabase Auth e dados isolados no esquema audenia_produtos.
     const AUDENIA_SUPABASE_URL = 'https://ykseorzdpqvivnlgydeh.supabase.co';
     const AUDENIA_SUPABASE_KEY = 'sb_publishable_aaPVs8U1e8gKTrCM1oYYiA_mm_ZV9xF';
-    const audeniaSupabase = window.supabase.createClient(AUDENIA_SUPABASE_URL, AUDENIA_SUPABASE_KEY);
-    const audeniaLojaDB = audeniaSupabase.schema('audenia_produtos');
+    const audeniaSupabase = window.supabase?.createClient
+      ? window.supabase.createClient(AUDENIA_SUPABASE_URL, AUDENIA_SUPABASE_KEY)
+      : null;
+    const audeniaLojaDB = audeniaSupabase ? audeniaSupabase.schema('audenia_produtos') : null;
     let modoContaAudenia = 'entrar';
     let utilizadorAudenia = null;
 
@@ -1342,6 +1344,7 @@
       const botao = document.getElementById('conta-submit');
       botao.disabled = true; botao.textContent = 'A processar...';
       try {
+        if (!audeniaSupabase || !audeniaLojaDB) throw new Error('A área de conta está temporariamente indisponível. A loja continua disponível; tente novamente quando a ligação estiver estável.');
         if (modoContaAudenia === 'criar') {
           if (!nome) throw new Error('Indique o seu nome completo.');
           const { data, error } = await audeniaSupabase.auth.signUp({
@@ -1371,6 +1374,10 @@
       }
     }
     async function verificarSessaoConta() {
+      if (!audeniaSupabase || !audeniaLojaDB) {
+        mensagemConta('A área de conta está temporariamente indisponível. Pode continuar a consultar a loja e preparar encomendas pelo WhatsApp.');
+        return;
+      }
       try {
         const { data: { user } } = await audeniaSupabase.auth.getUser();
         if (user) {
