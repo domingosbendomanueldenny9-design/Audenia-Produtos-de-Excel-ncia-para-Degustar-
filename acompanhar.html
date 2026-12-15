@@ -29,6 +29,17 @@ body{font-family:Inter,system-ui,sans-serif;background:#faf7f2;color:#1e293b}
 <button id="submit" class="w-full bg-[#14532d] text-white font-black rounded-xl p-3">Consultar estado</button>
 </form>
 <div id="result" class="hidden mt-5 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm" aria-live="polite"></div>
+<button id="audenia-admin-open" type="button" class="hidden mt-4 w-full rounded-xl bg-[#17451F] text-white px-4 py-3 text-sm font-black border-2 border-[#D9A441]" onclick="abrirAdministracaoAudenia()">🔒 Administração</button>
+<div id="audenia-admin-modal" class="hidden fixed inset-0 z-[100] bg-slate-950/75 p-3 sm:p-6 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="audenia-admin-title">
+ <div class="max-w-lg mx-auto my-8 rounded-2xl bg-white border-2 border-[#D9A441] p-5 sm:p-6 space-y-4">
+  <div class="flex items-center justify-between gap-3"><h2 id="audenia-admin-title" class="text-xl font-black text-[#17451F]">Administração de encomendas</h2><button type="button" onclick="fecharAdministracaoAudenia()" class="rounded-lg px-3 py-2 bg-slate-100 font-black">✕</button></div>
+  <p class="text-sm text-slate-600">Acesso reservado ao administrador autorizado. Confirme a encomenda e o pagamento antes de avançar o estado.</p>
+  <label class="block text-sm font-bold">Referência da encomenda<input id="audenia-admin-codigo" class="mt-1 w-full rounded-xl border border-slate-300 p-3 font-mono uppercase" autocomplete="off"></label>
+  <label class="block text-sm font-bold">Código privado de acompanhamento<input id="audenia-admin-token" class="mt-1 w-full rounded-xl border border-slate-300 p-3 font-mono" autocomplete="off"></label>
+  <button id="audenia-admin-advance" type="button" onclick="avancarEncomendaAudenia()" class="w-full rounded-xl bg-[#D9A441] text-[#26332D] p-3 font-black">Avançar para a próxima etapa</button>
+  <p id="audenia-admin-status" class="text-sm" role="status" aria-live="polite"></p>
+ </div>
+</div>
 <p id="error" class="text-sm text-red-700 mt-3" role="status"></p>
 <p class="text-xs text-slate-500 mt-4">A consulta utiliza a referência e o código privado. Guarde estes dados e não os partilhe com terceiros.</p>
 <p class="text-sm text-center mt-4">Se não tiver o código ou não conseguir consultar, <a class="font-bold text-[#14532d] underline" href="https://wa.me/244951096474?text=Ol%C3%A1%20Audenia!%20Preciso%20de%20ajuda%20para%20acompanhar%20a%20minha%20encomenda." target="_blank" rel="noopener noreferrer">fale com a Audenia pelo WhatsApp</a>.</p>
@@ -81,9 +92,53 @@ form.addEventListener('submit',async e=>{
   const aviso=pedido.estado==='cancelada'?'<p class="mt-4 rounded-lg bg-red-50 border border-red-200 p-3 font-bold text-red-800">Esta encomenda foi cancelada.</p>':'';
   resultEl.innerHTML='<p class="font-bold text-[#14532d] text-base">Encomenda '+escapar(pedido.codigo)+'</p><p class="mt-2">Estado actual: <strong>'+escapar(actual)+'</strong></p><p class="mt-1 text-xs text-slate-600">Última actualização: '+escapar(new Date(pedido.atualizado_em).toLocaleString('pt-AO'))+'</p><div class="mt-5 border-t border-emerald-200 pt-5"><h2 class="font-black text-[#14532d] mb-4">Percurso da encomenda</h2><ol aria-label="Etapas da encomenda">'+lista+'</ol></div>'+aviso;
   resultEl.classList.remove('hidden');
+  await actualizarVisibilidadeAdminAudenia();
  }catch(err){errorEl.textContent='Não foi possível consultar agora. Tente novamente.';console.error(err);}
  finally{button.disabled=false;button.textContent='Consultar estado';}
 });
+
+const AUDENIA_ADMIN_EMAIL='domingosbendomanueldenny9@gmail.com';
+async function actualizarVisibilidadeAdminAudenia(){
+ const btn=document.getElementById('audenia-admin-open');
+ if(!btn||!client)return;
+ btn.classList.add('hidden');
+ try{
+  const {data:{user}}=await client.auth.getUser();
+  if(user&&String(user.email||'').toLowerCase()===AUDENIA_ADMIN_EMAIL)btn.classList.remove('hidden');
+ }catch(e){console.warn('Falha ao verificar acesso administrativo.',e);}
+}
+function abrirAdministracaoAudenia(){
+ client.auth.getUser().then(({data:{user}})=>{
+  if(!user||String(user.email||'').toLowerCase()!==AUDENIA_ADMIN_EMAIL){
+   document.getElementById('audenia-admin-open').classList.add('hidden');
+   errorEl.textContent='Entre primeiro com a conta administradora autorizada.';
+   return;
+  }
+  document.getElementById('audenia-admin-codigo').value=refInput.value.trim().toUpperCase();
+  document.getElementById('audenia-admin-token').value=tokenInput.value.trim();
+  document.getElementById('audenia-admin-modal').classList.remove('hidden');
+ });
+}
+function fecharAdministracaoAudenia(){document.getElementById('audenia-admin-modal').classList.add('hidden');}
+async function avancarEncomendaAudenia(){
+ const codigo=document.getElementById('audenia-admin-codigo').value.trim().toUpperCase();
+ const token=document.getElementById('audenia-admin-token').value.trim();
+ const status=document.getElementById('audenia-admin-status');
+ const btn=document.getElementById('audenia-admin-advance');
+ if(!codigo||!token){status.textContent='Introduza a referência e o código privado.';return;}
+ btn.disabled=true;btn.textContent='A actualizar...';status.textContent='A validar autorização e encomenda...';
+ try{
+  const {data:{user},error:authError}=await client.auth.getUser();
+  if(authError||!user||String(user.email||'').toLowerCase()!==AUDENIA_ADMIN_EMAIL)throw new Error('Acesso recusado. Entre com a conta administradora autorizada.');
+  const {data,error}=await db.rpc('avancar_estado_encomenda',{p_codigo:codigo,p_token:token});
+  if(error)throw error;
+  const pedido=Array.isArray(data)?data[0]:data;
+  status.textContent=pedido?'Encomenda '+pedido.codigo+' actualizada para: '+pedido.estado+'.':'Estado actualizado.';
+  document.getElementById('audenia-admin-token').value='';
+ }catch(e){status.textContent=e?.message||'Não foi possível actualizar a encomenda.';}
+ finally{btn.disabled=false;btn.textContent='Avançar para a próxima etapa';}
+}
+client?.auth.onAuthStateChange(()=>{actualizarVisibilidadeAdminAudenia();});
 </script>
 </body>
 </html>
