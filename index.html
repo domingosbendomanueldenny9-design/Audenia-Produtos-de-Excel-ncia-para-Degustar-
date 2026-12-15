@@ -1002,7 +1002,26 @@
             </label>
             <select id="cesto-distancia" onchange="atualizarTudo()" class="w-full rounded-xl border-2 border-[#E9D89B] bg-white px-3 py-2.5 text-sm font-bold text-slate-800 focus:border-[#287A36] focus:outline-none">
               <option value="" selected disabled>Seleccione a distância da entrega</option>
-              ${Array.from({length:20},(_,i)=>{const km=(i+1)*6;return `<option value="${km}">${km} km — ${(i+1)*500} Kz</option>`;}).join('')}
+              <option value="6">6 km — 500 Kz</option>
+              <option value="12">12 km — 1000 Kz</option>
+              <option value="18">18 km — 1500 Kz</option>
+              <option value="24">24 km — 2000 Kz</option>
+              <option value="30">30 km — 2500 Kz</option>
+              <option value="36">36 km — 3000 Kz</option>
+              <option value="42">42 km — 3500 Kz</option>
+              <option value="48">48 km — 4000 Kz</option>
+              <option value="54">54 km — 4500 Kz</option>
+              <option value="60">60 km — 5000 Kz</option>
+              <option value="66">66 km — 5500 Kz</option>
+              <option value="72">72 km — 6000 Kz</option>
+              <option value="78">78 km — 6500 Kz</option>
+              <option value="84">84 km — 7000 Kz</option>
+              <option value="90">90 km — 7500 Kz</option>
+              <option value="96">96 km — 8000 Kz</option>
+              <option value="102">102 km — 8500 Kz</option>
+              <option value="108">108 km — 9000 Kz</option>
+              <option value="114">114 km — 9500 Kz</option>
+              <option value="120">120 km — 10000 Kz</option>
             </select>
             <p class="mt-1 text-[11px] leading-relaxed text-slate-500">Origem: Mercado Papá Simão. A taxa é de 500 Kz por cada 6 km; distâncias intermédias são arredondadas para o bloco seguinte.</p>
           </div>
