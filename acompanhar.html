@@ -29,8 +29,6 @@ body{font-family:Inter,system-ui,sans-serif;background:#faf7f2;color:#1e293b}
 <button id="submit" class="w-full bg-[#14532d] text-white font-black rounded-xl p-3">Consultar estado</button>
 </form>
 <div id="result" class="hidden mt-5 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm" aria-live="polite"></div>
-<button id="admin-advance" type="button" class="hidden w-full mt-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-black p-3" aria-label="Avançar estado da encomenda">🔒 Avançar encomenda para a próxima etapa</button>
-<p id="admin-msg" class="hidden text-xs text-center mt-2" role="status"></p>
 <p id="error" class="text-sm text-red-700 mt-3" role="status"></p>
 <p class="text-xs text-slate-500 mt-4">A consulta utiliza a referência e o código privado. Guarde estes dados e não os partilhe com terceiros.</p>
 <p class="text-sm text-center mt-4">Se não tiver o código ou não conseguir consultar, <a class="font-bold text-[#14532d] underline" href="https://wa.me/244951096474?text=Ol%C3%A1%20Audenia!%20Preciso%20de%20ajuda%20para%20acompanhar%20a%20minha%20encomenda." target="_blank" rel="noopener noreferrer">fale com a Audenia pelo WhatsApp</a>.</p>
@@ -49,8 +47,6 @@ const tokenInput=document.getElementById('token');
 const button=document.getElementById('submit');
 const errorEl=document.getElementById('error');
 const resultEl=document.getElementById('result');
-const adminAdvance=document.getElementById('admin-advance');
-const adminMsg=document.getElementById('admin-msg');
 refInput.value=(params.get('ref')||'').toUpperCase();
 tokenInput.value=params.get('token')||'';
 const etapas=[
@@ -61,28 +57,6 @@ const etapas=[
  {id:'entregue',nome:'Entregue'}
 ];
 const escapar=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-async function verificarPermissaoAdmin(){
- adminAdvance.classList.add('hidden');adminMsg.classList.add('hidden');
- if(!db)return;
- try{
-  const {data:{user},error}=await client.auth.getUser();
-  if(error||!user)return;
-  const {data,error:adminError}=await db.from('administradores').select('user_id').eq('user_id',user.id).eq('ativo',true).maybeSingle();
-  if(!adminError&&data){adminAdvance.classList.remove('hidden');}
- }catch(e){console.warn('Verificação de administrador indisponível.',e);}
-}
-adminAdvance.addEventListener('click',async()=>{
- const codigo=refInput.value.trim().toUpperCase(),token=tokenInput.value.trim();
- if(!codigo||!token)return;
- adminAdvance.disabled=true;adminAdvance.textContent='A actualizar...';adminMsg.classList.remove('hidden');adminMsg.textContent='A validar autorização e actualizar a etapa...';
- try{
-  const {data,error}=await db.rpc('avancar_estado_encomenda',{p_codigo:codigo,p_token:token});
-  if(error)throw error;
-  adminMsg.textContent='Etapa actualizada com sucesso.';
-  await form.requestSubmit();
- }catch(e){adminMsg.textContent=e?.message||'Não foi possível actualizar a encomenda.';}
- finally{adminAdvance.disabled=false;adminAdvance.textContent='🔒 Avançar encomenda para a próxima etapa';}
-});
 form.addEventListener('submit',async e=>{
  e.preventDefault(); errorEl.textContent=''; resultEl.classList.add('hidden');
  const codigo=refInput.value.trim().toUpperCase(); const token=tokenInput.value.trim();
@@ -107,7 +81,6 @@ form.addEventListener('submit',async e=>{
   const aviso=pedido.estado==='cancelada'?'<p class="mt-4 rounded-lg bg-red-50 border border-red-200 p-3 font-bold text-red-800">Esta encomenda foi cancelada.</p>':'';
   resultEl.innerHTML='<p class="font-bold text-[#14532d] text-base">Encomenda '+escapar(pedido.codigo)+'</p><p class="mt-2">Estado actual: <strong>'+escapar(actual)+'</strong></p><p class="mt-1 text-xs text-slate-600">Última actualização: '+escapar(new Date(pedido.atualizado_em).toLocaleString('pt-AO'))+'</p><div class="mt-5 border-t border-emerald-200 pt-5"><h2 class="font-black text-[#14532d] mb-4">Percurso da encomenda</h2><ol aria-label="Etapas da encomenda">'+lista+'</ol></div>'+aviso;
   resultEl.classList.remove('hidden');
-  await verificarPermissaoAdmin();
  }catch(err){errorEl.textContent='Não foi possível consultar agora. Tente novamente.';console.error(err);}
  finally{button.disabled=false;button.textContent='Consultar estado';}
 });
