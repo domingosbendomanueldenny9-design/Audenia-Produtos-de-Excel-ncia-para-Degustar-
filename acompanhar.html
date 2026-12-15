@@ -29,7 +29,12 @@ body{font-family:Inter,system-ui,sans-serif;background:#faf7f2;color:#1e293b}
 <button id="submit" class="w-full bg-[#14532d] text-white font-black rounded-xl p-3">Consultar estado</button>
 </form>
 <div id="result" class="hidden mt-5 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm" aria-live="polite"></div>
-<div id="admin-controls" class="hidden mt-4 rounded-xl border border-amber-300 bg-amber-50 p-4"><p id="admin-label" class="text-sm font-bold text-[#14532d] mb-3">Acesso de administrador activo.</p><button id="advance-order" type="button" class="w-full bg-[#D9A441] text-[#17451F] font-black rounded-xl p-3">Actualizar encomenda</button><p id="admin-msg" class="text-sm mt-2" role="status"></p></div><div id="admin-login" class="hidden mt-4 text-center"><a href="./admin.html" class="font-bold text-[#14532d] underline">Entrar como administrador para actualizar</a></div>
+<div id="admin-controls" class="hidden mt-4 rounded-xl border border-amber-300 bg-amber-50 p-4">
+<label for="admin-secret" class="block text-sm font-bold text-[#14532d] mb-2">Acesso reservado ao administrador</label>
+<input id="admin-secret" type="password" autocomplete="current-password" placeholder="Código privado de administrador" class="w-full border border-amber-300 rounded-xl p-3">
+<button id="advance-order" type="button" class="w-full mt-3 bg-[#D9A441] text-[#17451F] font-black rounded-xl p-3">Actualizar encomenda</button>
+<p id="admin-msg" class="text-sm mt-2" role="status"></p>
+</div>
 <p id="error" class="text-sm text-red-700 mt-3" role="status"></p>
 <p class="text-xs text-slate-500 mt-4">A consulta utiliza a referência e o código privado. Guarde estes dados e não os partilhe com terceiros.</p>
 <p class="text-sm text-center mt-4">Se não tiver o código ou não conseguir consultar, <a class="font-bold text-[#14532d] underline" href="https://wa.me/244951096474?text=Ol%C3%A1%20Audenia!%20Preciso%20de%20ajuda%20para%20acompanhar%20a%20minha%20encomenda." target="_blank" rel="noopener noreferrer">fale com a Audenia pelo WhatsApp</a>.</p>
@@ -49,23 +54,10 @@ const button=document.getElementById('submit');
 const errorEl=document.getElementById('error');
 const resultEl=document.getElementById('result');
 const adminControls=document.getElementById('admin-controls');
-const adminLogin=document.getElementById('admin-login');
+const adminSecret=document.getElementById('admin-secret');
 const advanceButton=document.getElementById('advance-order');
 const adminMsg=document.getElementById('admin-msg');
-let adminAllowed=false;
-let currentOrderCode='';
-async function verificarAdministrador(){
- try{
-  const {data:{session}}=await client.auth.getSession();
-  if(!session?.user)return false;
-  const {data,error}=await db.from('administradores').select('user_id').eq('user_id',session.user.id).eq('ativo',true).maybeSingle();
-  if(error)throw error;
-  return !!data;
- }catch(err){console.error('Verificação de administrador:',err);return false;}
-}
-
-refInput.value=(params.get('ref')||'').toUpperCase();
-tokenInput.value=params.get('token')||'';
+let currentOrder=null;
 const etapas=[
  {id:'pendente',nome:'Pendente de confirmação'},
  {id:'confirmada',nome:'Confirmada'},
@@ -74,8 +66,28 @@ const etapas=[
  {id:'entregue',nome:'Entregue'}
 ];
 const escapar=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function mostrarPedido(pedido){
+ currentOrder=pedido;
+ const indice=etapas.findIndex(e=>e.id===pedido.estado);
+ const actual=indice>=0?etapas[indice].nome:(pedido.estado==='cancelada'?'Cancelada':String(pedido.estado||'Estado indisponível'));
+ const lista=etapas.map((etapa,i)=>{
+  const concluida=indice>=0&&i<indice;
+  const ativa=indice===i;
+  const classe=concluida?'concluida':(ativa?'actual':'');
+  const simbolo=concluida?'✓':String(i+1);
+  const descricao=ativa?' • Estado actual':(concluida?' • Concluída':' • Por concluir');
+  return '<li class="etapa '+classe+'"><span class="circulo" aria-hidden="true">'+simbolo+'</span><span class="nome">'+etapa.nome+'<span class="block text-xs font-medium text-slate-500">'+descricao+'</span></span></li>';
+ }).join('');
+ const aviso=pedido.estado==='cancelada'?'<p class="mt-4 rounded-lg bg-red-50 border border-red-200 p-3 font-bold text-red-800">Esta encomenda foi cancelada.</p>':'';
+ resultEl.innerHTML='<p class="font-bold text-[#14532d] text-base">Encomenda '+escapar(pedido.codigo)+'</p><p class="mt-2">Estado actual: <strong>'+escapar(actual)+'</strong></p><p class="mt-1 text-xs text-slate-600">Última actualização: '+escapar(new Date(pedido.atualizado_em).toLocaleString("pt-AO"))+'</p><div class="mt-5 border-t border-emerald-200 pt-5"><h2 class="font-black text-[#14532d] mb-4">Percurso da encomenda</h2><ol aria-label="Etapas da encomenda">'+lista+'</ol></div>'+aviso;
+ resultEl.classList.remove('hidden');
+ adminControls.classList.toggle('hidden',!(indice>=0&&indice<4));
+ adminMsg.textContent='';
+}
+refInput.value=(params.get('ref')||'').toUpperCase();
+tokenInput.value=params.get('token')||'';
 form.addEventListener('submit',async e=>{
- e.preventDefault(); errorEl.textContent=''; resultEl.classList.add('hidden');
+ e.preventDefault(); errorEl.textContent=''; resultEl.classList.add('hidden'); adminControls.classList.add('hidden');
  const codigo=refInput.value.trim().toUpperCase(); const token=tokenInput.value.trim();
  if(!db){errorEl.textContent='Não foi possível ligar ao serviço. Tente novamente mais tarde.';return;}
  if(!codigo||!token){errorEl.textContent='Introduza a referência e o código privado.';return;}
@@ -85,23 +97,34 @@ form.addEventListener('submit',async e=>{
   if(error)throw error;
   const pedido=Array.isArray(data)?data[0]:data;
   if(!pedido){errorEl.textContent='Não foi encontrada uma encomenda com estes dados. Confirme a referência e o código privado.';return;}
-  currentOrderCode=pedido.codigo;\n  adminAllowed=await verificarAdministrador();\n  adminControls.classList.toggle('hidden',!adminAllowed);\n  adminLogin.classList.toggle('hidden',adminAllowed);\n  adminMsg.textContent='';\n  const indice=etapas.findIndex(e=>e.id===pedido.estado);
-  const actual=indice>=0?etapas[indice].nome:(pedido.estado==='cancelada'?'Cancelada':String(pedido.estado||'Estado indisponível'));
-  const lista=etapas.map((etapa,i)=>{
-   const concluida=indice>=0&&i<indice;
-   const ativa=indice===i;
-   const classe=concluida?'concluida':(ativa?'actual':'');
-   const simbolo=concluida?'✓':String(i+1);
-   const descricao=ativa?' • Estado actual':(concluida?' • Concluída':' • Por concluir');
-   return '<li class="etapa '+classe+'"><span class="circulo" aria-hidden="true">'+simbolo+'</span><span class="nome">'+etapa.nome+'<span class="block text-xs font-medium text-slate-500">'+descricao+'</span></span></li>';
-  }).join('');
-  const aviso=pedido.estado==='cancelada'?'<p class="mt-4 rounded-lg bg-red-50 border border-red-200 p-3 font-bold text-red-800">Esta encomenda foi cancelada.</p>':'';
-  resultEl.innerHTML='<p class="font-bold text-[#14532d] text-base">Encomenda '+escapar(pedido.codigo)+'</p><p class="mt-2">Estado actual: <strong>'+escapar(actual)+'</strong></p><p class="mt-1 text-xs text-slate-600">Última actualização: '+escapar(new Date(pedido.atualizado_em).toLocaleString('pt-AO'))+'</p><div class="mt-5 border-t border-emerald-200 pt-5"><h2 class="font-black text-[#14532d] mb-4">Percurso da encomenda</h2><ol aria-label="Etapas da encomenda">'+lista+'</ol></div>'+aviso;
-  resultEl.classList.remove('hidden');
+  mostrarPedido(pedido);
  }catch(err){errorEl.textContent='Não foi possível consultar agora. Tente novamente.';console.error(err);}
  finally{button.disabled=false;button.textContent='Consultar estado';}
 });
-
+advanceButton.addEventListener('click',async()=>{
+ errorEl.textContent='';
+ adminMsg.textContent='';
+ if(!currentOrder){adminMsg.textContent='Consulte primeiro uma encomenda.';return;}
+ const secret=adminSecret.value.trim();
+ if(!secret){adminMsg.textContent='Introduza o código de administrador.';return;}
+ advanceButton.disabled=true;advanceButton.textContent='A actualizar...';
+ try{
+  const {data,error}=await client.functions.invoke('audenia-produtos-avancar-encomenda',{
+   body:{codigo:currentOrder.codigo,token:tokenInput.value.trim()},
+   headers:{'x-admin-secret':secret}
+  });
+  if(error)throw error;
+  if(!data?.success||!data?.pedido)throw new Error(data?.error||'Não foi possível avançar.');
+  mostrarPedido(data.pedido);
+  adminSecret.value='';
+  adminMsg.textContent='Encomenda actualizada com sucesso.';
+ }catch(err){
+  adminMsg.textContent=err?.context?.error||err?.message||'Não foi possível actualizar. Verifique o código e tente novamente.';
+  console.error(err);
+ }finally{
+  advanceButton.disabled=false;advanceButton.textContent='Actualizar encomenda';
+ }
+});
 </script>
 </body>
 </html>
