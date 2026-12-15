@@ -2516,8 +2516,30 @@
           data:new Date().toLocaleString('pt-PT'),cliente:nome,telefone,total:Number(data.total),
           itens:{...cestoKg},mensagem,waUrl,trackingUrl:trackingUrl.toString()
         });
+
+        // Envia automaticamente a encomenda para o email da Audenia.
+        let emailEnviado = false;
+        try {
+          const respostaEmail = await fetch('https://audenia-produtos-email.domingosbendomanueldenny9.workers.dev', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              codigo: data.codigo,
+              dados: ultimaEncomendaPDFCliente.dados
+            })
+          });
+          emailEnviado = respostaEmail.ok;
+          if (!emailEnviado) {
+            console.error('Falha no envio do email da encomenda:', await respostaEmail.text());
+          }
+        } catch (erroEmail) {
+          console.error('Não foi possível contactar o serviço de email:', erroEmail);
+        }
+
         abrirModalConfirmacao(mensagem,waUrl,'Encomenda registada — '+data.codigo);
-        mostrarToast('Encomenda registada. Use o único botão para gerar e partilhar o PDF com a Audenia.');
+        mostrarToast(emailEnviado
+          ? 'Encomenda registada e enviada por email à Audenia.'
+          : 'Encomenda registada, mas o email não foi enviado. Contacte a Audenia por outro meio.');
       } catch(erro) {
         mostrarErroCesto(erro.message||'Falha ao registar a encomenda. Tente novamente.');
       } finally {
