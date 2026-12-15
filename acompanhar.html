@@ -29,6 +29,7 @@ body{font-family:Inter,system-ui,sans-serif;background:#faf7f2;color:#1e293b}
 <button id="submit" class="w-full bg-[#14532d] text-white font-black rounded-xl p-3">Consultar estado</button>
 </form>
 <div id="result" class="hidden mt-5 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm" aria-live="polite"></div>
+<div id="admin-controls" class="hidden mt-4 rounded-xl border border-amber-300 bg-amber-50 p-4"><p id="admin-label" class="text-sm font-bold text-[#14532d] mb-3">Acesso de administrador activo.</p><button id="advance-order" type="button" class="w-full bg-[#D9A441] text-[#17451F] font-black rounded-xl p-3">Actualizar encomenda</button><p id="admin-msg" class="text-sm mt-2" role="status"></p></div><div id="admin-login" class="hidden mt-4 text-center"><a href="./admin.html" class="font-bold text-[#14532d] underline">Entrar como administrador para actualizar</a></div>
 <p id="error" class="text-sm text-red-700 mt-3" role="status"></p>
 <p class="text-xs text-slate-500 mt-4">A consulta utiliza a referência e o código privado. Guarde estes dados e não os partilhe com terceiros.</p>
 <p class="text-sm text-center mt-4">Se não tiver o código ou não conseguir consultar, <a class="font-bold text-[#14532d] underline" href="https://wa.me/244951096474?text=Ol%C3%A1%20Audenia!%20Preciso%20de%20ajuda%20para%20acompanhar%20a%20minha%20encomenda." target="_blank" rel="noopener noreferrer">fale com a Audenia pelo WhatsApp</a>.</p>
@@ -47,6 +48,22 @@ const tokenInput=document.getElementById('token');
 const button=document.getElementById('submit');
 const errorEl=document.getElementById('error');
 const resultEl=document.getElementById('result');
+const adminControls=document.getElementById('admin-controls');
+const adminLogin=document.getElementById('admin-login');
+const advanceButton=document.getElementById('advance-order');
+const adminMsg=document.getElementById('admin-msg');
+let adminAllowed=false;
+let currentOrderCode='';
+async function verificarAdministrador(){
+ try{
+  const {data:{session}}=await client.auth.getSession();
+  if(!session?.user)return false;
+  const {data,error}=await db.from('administradores').select('user_id').eq('user_id',session.user.id).eq('ativo',true).maybeSingle();
+  if(error)throw error;
+  return !!data;
+ }catch(err){console.error('Verificação de administrador:',err);return false;}
+}
+
 refInput.value=(params.get('ref')||'').toUpperCase();
 tokenInput.value=params.get('token')||'';
 const etapas=[
@@ -68,7 +85,7 @@ form.addEventListener('submit',async e=>{
   if(error)throw error;
   const pedido=Array.isArray(data)?data[0]:data;
   if(!pedido){errorEl.textContent='Não foi encontrada uma encomenda com estes dados. Confirme a referência e o código privado.';return;}
-  const indice=etapas.findIndex(e=>e.id===pedido.estado);
+  currentOrderCode=pedido.codigo;\n  adminAllowed=await verificarAdministrador();\n  adminControls.classList.toggle('hidden',!adminAllowed);\n  adminLogin.classList.toggle('hidden',adminAllowed);\n  adminMsg.textContent='';\n  const indice=etapas.findIndex(e=>e.id===pedido.estado);
   const actual=indice>=0?etapas[indice].nome:(pedido.estado==='cancelada'?'Cancelada':String(pedido.estado||'Estado indisponível'));
   const lista=etapas.map((etapa,i)=>{
    const concluida=indice>=0&&i<indice;
