@@ -1165,6 +1165,8 @@
         A sua encomenda foi registada. A Audenia receberá os dados automaticamente por e-mail.
       </p>
 
+      <a id="confirmacao-acompanhar-btn" href="#" class="hidden block w-full rounded-xl bg-[#14532d] hover:bg-[#17451F] text-white text-center font-black py-3 px-4 shadow-md" rel="noopener">📦 Acompanhar a encomenda</a>
+      <p class="text-xs text-center text-slate-500">Consulte as etapas e o estado actualizado da sua encomenda.</p>
       <pre id="confirmacao-texto" class="hidden" aria-hidden="true"></pre>
     </div>
   </div>
@@ -2529,7 +2531,7 @@
           console.error('Não foi possível contactar o serviço de email:', erroEmail);
         }
 
-        abrirModalConfirmacao(mensagem,waUrl,'Encomenda registada — '+data.codigo);
+        abrirModalConfirmacao(mensagem,waUrl,'Encomenda registada — '+data.codigo,trackingUrl.toString());
         mostrarToast(emailEnviado
           ? 'Encomenda registada e enviada por email à Audenia.'
           : 'Encomenda registada, mas o email não foi enviado. Contacte a Audenia por outro meio.');
@@ -2606,10 +2608,20 @@
       window.location.href = url;
     }
 
-    function abrirModalConfirmacao(mensagem, waUrl, titulo = 'Notificação Gerada — 951 096 474') {
+    function abrirModalConfirmacao(mensagem, waUrl, titulo = 'Notificação Gerada — 951 096 474', trackingUrl = '') {
       fecharTodasJanelasAudenia('modal-confirmacao');
       document.getElementById('confirmacao-titulo').textContent = titulo;
       document.getElementById('confirmacao-texto').textContent = mensagem;
+      const botaoAcompanhar = document.getElementById('confirmacao-acompanhar-btn');
+      if (botaoAcompanhar) {
+        if (trackingUrl) {
+          botaoAcompanhar.href = trackingUrl;
+          botaoAcompanhar.classList.remove('hidden');
+        } else {
+          botaoAcompanhar.removeAttribute('href');
+          botaoAcompanhar.classList.add('hidden');
+        }
+      }
       document.getElementById('modal-confirmacao')?.classList.remove('hidden');
     }
 
