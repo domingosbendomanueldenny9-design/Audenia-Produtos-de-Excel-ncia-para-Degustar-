@@ -4,10 +4,23 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14532d">
 <title>Acompanhar Encomenda | Audenia</title><script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>body{font-family:Inter,system-ui,sans-serif;background:#faf7f2;color:#1e293b}:focus-visible{outline:3px solid #d97706;outline-offset:2px}</style>
+<style>
+body{font-family:Inter,system-ui,sans-serif;background:#faf7f2;color:#1e293b}
+:focus-visible{outline:3px solid #d97706;outline-offset:2px}
+.etapa{position:relative;display:flex;align-items:flex-start;gap:12px;padding-bottom:22px}
+.etapa:last-child{padding-bottom:0}
+.etapa:not(:last-child)::after{content:"";position:absolute;left:15px;top:32px;bottom:0;width:3px;background:#dbe5dd}
+.etapa.concluida:not(:last-child)::after{background:#15803d}
+.etapa .circulo{z-index:1;display:flex;align-items:center;justify-content:center;flex:0 0 32px;height:32px;border:2px solid #cbd5e1;border-radius:50%;background:#fff;color:#64748b;font-weight:900}
+.etapa.concluida .circulo{background:#15803d;border-color:#15803d;color:white}
+.etapa.actual .circulo{border:3px solid #d97706;background:#fff7ed;color:#9a3412}
+.etapa .nome{font-weight:700;color:#64748b;padding-top:5px}
+.etapa.concluida .nome,.etapa.actual .nome{color:#14532d}
+.etapa.actual .nome{font-weight:900}
+</style>
 </head>
 <body class="min-h-screen">
-<header class="bg-[#14532d] text-white border-b-4 border-[#d97706]"><div class="max-w-3xl mx-auto px-4 py-6"><p class="text-xs uppercase tracking-widest text-amber-200 font-bold">Audenia • Produtos de Excelência</p><h1 class="text-2xl sm:text-3xl font-black">Acompanhar encomenda</h1><p class="text-sm text-emerald-100 mt-1">Consulte o estado actual do seu pedido.</p></div></header>
+<header class="bg-[#14532d] text-white border-b-4 border-[#d97706]"><div class="max-w-3xl mx-auto px-4 py-6"><p class="text-xs uppercase tracking-widest text-amber-200 font-bold">Audenia • Produtos de Excelência</p><h1 class="text-2xl sm:text-3xl font-black">Acompanhar encomenda</h1><p class="text-sm text-emerald-100 mt-1">Consulte o percurso da sua encomenda.</p></div></header>
 <main class="max-w-xl mx-auto p-4 sm:p-6">
 <section class="bg-white rounded-2xl border border-amber-200 shadow-sm p-5 sm:p-7">
 <form id="track-form" class="space-y-4">
@@ -36,7 +49,14 @@ const errorEl=document.getElementById('error');
 const resultEl=document.getElementById('result');
 refInput.value=(params.get('ref')||'').toUpperCase();
 tokenInput.value=params.get('token')||'';
-const estados={pendente:'Pendente de confirmação',confirmada:'Confirmada',em_preparacao:'Em preparação',enviada:'Enviada para entrega',entregue:'Entregue',cancelada:'Cancelada'};
+const etapas=[
+ {id:'pendente',nome:'Pendente de confirmação'},
+ {id:'confirmada',nome:'Confirmada'},
+ {id:'em_preparacao',nome:'Em preparação'},
+ {id:'enviada',nome:'Enviada'},
+ {id:'entregue',nome:'Entregue'}
+];
+const escapar=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 form.addEventListener('submit',async e=>{
  e.preventDefault(); errorEl.textContent=''; resultEl.classList.add('hidden');
  const codigo=refInput.value.trim().toUpperCase(); const token=tokenInput.value.trim();
@@ -48,8 +68,18 @@ form.addEventListener('submit',async e=>{
   if(error)throw error;
   const pedido=Array.isArray(data)?data[0]:data;
   if(!pedido){errorEl.textContent='Não foi encontrada uma encomenda com estes dados. Confirme a referência e o código privado.';return;}
-  const estado=estados[pedido.estado]||pedido.estado;
-  resultEl.innerHTML='<p class="font-bold text-[#14532d]">Encomenda '+String(pedido.codigo).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))+'</p><p class="mt-2">Estado actual: <strong>'+estado+'</strong></p><p class="mt-1 text-xs text-slate-600">Última actualização: '+new Date(pedido.atualizado_em).toLocaleString('pt-AO')+'</p>';
+  const indice=etapas.findIndex(e=>e.id===pedido.estado);
+  const actual=indice>=0?etapas[indice].nome:(pedido.estado==='cancelada'?'Cancelada':String(pedido.estado||'Estado indisponível'));
+  const lista=etapas.map((etapa,i)=>{
+   const concluida=indice>=0&&i<indice;
+   const ativa=indice===i;
+   const classe=concluida?'concluida':(ativa?'actual':'');
+   const simbolo=concluida?'✓':String(i+1);
+   const descricao=ativa?' • Estado actual':(concluida?' • Concluída':' • Por concluir');
+   return '<li class="etapa '+classe+'"><span class="circulo" aria-hidden="true">'+simbolo+'</span><span class="nome">'+etapa.nome+'<span class="block text-xs font-medium text-slate-500">'+descricao+'</span></span></li>';
+  }).join('');
+  const aviso=pedido.estado==='cancelada'?'<p class="mt-4 rounded-lg bg-red-50 border border-red-200 p-3 font-bold text-red-800">Esta encomenda foi cancelada.</p>':'';
+  resultEl.innerHTML='<p class="font-bold text-[#14532d] text-base">Encomenda '+escapar(pedido.codigo)+'</p><p class="mt-2">Estado actual: <strong>'+escapar(actual)+'</strong></p><p class="mt-1 text-xs text-slate-600">Última actualização: '+escapar(new Date(pedido.atualizado_em).toLocaleString('pt-AO'))+'</p><div class="mt-5 border-t border-emerald-200 pt-5"><h2 class="font-black text-[#14532d] mb-4">Percurso da encomenda</h2><ol aria-label="Etapas da encomenda">'+lista+'</ol></div>'+aviso;
   resultEl.classList.remove('hidden');
  }catch(err){errorEl.textContent='Não foi possível consultar agora. Tente novamente.';console.error(err);}
  finally{button.disabled=false;button.textContent='Consultar estado';}
