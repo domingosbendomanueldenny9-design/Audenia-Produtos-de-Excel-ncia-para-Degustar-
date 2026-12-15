@@ -774,10 +774,10 @@
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2 text-sm text-[#EFF7E8]">
         <div class="bg-[#10351B]/70 rounded-2xl p-5 border border-[#D9A441]/25 space-y-1.5">
-          <h3 class="text-base font-black text-[#D9A441]">Faixas de Deslocamento (Base 1.000 Kzs + Distância)</h3>
-          <p>• <strong>Curta distância:</strong> +500 Kzs (Total 1.500 Kzs)</p>
-          <p>• <strong>Distância média:</strong> +1.200 Kzs (Total 2.200 Kzs)</p>
-          <p>• <strong>Distância longa:</strong> +2.500 Kzs (Total 3.500 Kzs)</p>
+          <h3 class="text-base font-black text-[#D9A441]">Taxa de entrega por distância</h3>
+          <p>• <strong>Até 6 km:</strong> 500 Kzs</p>
+          <p>• <strong>Até 12 km:</strong> 1.000 Kzs</p>
+          <p>• <strong>Até 18 km:</strong> 1.500 Kzs<br>• <strong>Até 24 km:</strong> 2.000 Kzs<br>• <strong>Até 30 km:</strong> 2.500 Kzs</p>
         </div>
         <div class="bg-[#10351B]/70 rounded-2xl p-5 border border-[#D9A441]/25 space-y-1.5">
           <h3 class="text-base font-black text-[#D9A441]">Janelas Horárias & Atendimento</h3>
@@ -802,7 +802,7 @@
         </details>
         <details class="group rounded-2xl bg-white border border-[#E9D89B] p-4 shadow-sm">
           <summary class="cursor-pointer list-none flex items-center justify-between gap-3 font-black text-slate-900">Quanto custa a entrega?<span class="text-[#D9A441] text-xl">＋</span></summary>
-          <p class="pt-3 text-sm text-slate-600 leading-relaxed">A taxa tem uma base de 1.000 Kzs, acrescida da distância: curta distância +500 Kzs; média +1.200 Kzs; longa +2.500 Kzs. Confirme o valor com a equipa antes de concluir o pedido.</p>
+          <p class="pt-3 text-sm text-slate-600 leading-relaxed">A taxa é de 500 Kzs por cada 6 km: até 6 km custa 500 Kzs; até 12 km custa 1.000 Kzs; até 18 km custa 1.500 Kzs; até 24 km custa 2.000 Kzs, e assim sucessivamente.</p>
         </details>
         <details class="group rounded-2xl bg-white border border-[#E9D89B] p-4 shadow-sm">
           <summary class="cursor-pointer list-none flex items-center justify-between gap-3 font-black text-slate-900">Como faço uma encomenda?<span class="text-[#D9A441] text-xl">＋</span></summary>
@@ -998,12 +998,13 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
             <label for="cesto-distancia" class="block text-xs font-black uppercase text-slate-700 mb-1">
-              Entrega — taxa base provisória
+              Distância da entrega
             </label>
             <select id="cesto-distancia" onchange="atualizarTudo()" class="w-full rounded-xl border-2 border-[#E9D89B] bg-white px-3 py-2.5 text-sm font-bold text-slate-800 focus:border-[#287A36] focus:outline-none">
-              <option value="0">Rota a confirmar pela equipa Audenia</option>
+              <option value="" selected disabled>Seleccione a distância da entrega</option>
+              ${Array.from({length:20},(_,i)=>{const km=(i+1)*6;return `<option value="${km}">${km} km — ${(i+1)*500} Kz</option>`;}).join('')}
             </select>
-            <p class="mt-1 text-[11px] leading-relaxed text-slate-500">Origem: Mercado Papá Simão. A taxa final da rota será confirmada pela equipa antes da entrega.</p>
+            <p class="mt-1 text-[11px] leading-relaxed text-slate-500">Origem: Mercado Papá Simão. A taxa é de 500 Kz por cada 6 km; distâncias intermédias são arredondadas para o bloco seguinte.</p>
           </div>
 
           <div>
@@ -1087,8 +1088,8 @@
             <strong id="cesto-subtotal">0 Kzs</strong>
           </div>
           <div class="flex justify-between">
-            <span class="text-[#E1EED7]">Taxa base provisória (rota a confirmar):</span>
-            <strong id="cesto-taxa">1.000 Kzs</strong>
+            <span class="text-[#E1EED7]">Taxa de entrega:</span>
+            <strong id="cesto-taxa">Seleccione a distância</strong>
           </div>
           <div class="flex justify-between text-lg font-black text-[#D9A441] pt-2 border-t border-[#1E5A2A]">
             <span>Total Estimado:</span>
@@ -1641,8 +1642,8 @@
     const IBAN_NUM = '000600008644279130188';
     const FACEBOOK_NOME = 'Audenia Produtos de Excelência para degustar';
     const PEDIDO_MINIMO = 5000;
-    const TAXA_BASE = 1000;
-    const TAXA_POR_KM = 200;
+    const TAXA_BASE = 0;
+    const TAXA_POR_BLOCO_6KM = 500;
     const ORIGEM_ENTREGAS = 'Mercado Papá Simão, Mulenvos, Luanda';
     const STORAGE_HISTORICO = 'audenia_historico_pedidos_v3';
     const STORAGE_CHECKLIST = 'audenia_checklist_equipa_v2';
@@ -1650,7 +1651,7 @@
 
     const CHECKLIST_ITENS = [
       { id: 'chk-1', texto: 'Conferir peso exato em kg/sacos de cada grão e farinha antes de embalar.' },
-      { id: 'chk-2', texto: 'Validar pedido mínimo de 5.000 Kzs e taxa de entrega (1.000 Kzs + distância).' },
+      { id: 'chk-2', texto: 'Validar pedido mínimo de 5.000 Kzs e taxa de entrega (500 Kzs por cada 6 km).' },
       { id: 'chk-3', texto: 'Confirmar ponto de referência obrigatório e janela de horário selecionada.' },
       { id: 'chk-4', texto: 'Verificar confirmação/sinal prévio em pedidos de eventos e revenda.' },
       { id: 'chk-5', texto: 'Acompanhar confirmação e envio pelo WhatsApp 951 096 474.' }
@@ -2208,8 +2209,8 @@
         }
       });
 
-      const extraDist = Number(document.getElementById('cesto-distancia')?.value || 0);
-      const taxa = TAXA_BASE + extraDist;
+      const distanciaKm = Number(document.getElementById('cesto-distancia')?.value || 0);
+      const taxa = distanciaKm > 0 ? Math.ceil(distanciaKm / 6) * TAXA_POR_BLOCO_6KM : 0;
       const horario = document.getElementById('cesto-horario')?.value || 'Manhã (08:00–12:00)';
       const pagamento = document.getElementById('cesto-pagamento')?.value || 'Pagamento em Casa';
       const concluidos = CHECKLIST_ITENS.filter(i => estadoChecklist[i.id]).length;
@@ -2461,9 +2462,12 @@
       try {
         if(!audeniaLojaDB) throw new Error('A ligação segura à loja não está disponível. Tente novamente.');
         const itens=selecionados.map(prod=>({sku:prod.codigo,quantidade:Number(cestoKg[prod.id]||0)}));
+        const distanciaKm=Number(document.getElementById('cesto-distancia')?.value||0);
+        if(!distanciaKm){mostrarErroCesto('Seleccione a distância da entrega para calcular a taxa.');return;}
         const {data,error}=await audeniaLojaDB.rpc('criar_encomenda_publica',{
           p_nome:nome,p_telefone:telefone,p_endereco:referenciaEntrega,
-          p_horario:horario,p_pagamento:pagamento,p_observacoes:observacoes,p_itens:itens
+          p_horario:horario,p_pagamento:pagamento,p_observacoes:observacoes,p_itens:itens,
+          p_distancia_km:distanciaKm
         });
         if(error) throw error;
         if(!data?.codigo||!data?.token||!Array.isArray(data.produtos)) throw new Error('O servidor não devolveu os dados completos da encomenda.');
@@ -2489,7 +2493,7 @@
           '',
           '*Produtos:*',...linhasProdutos,'',
           '*Subtotal:* '+formatarKzs(data.subtotal),
-          '*Taxa base de entrega:* '+formatarKzs(data.entrega),
+          '*Taxa de entrega ('+distanciaKm+' km):* '+formatarKzs(data.entrega),
           '*TOTAL REGISTADO:* '+formatarKzs(data.total),
           '*Percurso:* '+ORIGEM_ENTREGAS+' → destino do cliente (a confirmar)',
           '*Horário:* '+horario,
