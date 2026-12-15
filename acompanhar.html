@@ -117,7 +117,9 @@ advanceButton.addEventListener('click',async()=>{
   if(!data?.success||!data?.pedido)throw new Error(data?.error||'Não foi possível avançar.');
   mostrarPedido(data.pedido);
   adminSecret.value='';
-  adminMsg.textContent='Encomenda actualizada com sucesso.';
+  adminMsg.textContent=data.emailNotificado
+   ? 'Encomenda actualizada e notificação enviada ao cliente por e-mail.'
+   : 'Encomenda actualizada. Não foi possível enviar a notificação por e-mail.';
  }catch(err){
   adminMsg.textContent=err?.context?.error||err?.message||'Não foi possível actualizar. Verifique o código e tente novamente.';
   console.error(err);
