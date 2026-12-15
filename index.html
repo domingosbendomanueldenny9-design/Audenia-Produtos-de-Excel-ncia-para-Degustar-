@@ -2556,10 +2556,21 @@
           console.error('Não foi possível contactar o serviço de email:', erroEmail);
         }
 
+        let emailClienteEnviado = false;
+        try {
+          const { data: avisoCliente, error: erroAvisoCliente } = await audeniaLojaDB.functions.invoke('audenia-produtos-notificar-cliente', {
+            body: { codigo: data.codigo, token: data.token, tipo: 'nova' }
+          });
+          emailClienteEnviado = !erroAvisoCliente && avisoCliente?.success === true;
+          if (!emailClienteEnviado) console.error('Aviso ao cliente não enviado:', erroAvisoCliente || avisoCliente);
+        } catch (erroAvisoCliente) {
+          console.error('Falha ao notificar o cliente:', erroAvisoCliente);
+        }
+
         abrirModalConfirmacao(mensagem,waUrl,'Encomenda registada — '+data.codigo,trackingUrl.toString());
-        mostrarToast(emailEnviado
-          ? 'Encomenda registada e enviada por email à Audenia.'
-          : 'Encomenda registada, mas o email não foi enviado. Contacte a Audenia por outro meio.');
+        mostrarToast(emailClienteEnviado
+          ? 'Encomenda registada. Os dados de acompanhamento foram enviados ao seu e-mail.'
+          : 'Encomenda registada, mas não foi possível enviar o e-mail de acompanhamento.');
       } catch(erro) {
         mostrarErroCesto(erro.message||'Falha ao registar a encomenda. Tente novamente.');
       } finally {
