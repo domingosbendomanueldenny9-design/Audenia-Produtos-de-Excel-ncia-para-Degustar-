@@ -1420,7 +1420,7 @@
       if (error) { mostrarToast('Não foi possível guardar os dados: ' + error.message); return; }
       mostrarToast('Os seus dados foram guardados com segurança.');
     }
-    async async function carregarEncomendasCliente() {
+    async function carregarEncomendasCliente() {
       const area = document.getElementById('conta-encomendas');
       if (!area || !utilizadorAudenia) return;
       area.innerHTML = '<p class="text-xs text-slate-500">A consultar as suas encomendas...</p>';
