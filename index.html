@@ -1105,7 +1105,7 @@
         <button type="button" onclick="finalizarCompraWhatsApp()" class="w-full py-4 px-4 rounded-xl bg-[#D9A441] hover:bg-[#FFF9E9] hover:text-[#17451F] text-white font-black text-sm sm:text-base uppercase tracking-wide shadow-lg cursor-pointer border-2 border-[#D9A441]">
           ✅ FINALIZAR A COMPRA
         </button>
-        <p class="text-center text-[11px] text-slate-500">Ao tocar, os dados da encomenda serão preparados para enviar pelo WhatsApp.</p>
+        <p class="text-center text-[11px] text-slate-500">A encomenda será registada e enviada automaticamente por e-mail à Audenia.</p>
         <div class="grid grid-cols-2 gap-2.5">
           <button type="button" onclick="limparCesto()" class="min-h-[48px] w-full rounded-xl border-2 border-red-200 bg-red-50 px-3 py-3 text-center text-sm sm:text-base font-extrabold leading-tight text-red-800 shadow-sm transition-all duration-150 hover:bg-red-100 active:translate-y-[2px] active:scale-[0.98] cursor-pointer">
             Limpar o Cesto
@@ -1162,17 +1162,10 @@
       </div>
 
       <p class="text-sm sm:text-base text-slate-600">
-        A sua encomenda foi registada. Toque no botão abaixo para abrir uma mensagem SMS já preenchida para a Audenia.
+        A sua encomenda foi registada. A Audenia receberá os dados automaticamente por e-mail.
       </p>
 
       <pre id="confirmacao-texto" class="hidden" aria-hidden="true"></pre>
-
-      <div class="grid grid-cols-1 gap-3 pt-2">
-        <button id="confirmacao-pdf-btn" type="button" onclick="gerarPDFEEnviarWhatsApp()" class="hidden w-full py-4 px-4 rounded-xl bg-[#D9A441] hover:bg-[#c99531] text-[#17451F] font-black text-sm sm:text-base">
-          📩 Enviar encomenda por SMS
-        </button>
-        <p class="text-xs text-slate-500 text-center">O SMS será preparado para +244 951 096 474. Na aplicação Mensagens, confirme os dados e toque em Enviar.</p>
-      </div>
     </div>
   </div>
 
@@ -2543,7 +2536,7 @@
       } catch(erro) {
         mostrarErroCesto(erro.message||'Falha ao registar a encomenda. Tente novamente.');
       } finally {
-        if(botaoFinalizar){botaoFinalizar.disabled=false;botaoFinalizar.textContent='Finalizar pelo WhatsApp';}
+        if(botaoFinalizar){botaoFinalizar.disabled=false;botaoFinalizar.textContent='Finalizar a compra';}
       }
     }
 
@@ -2585,16 +2578,6 @@
       mostrarToast('Orçamento preparado. Confirme o envio no WhatsApp.');
     }
 
-    function gerarPDFEEnviarWhatsApp() {
-      const pedido = ultimaEncomendaPDFCliente;
-      if (!pedido || !pedido.dados) { mostrarToast('Não há uma encomenda registada para preparar o SMS.'); return; }
-      const d = pedido.dados;
-      const produtos = (d.produtos || []).map(p => '- ' + p.nome + ': ' + p.quantidade + ' kg = ' + Number(p.subtotal || 0).toLocaleString('pt-AO') + ' Kz').join('\n');
-      const mensagem = ['NOVA ENCOMENDA AUDENIA', 'Referência: ' + pedido.codigo, 'Cliente: ' + (d.nome || ''), 'Telefone: ' + (d.telefone || ''), 'Morada: ' + (d.endereco || ''), 'Produtos:', produtos, 'Subtotal: ' + Number(d.subtotal || 0).toLocaleString('pt-AO') + ' Kz', 'Entrega: ' + Number(d.entrega || 0).toLocaleString('pt-AO') + ' Kz', 'TOTAL: ' + Number(d.total || 0).toLocaleString('pt-AO') + ' Kz', 'Horário: ' + (d.horario || ''), 'Pagamento: ' + (d.pagamento || ''), 'Acompanhamento: ' + (d.trackingUrl || '')].join('\n');
-      const separador = /iPhone|iPad|iPod/i.test(navigator.userAgent) ? '&' : '?';
-      window.location.href = 'sms:+244951096474' + separador + 'body=' + encodeURIComponent(mensagem);
-      mostrarToast('SMS preparado. Confirme os dados e toque em Enviar na aplicação Mensagens.');
-    }
     function enviarEncomendaWhatsApp() {
       const pedido = ultimaEncomendaPDFCliente;
       if (!pedido || !pedido.dados) {
@@ -2627,9 +2610,6 @@
       fecharTodasJanelasAudenia('modal-confirmacao');
       document.getElementById('confirmacao-titulo').textContent = titulo;
       document.getElementById('confirmacao-texto').textContent = mensagem;
-      const temEncomenda = !!ultimaEncomendaPDFCliente;
-      const botaoPDF = document.getElementById('confirmacao-pdf-btn');
-      if (botaoPDF) botaoPDF.classList.toggle('hidden', !temEncomenda);
       document.getElementById('modal-confirmacao')?.classList.remove('hidden');
     }
 
