@@ -730,7 +730,7 @@
             Formas de Pagamento e Contactos
           </h2>
           <p class="text-[#EFF7E8] text-sm sm:text-base mt-1">
-            Pedido mínimo: <strong class="text-[#D9A441]">5.000 Kzs</strong> • Deslocamento base: <strong class="text-[#D9A441]">1.000 Kzs + distância</strong>.
+            Pedido mínimo: <strong class="text-[#D9A441]">5.000 Kzs</strong> • Taxa de entrega: <strong class="text-[#D9A441]">500 Kzs por cada 6 km</strong>.
           </p>
         </div>
 
@@ -1613,7 +1613,7 @@
       },
       entrega: {
         titulo: '🏠 Entrega ao domicílio',
-        html: '<p>A Audenia disponibiliza entrega ao domicílio. Ao preparar a encomenda, indique a morada e uma referência clara do local de entrega.</p><p>O site apresenta uma taxa base de entrega de <strong>1.000 Kz</strong>, acrescida do valor correspondente à distância seleccionada no formulário.</p><p>Antes de confirmar, reveja a morada, o horário e o valor da entrega. A equipa poderá confirmar consigo os detalhes pelo WhatsApp.</p>',
+        html: '<p>A Audenia disponibiliza entrega ao domicílio. Ao preparar a encomenda, indique a morada e uma referência clara do local de entrega.</p><p>A taxa de entrega é de <strong>500 Kz por cada 6 km</strong>, conforme a distância seleccionada no formulário.</p><p>Antes de confirmar, reveja a morada, o horário e o valor da entrega. A equipa poderá confirmar consigo os detalhes pelo WhatsApp.</p>',
         acao: 'Preparar encomenda'
       }
     };
@@ -2377,8 +2377,8 @@
       document.getElementById('cesto-minimo-pct').textContent = `${pct}%`;
       document.getElementById('cesto-minimo-barra').style.width = `${pct}%`;
 
-      const extraDist = Number(document.getElementById('cesto-distancia')?.value || 0);
-      const taxa = TAXA_BASE + extraDist;
+      const distanciaKm = Number(document.getElementById('cesto-distancia')?.value || 0);
+      const taxa = distanciaKm > 0 ? Math.ceil(distanciaKm / 6) * TAXA_POR_BLOCO_6KM : 0;
       const total = subtotal + taxa;
 
       document.getElementById('cesto-subtotal').textContent = formatarKzs(subtotal);
