@@ -68,8 +68,24 @@ async function loadAll(){
 function resetProductForm(){editingId=null;$("product-form").reset();$("product-active").checked=true;$("product-name").focus();}
 async function enviarLinkAcesso(){const b=$("login-btn"),email=$("email").value.trim(),msg=$("login-msg");if(!email){msg.textContent="Introduza o e-mail autorizado.";return;}if(!supabase){msg.textContent="Serviço de autenticação indisponível. Actualize a página e tente novamente.";return;}b.disabled=true;b.textContent="A enviar...";msg.textContent="A contactar o serviço de autenticação...";try{const redirect="https://domingosbendomanueldenny9-design.github.io/Audenia-Produtos-de-Excel-ncia-para-Degustar-/admin.html";const {data,error}=await supabase.auth.signInWithOtp({email,options:{emailRedirectTo:redirect,shouldCreateUser:false}});if(error)throw error;msg.textContent="Pedido aceite pelo serviço. Verifique a caixa de entrada e o Spam. Se não receber, confirme se este e-mail está autorizado.";msg.className="text-sm mt-3 text-green-700";}catch(err){msg.textContent="Falha ao enviar: "+(err?.message||String(err));msg.className="text-sm mt-3 text-red-700";}finally{b.disabled=false;b.textContent="Enviar link de acesso";}} window.enviarLinkAcesso=enviarLinkAcesso;$("login-btn").addEventListener("click",e=>{e.preventDefault();enviarLinkAcesso();});$("login-form").addEventListener("submit",e=>{e.preventDefault();enviarLinkAcesso();});
 $("recovery-form").addEventListener("submit",async e=>{e.preventDefault();const p=$("new-password").value;if(p!==$("confirm-password").value){$("recovery-msg").textContent="As palavras-passe não coincidem.";return;}$("recovery-msg").textContent="A guardar nova palavra-passe...";const {error}=await supabase.auth.updateUser({password:p});if(error){$("recovery-msg").textContent="Erro: "+error.message;return;}await supabase.auth.signOut();showLogin("Acesso terminado.");});
+let authUserBeingHandled=null;
+async function abrirPainelComSessao(user){
+ if(!user||authUserBeingHandled===user.id)return;
+ authUserBeingHandled=user.id;
+ try{await confirmAdmin(user);}
+ catch(err){authUserBeingHandled=null;console.error("Falha na validação do administrador:",err);showLogin("Não foi possível abrir o painel: "+(err?.message||String(err)));}
+}
 if(supabase){
- supabase.auth.onAuthStateChange((event,session)=>{if(event==="PASSWORD_RECOVERY"){ $("login-box").classList.add("hidden");$("dashboard").classList.add("hidden");$("recovery-box").classList.remove("hidden");$("recovery-msg").textContent="Link de recuperação validado. Defina a nova palavra-passe."; }});
+ supabase.auth.onAuthStateChange((event,session)=>{
+  if(event==="PASSWORD_RECOVERY"){
+   $("login-box").classList.add("hidden");$("dashboard").classList.add("hidden");$("recovery-box").classList.remove("hidden");$("recovery-msg").textContent="Link de recuperação validado. Defina a nova palavra-passe.";
+   return;
+  }
+  if((event==="SIGNED_IN"||event==="INITIAL_SESSION"||event==="TOKEN_REFRESHED")&&session?.user){
+   Promise.resolve().then(()=>abrirPainelComSessao(session.user));
+  }
+  if(event==="SIGNED_OUT"){authUserBeingHandled=null;showLogin("Sessão terminada.");}
+ });
 }else{
  showLogin("Não foi possível carregar o serviço de segurança. Verifique a ligação à internet e actualize esta página.");
  $("login-btn").disabled=false;
@@ -81,6 +97,6 @@ $("cancel-edit").addEventListener("click",resetProductForm);
 $("orders-list").addEventListener("click",async e=>{const b=e.target.closest("[data-order]");if(!b)return;const id=b.dataset.order;const estado=$("state-"+id).value;b.disabled=true;b.textContent="A guardar...";const {error}=await db.from("encomendas").update({estado,atualizado_em:new Date().toISOString()}).eq("id",id);b.disabled=false;b.textContent="Actualizar estado";$("orders-msg").textContent=error?"Erro: "+error.message:"Estado da encomenda actualizado.";if(!error){try{await loadAll();}catch(err){$("orders-msg").textContent=err.message;}}});
 $("refresh-btn").addEventListener("click",()=>loadAll().catch(e=>$("orders-msg").textContent=e.message));
 $("logout-btn").addEventListener("click",async()=>{await supabase.auth.signOut();showLogin("Sessão terminada.");});
-if(supabase){(async()=>{try{const {data:{session},error}=await supabase.auth.getSession();if(error)throw error;if(session?.user)await confirmAdmin(session.user);}catch(err){console.error(err);showLogin("Não foi possível inicializar o painel: "+err.message);}})();}
+if(supabase){(async()=>{try{const {data:{session},error}=await supabase.auth.getSession();if(error)throw error;if(session?.user)await abrirPainelComSessao(session.user);}catch(err){console.error("Erro ao recuperar sessão:",err);showLogin("Não foi possível recuperar a sessão: "+(err?.message||String(err)));}})();}
 </script>
 </body></html>
