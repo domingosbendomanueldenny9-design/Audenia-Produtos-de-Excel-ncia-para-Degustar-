@@ -2469,7 +2469,7 @@
       const referenciaEntrega=(document.getElementById('cesto-referencia')?.value||'').trim();
       if(!nome){mostrarErroCesto('Preencha o seu nome completo.');return;}
       if(!telefone){mostrarErroCesto('Preencha o seu telefone ou WhatsApp.');return;}
-      if(!email || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email)){mostrarErroCesto('Introduza um endereço de e-mail válido para receber os dados da encomenda.');return;}
+      if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){mostrarErroCesto('Introduza um endereço de e-mail válido para receber os dados da encomenda.');return;}
       if(referenciaEntrega.length<5){mostrarErroCesto('Preencha o bairro/rua e um ponto de referência obrigatório.');return;}
       const distanciaKm=Number(document.getElementById('cesto-distancia')?.value||0);
       if(!distanciaKm){mostrarErroCesto('Seleccione a distância da entrega para calcular a taxa.');return;}
