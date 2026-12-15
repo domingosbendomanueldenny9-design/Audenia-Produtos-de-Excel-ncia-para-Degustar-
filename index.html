@@ -2469,6 +2469,8 @@
       if(!nome){mostrarErroCesto('Preencha o seu nome completo.');return;}
       if(!telefone){mostrarErroCesto('Preencha o seu telefone ou WhatsApp.');return;}
       if(referenciaEntrega.length<5){mostrarErroCesto('Preencha o bairro/rua e um ponto de referência obrigatório.');return;}
+      const distanciaKm=Number(document.getElementById('cesto-distancia')?.value||0);
+      if(!distanciaKm){mostrarErroCesto('Seleccione a distância da entrega para calcular a taxa.');return;}
 
       const horario=document.getElementById('cesto-horario')?.value||'Manhã (08:00–12:00)';
       const pagamento=document.getElementById('cesto-pagamento')?.value||'Pagamento em Casa';
@@ -2481,9 +2483,7 @@
       try {
         if(!audeniaLojaDB) throw new Error('A ligação segura à loja não está disponível. Tente novamente.');
         const itens=selecionados.map(prod=>({sku:prod.codigo,quantidade:Number(cestoKg[prod.id]||0)}));
-        const distanciaKm=Number(document.getElementById('cesto-distancia')?.value||0);
-        if(!distanciaKm){mostrarErroCesto('Seleccione a distância da entrega para calcular a taxa.');return;}
-        const {data,error}=await audeniaLojaDB.rpc('criar_encomenda_publica',{
+                const {data,error}=await audeniaLojaDB.rpc('criar_encomenda_publica',{
           p_nome:nome,p_telefone:telefone,p_endereco:referenciaEntrega,
           p_horario:horario,p_pagamento:pagamento,p_observacoes:observacoes,p_itens:itens,
           p_distancia_km:distanciaKm
