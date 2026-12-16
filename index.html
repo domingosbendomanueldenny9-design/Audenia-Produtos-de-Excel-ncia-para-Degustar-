@@ -2492,11 +2492,33 @@
           subtotal:Number(p.subtotal),imagemUrl:p.imagemUrl||''
         }));
         const linhasProdutos=produtosPDF.map(p=>'• '+p.nome+' — '+p.quantidade+' kg × '+formatarKzs(p.precoKg)+' = '+formatarKzs(p.subtotal));
+        const mensagemProntaWhatsApp=[
+          'Olá! 👋 Seja bem-vindo à Audenia — Produtos de Excelência para Degustar.',
+          '',
+          'Recebemos a sua encomenda com sucesso!',
+          '',
+          'Estamos a entrar em contacto para confirmar os produtos, o valor total e os dados de entrega.',
+          '',
+          'Nome: '+nome,
+          'Telefone: '+telefone,
+          'Produtos:',
+          ...produtosPDF.map(p=>'• '+p.nome+' — '+p.quantidade+' kg × '+formatarKzs(p.precoKg)+' = '+formatarKzs(p.subtotal)),
+          'Valor dos produtos: '+formatarKzs(data.subtotal),
+          'Taxa de entrega: '+formatarKzs(data.entrega),
+          'Total da encomenda: '+formatarKzs(data.total),
+          'Morada de entrega: '+referenciaEntrega,
+          'Horário preferido: '+horario,
+          'Pagamento: '+pagamento,
+          observacoes ? 'Observações: '+observacoes : '',
+          'Referência da encomenda: '+data.codigo,
+          '',
+          'Obrigado por escolher a Audenia! 🌿'
+        ].filter(Boolean).join('\\n');
         ultimaEncomendaPDFCliente={
           codigo:data.codigo,criado_em:new Date().toISOString(),
           dados:{nome,telefone,endereco:referenciaEntrega,horario,pagamento,observacoes,
             subtotal:Number(data.subtotal),entrega:Number(data.entrega),total:Number(data.total),
-            produtos:produtosPDF,trackingUrl:trackingUrl.toString()}
+            produtos:produtosPDF,trackingUrl:trackingUrl.toString(),mensagemProntaWhatsApp}
         };
         const mensagem=[
           '🛒 *NOVA ENCOMENDA REGISTADA — AUDENIA*',
