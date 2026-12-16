@@ -2513,7 +2513,7 @@
           'Referência da encomenda: '+data.codigo,
           '',
           'Obrigado por escolher a Audenia! 🌿'
-        ].filter(Boolean).join('\\n');
+        ].filter(Boolean).join('\n');
         ultimaEncomendaPDFCliente={
           codigo:data.codigo,criado_em:new Date().toISOString(),
           dados:{nome,telefone,endereco:referenciaEntrega,horario,pagamento,observacoes,
