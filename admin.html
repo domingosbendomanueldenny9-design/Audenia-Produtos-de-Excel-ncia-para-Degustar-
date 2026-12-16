@@ -94,7 +94,66 @@ $("category-form").addEventListener("submit",async e=>{e.preventDefault();$("cat
 $("product-form").addEventListener("submit",async e=>{e.preventDefault();const row={nome:$("product-name").value.trim(),sku:$("product-sku").value.trim(),categoria_id:$("product-category").value||null,preco:Number($("product-price").value),quantidade_stock:Number($("product-stock").value),imagem_principal_url:$("product-image").value.trim()||null,descricao:$("product-description").value.trim()||null,ativo:$("product-active").checked,destaque:$("product-featured").checked,atualizado_em:new Date().toISOString()};$("catalog-msg").textContent="A guardar produto...";const result=editingId?await db.from("produtos").update(row).eq("id",editingId):await db.from("produtos").insert(row);if(result.error){$("catalog-msg").textContent=result.error.message;return;}resetProductForm();try{await loadAll();$("catalog-msg").textContent="Produto guardado com sucesso.";}catch(err){$("catalog-msg").textContent=err.message;}});
 $("products-list").addEventListener("click",e=>{const b=e.target.closest("[data-edit]");if(!b)return;const p=products.find(x=>x.id===b.dataset.edit);if(!p)return;editingId=p.id;$("product-name").value=p.nome;$("product-sku").value=p.sku||"";$("product-category").value=p.categoria_id||"";$("product-price").value=p.preco;$("product-stock").value=p.quantidade_stock;$("product-image").value=p.imagem_principal_url||"";$("product-description").value=p.descricao||"";$("product-active").checked=p.ativo;$("product-featured").checked=p.destaque;$("catalog-msg").textContent="A editar "+p.nome+". Altere os campos e guarde.";window.scrollTo({top:document.getElementById("product-form").getBoundingClientRect().top+window.scrollY-20,behavior:"smooth"});});
 $("cancel-edit").addEventListener("click",resetProductForm);
-$("orders-list").addEventListener("click",async e=>{const b=e.target.closest("[data-order]");if(!b)return;const id=b.dataset.order;const estado=$("state-"+id).value;b.disabled=true;b.textContent="A guardar...";const {error}=await db.from("encomendas").update({estado,atualizado_em:new Date().toISOString()}).eq("id",id);b.disabled=false;b.textContent="Actualizar estado";$("orders-msg").textContent=error?"Erro: "+error.message:"Estado da encomenda actualizado.";if(!error){try{await loadAll();}catch(err){$("orders-msg").textContent=err.message;}}});
+$("orders-list").addEventListener("click",async e=>{
+  const b=e.target.closest("[data-order]");if(!b)return;
+  const id=b.dataset.order;
+  const estado=$("state-"+id).value;
+  const pedido=orders.find(o=>String(o.id)===String(id));
+  if(!pedido){$("orders-msg").textContent="Não foi possível localizar os dados desta encomenda.";return;}
+  const estadoAnterior=pedido.estado;
+  if(estado===estadoAnterior){$("orders-msg").textContent="O estado seleccionado não sofreu alterações.";return;}
+  const estadosNomes={pendente:"Pendente de confirmação",confirmada:"Confirmada",em_preparacao:"Em preparação",enviada:"Enviada",entregue:"Entregue",cancelada:"Cancelada"};
+  const itensR=await db.from("itens_encomenda").select("*").eq("encomenda_id",id);
+  if(itensR.error){$("orders-msg").textContent="Estado não actualizado: "+itensR.error.message;return;}
+  const itens=(itensR.data||[]).map(i=>({nome:i.nome_produto,quantidade:Number(i.quantidade),precoKg:Number(i.preco_unitario),subtotal:Number(i.quantidade)*Number(i.preco_unitario)}));
+  const nome=pedido.nome_cliente||"";
+  const telefone=pedido.telefone_cliente||"";
+  const endereco=pedido.endereco_entrega||"";
+  const horario=pedido.horario_entrega||pedido.horario||"";
+  const pagamento=pedido.metodo_pagamento||pedido.pagamento||"";
+  const observacoes=pedido.observacoes||"";
+  const subtotal=Number(pedido.subtotal||itens.reduce((s,i)=>s+i.subtotal,0));
+  const entrega=Number(pedido.custo_entrega||pedido.entrega||0);
+  const total=Number(pedido.total||subtotal+entrega);
+  const mensagem=[
+    "Olá! 👋 Seja bem-vindo à Audenia — Produtos de Excelência para Degustar.",
+    "",
+    "Temos uma actualização sobre a sua encomenda.",
+    "Estado actual: "+estadosNomes[estado],
+    "",
+    "Nome: "+nome,
+    "Telefone: "+telefone,
+    "Produtos:",
+    ...itens.map(i=>"• "+i.nome+" — "+i.quantidade+" × "+money(i.precoKg)+" = "+money(i.subtotal)),
+    "Valor dos produtos: "+money(subtotal),
+    "Taxa de entrega: "+money(entrega),
+    "Total da encomenda: "+money(total),
+    "Morada de entrega: "+endereco,
+    horario?"Horário: "+horario:"",
+    pagamento?"Pagamento: "+pagamento:"",
+    observacoes?"Observações: "+observacoes:"",
+    "Referência da encomenda: "+pedido.codigo,
+    "",
+    "Obrigado por escolher a Audenia! 🌿"
+  ].filter(Boolean).join("\\n");
+  b.disabled=true;b.textContent="A guardar...";
+  const {error}=await db.from("encomendas").update({estado,atualizado_em:new Date().toISOString()}).eq("id",id);
+  if(error){b.disabled=false;b.textContent="Actualizar estado";$("orders-msg").textContent="Erro ao actualizar: "+error.message;return;}
+  $("orders-msg").textContent="Estado actualizado. A enviar notificação para o teu e-mail...";
+  try{
+    const resp=await fetch("https://audenia-produtos-email.domingosbendomanueldenny9.workers.dev",{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({codigo:pedido.codigo,tipo:"actualizacao_estado",estado:estadosNomes[estado],estado_anterior:estadosNomes[estadoAnterior],mensagemProntaWhatsApp:mensagem,dados:{nome,telefone,endereco,horario,pagamento,observacoes,subtotal,entrega,total,produtos:itens,mensagemProntaWhatsApp:mensagem,estado:estadosNomes[estado],estado_anterior:estadosNomes[estadoAnterior]}})
+    });
+    if(!resp.ok)throw new Error(await resp.text());
+    $("orders-msg").textContent="Estado actualizado e notificação enviada ao serviço de e-mail. A mensagem de acompanhamento está incluída nos dados enviados.";
+  }catch(err){
+    console.error("Falha ao notificar actualização da encomenda:",err);
+    $("orders-msg").textContent="Estado actualizado, mas não foi possível confirmar o envio do e-mail: "+(err.message||String(err));
+  }
+  b.disabled=false;b.textContent="Actualizar estado";
+  try{await loadAll();}catch(err){$("orders-msg").textContent+=" · "+err.message;}
+});
 $("refresh-btn").addEventListener("click",()=>loadAll().catch(e=>$("orders-msg").textContent=e.message));
 $("logout-btn").addEventListener("click",async()=>{await supabase.auth.signOut();showLogin("Sessão terminada.");});
 if(supabase){(async()=>{try{const {data:{session},error}=await supabase.auth.getSession();if(error)throw error;if(session?.user)await abrirPainelComSessao(session.user);}catch(err){console.error("Erro ao recuperar sessão:",err);showLogin("Não foi possível recuperar a sessão: "+(err?.message||String(err)));}})();}
