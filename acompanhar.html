@@ -30,8 +30,8 @@ body{font-family:Inter,system-ui,sans-serif;background:#faf7f2;color:#1e293b}
 </form>
 <div id="result" class="hidden mt-5 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm" aria-live="polite"></div>
 <div id="admin-controls" class="hidden mt-4 rounded-xl border border-amber-300 bg-amber-50 p-4">
-<label for="admin-secret" class="block text-sm font-bold text-[#14532d] mb-2">Acesso reservado ao administrador</label>
-<input id="admin-secret" type="password" autocomplete="current-password" placeholder="Código privado de administrador" class="w-full border border-amber-300 rounded-xl p-3">
+<label for="admin-secret" class="block text-sm font-bold text-[#14532d] mb-2">Acesso reservado à equipa Audenia</label>
+<input id="admin-secret" type="password" autocomplete="current-password" placeholder="Código de administrador" class="w-full border border-amber-300 rounded-xl p-3">
 <button id="advance-order" type="button" class="w-full mt-3 bg-[#D9A441] text-[#17451F] font-black rounded-xl p-3">Actualizar encomenda</button>
 <p id="admin-msg" class="text-sm mt-2" role="status"></p>
 </div>
@@ -118,8 +118,8 @@ advanceButton.addEventListener('click',async()=>{
   mostrarPedido(data.pedido);
   adminSecret.value='';
   adminMsg.textContent=data.emailNotificado
-   ? 'Encomenda actualizada e notificação enviada ao cliente por e-mail.'
-   : 'Encomenda actualizada. Não foi possível enviar a notificação por e-mail.';
+   ? 'Encomenda actualizada. A notificação foi enviada para o e-mail da Audenia.'
+   : (data.emailErro || 'Encomenda actualizada, mas não foi possível notificar o e-mail da Audenia. Verifique o serviço de e-mail.');
  }catch(err){
   adminMsg.textContent=err?.context?.error||err?.message||'Não foi possível actualizar. Verifique o código e tente novamente.';
   console.error(err);
