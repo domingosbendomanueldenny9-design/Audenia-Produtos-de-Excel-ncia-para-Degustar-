@@ -2999,13 +2999,22 @@
     audeniaInstallPrompt = null;
   });
   async function instalarAudeniaApp() {
-    if (!audeniaInstallPrompt) {
-      mostrarToast('No iPhone: toque em Partilhar no Safari e escolha Adicionar ao Ecrã Principal.');
+    if (audeniaInstallPrompt) {
+      audeniaInstallPrompt.prompt();
+      await audeniaInstallPrompt.userChoice;
+      audeniaInstallPrompt = null;
       return;
     }
-    audeniaInstallPrompt.prompt();
-    await audeniaInstallPrompt.userChoice;
-    audeniaInstallPrompt = null;
+    const ua = navigator.userAgent || '';
+    const isAndroid = /Android/i.test(ua);
+    const isIOS = /iPhone|iPad|iPod/i.test(ua);
+    if (isAndroid) {
+      mostrarToast('Para instalar: abra esta loja no Google Chrome, toque nos 3 pontos (⋮) e escolha “Instalar aplicação” ou “Adicionar ao ecrã principal”.');
+    } else if (isIOS) {
+      mostrarToast('No iPhone: toque em Partilhar no Safari e escolha “Adicionar ao Ecrã Principal”.');
+    } else {
+      mostrarToast('Abra esta loja no Google Chrome ou Microsoft Edge e escolha “Instalar aplicação” no menu do navegador.');
+    }
   }
 </script>
 </body>
