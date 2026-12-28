@@ -507,6 +507,11 @@
               <p class="text-sm text-slate-700 leading-relaxed">
                 A Audenia reúne produtos alimentares essenciais para a mesa da família, eventos e revenda. Trabalhamos para tornar a escolha e a encomenda simples, com informação clara e atendimento próximo.
               </p>
+              <div class="rounded-2xl border-2 border-[#D9A441] bg-[#F7F1DA] p-3 space-y-2">
+                <p class="text-sm font-bold text-[#17451F]">📲 Instala a Praça On-line no teu Android para abrir a loja como uma aplicação.</p>
+                <button id="instalar-audenia-app-destaque" type="button" onclick="instalarAudeniaApp()" class="w-full rounded-xl bg-[#D9A441] px-4 py-3 text-sm font-black text-[#17451F] shadow-md">Instalar aplicação no Android</button>
+                <p class="text-xs text-[#26332D]">Se não aparecer a instalação, abre este link diretamente no Google Chrome e usa o menu ⋮ → Instalar aplicação.</p>
+              </div>
               <p class="text-sm text-slate-700 leading-relaxed">
                 Consulte o catálogo e os preços por quilograma, prepare o seu cabaz ou peça um orçamento para sacos e grandes quantidades. Antes de finalizar, confirmamos consigo os produtos, quantidades, total e condições de entrega pelo WhatsApp.
               </p>
@@ -2985,7 +2990,7 @@
     });
   }
   const audeniaJaInstalada = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-  if (audeniaJaInstalada) document.getElementById('instalar-audenia-app')?.classList.add('hidden');
+  if (audeniaJaInstalada) { document.getElementById('instalar-audenia-app')?.classList.add('hidden'); document.getElementById('instalar-audenia-app-destaque')?.classList.add('hidden'); }
   let audeniaInstallPrompt = null;
   window.addEventListener('beforeinstallprompt', event => {
     event.preventDefault();
@@ -2994,8 +2999,8 @@
     if (installButton) installButton.classList.remove('hidden');
   });
   window.addEventListener('appinstalled', () => {
-    const installButton = document.getElementById('instalar-audenia-app');
-    if (installButton) installButton.classList.add('hidden');
+    document.getElementById('instalar-audenia-app')?.classList.add('hidden');
+    document.getElementById('instalar-audenia-app-destaque')?.classList.add('hidden');
     audeniaInstallPrompt = null;
   });
   async function instalarAudeniaApp() {
